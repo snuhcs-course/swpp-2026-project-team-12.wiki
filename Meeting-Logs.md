@@ -49,3 +49,27 @@ That is, Junha should fix the starting point of our project.
 
 - The next meeting time and implementation deadlines were not recorded.
 - Brief progress check during class on **October 2**.
+
+### October 2, 2026 — Wireframe Review and Prototype Testing Plan
+
+**Time:** 19:57–20:28 KST 
+**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeonga Hong
+
+#### Key decisions
+
+- Review the 34 wireframes and simplify screens for older users, with larger controls and less explanatory text.
+- Remove the time zone selection field. Defer guided navigation and personalization from the initial prototype.
+- Test a working STT, TTS, and LLM setup before deciding whether the prototype needs more advanced AI features.
+- Review the TA’s feedback and update the requirements document accordingly.
+
+#### Action items
+
+- **Jangha:** Test candidate AI models using older adults’ speech data from AI Hub and share a recommendation.
+- **Junha:** Connect the selected models, push the prototype code to a separate branch, collect hands-on feedback, and update the project schedule.
+- **Daehyeop, Jeonga, Jangha:** Try the Android prototype and send feedback to Junha.
+- **Junha, Daehyeop, Jeonga:** Review the requirements and design documents.
+- **Daehyeop:** Investigate how to provide family context to the LLM.
+
+#### Next check-ins
+
+- Share model test results and prototype feedback over the weekend during light meeting on **October 5**.
