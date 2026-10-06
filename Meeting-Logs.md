@@ -73,3 +73,34 @@ That is, Junha should fix the starting point of our project.
 #### Next check-ins
 
 - Share model test results and prototype feedback over the weekend during light meeting on **October 5**.
+
+### October 5, 2026 — Android Prototype Test and UI Review
+
+**Time:** 22:48–23:14 KST 
+**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeonga Hong
+
+#### Key decisions
+
+- Combine each pair of audio controls into a single button that changes state: play/stop for listening and start/stop for voice replies.
+- Defer user-configurable daily digest delivery times to the next iteration.
+- Consider an LLM correction step for names that STT transcribes incorrectly. The team has not yet confirmed this as an implemented fix.
+- For more feedback, refer to [First Demo Feedback](https://app.notion.com/p/3e4171a1e39380db9f82cdce7b794798?p=3f0171a1e39380dbab6ecb93e7952dab&pm=s)
+
+#### Implementation notes
+
+- Voice reply tests produced inconsistent results across devices and microphone setups. Camera capture worked after adjusting the emulator camera setting.
+- An image test showed that the app did not reliably identify a person in a photo.
+- The team checked the database and confirmed that the tested posts were scheduled for the next midnight digest. Digest generation still needed to be checked at that time. $\to$ we checked it!
+
+#### Action items
+
+- **Jeonga:** Draft the design implementation document from the requirements and specification by the evening of **October 6**.
+- **Junha:** Send Jeonga the source documents and add sample images and related entries to the project schedule.
+- **Daehyeop:** Clean up and push the current code.
+- **Daehyeop, Junha:** Check whether the daily digest generates at midnight. $\to$ we checked it!
+
+#### Next check-ins
+
+- Verify the midnight digest after this meeting. $\to$ we checked it!
+- Prepare for the TA meeting **Wednes day, October 7**
+- Prepare the design implementation submission due **Friday, October 9**.
