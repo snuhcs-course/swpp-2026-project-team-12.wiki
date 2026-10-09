@@ -104,3 +104,34 @@ That is, Junha should fix the starting point of our project.
 - Verify the midnight digest after this meeting. $\to$ we checked it!
 - Prepare for the TA meeting **Wednes day, October 7**
 - Prepare the design implementation submission due **Friday, October 9**.
+
+### October 9, 2026 — Iteration 1 Review and Iteration 2 Planning
+
+**Time:** 21:30–21:55 KST  
+**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeonga Hong
+
+#### Key discussion
+
+- Reviewed the remaining Iteration 1 submissions and GitHub uploads.
+- Agreed that Iteration 2 should identify a main AI feature and evaluate it with a corresponding metric. Improving the accuracy of Korean names in speech transcription was discussed as one possible focus.
+- Discussed testing how additional family context affects AI responses before adding more features. A reusable test bed and the issues collected in the First Demo Feedback were suggested as starting points.
+
+#### Action items
+
+- Upload the Requirements & Specifications and Design Documents to the GitHub wiki.
+- Upload the daily standup logs after completing this review meeting log.
+- Add a main screen and `README.md` to the MVP on the `iteration-1-demo` branch.
+- Submit the Iteration 1 requirements, design, project schedule, and AI collaboration report in the required formats.
+- Share individual AI prompts for the AI collaboration report.
+
+#### Iteration 2 suggestions
+
+- Break schedule items into smaller tasks, ideally estimated at no more than two hours each.
+- Investigate context compression and build test cases for the chosen AI feature.
+- Consider weekly and monthly digests, AI prompted replies, and changes based on daily feedback.
+- Revisit the proposal and clarify the project's technical development goals.
+- Since the baseline code refactoring ends, designate a person for each app-focused branches.
+
+#### Next check-ins
+
+- Next meeting (iteration 2 kick off) will be  **Sun day, October 11**
