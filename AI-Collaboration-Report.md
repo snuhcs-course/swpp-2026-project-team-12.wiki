@@ -41,7 +41,7 @@
 >
 > 이것들 고려해서 한번 서베이 해줄래요?
 
-Full prompts and source notes: [Iteration 1 – Prompt Log](Iteration-1-Prompt-Log).
+Full prompts and source notes: [Prompt Log – Iteration 1](Prompt-Log#iteration-1).
 
 ## 3. What AI Did Well
 
