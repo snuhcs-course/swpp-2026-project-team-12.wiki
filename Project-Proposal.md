@@ -8,7 +8,7 @@ This proposal will be changed shortly.
 * Juhha Ham (2021-10499)
 * Jeongah Hong (2020-14746)
 
-## 2. Project name (can be changed later) 
+## 2. Project name 
 
 토닥 (Talk Dock)
 AI-Powered Family Communication Manager
