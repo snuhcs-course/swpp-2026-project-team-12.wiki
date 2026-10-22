@@ -1,3 +1,5 @@
+# Design-Documentation
+
 # T12 - Talk Dock Design Documentation
 
 ## Contents
@@ -27,7 +29,7 @@ This document is for developers maintaining and extending the system. It describ
 
 The baseline includes personal registration/login/re-login, name/password editing, one current family per account, invitations and supported relationship slots, text-only or up-to-five-photo posts, ordered photo selection, post listening, typed and reviewed voice comments, pull-to-refresh, large-text preferences and Daily Digests. Backend post-question/history APIs are documented as backend capabilities; the reviewed Android app does not expose a question-entry screen.
 
-User-visible scenarios belong in [Requirements and Specifications](https://github.com/snuhcs-course/swpp-2026-project-team-12/wiki/Design-Documentation/Requirements-and-Specifications), including the companion v1.3 revision. Testing plans, measurements and results belong in [Testing Documentation](https://github.com/snuhcs-course/swpp-2026-project-team-12/wiki/Design-Documentation/Testing-Documentation) and are intentionally excluded here. Video posts, room switching/leaving, arbitrary genealogy, password reset, push notifications and permanent hosting are outside the current implementation.
+User-visible scenarios belong in [Requirements and Specifications](Requirements-and-Specifications), including the companion v1.3 revision. Testing plans, measurements and results belong in [Testing Documentation](Testing-Documentation) and are intentionally excluded here. Video posts, room switching/leaving, arbitrary genealogy, password reset, push notifications and permanent hosting are outside the current implementation.
 
 ## 3. System Design
 
