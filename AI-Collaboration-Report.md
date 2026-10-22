@@ -87,6 +87,7 @@ Full prompts and source notes: [Prompt Log – Iteration 1](Prompt-Log#iteration
 - **Android UI and review fixes — Jeongah Hong:** Recording controls, posting feedback, feed refresh, photo presentation, and review-driven fixes; relevant files include `MainActivity.kt`, `PhotoCarousel.kt`, `ViewportPhotoLoader.kt`, and `TodakSuccessView.kt`.
 - **Code and Graphiti understanding — Daehyeop Kim:** Code writing, document wording, and questions about unfamiliar Graphiti behavior, including episode ingestion in `construction_graphiti.py`.
 - **Family-memory QA and speech tests - Jangha Lee:** Configuration, events, images, loading, evaluation and visualization in testbed/family-memory-qa.
+- **AI evaluation planning - Junha Ham:** Request scaled family-memory datasets, Full history/graphiti comparisons, and analysis of answer quality, evidence retrieval.
 - **Not used — Daehyeop Kim:** Independently reading Graphiti functions and construction/search flows to align his understanding with the implementation; manually managing Git to keep commit history clean.
 
 ## 2. Prompt History
@@ -120,6 +121,12 @@ Original wording and typos are preserved.
 > 흠.. 그럼 잠시만 기다려주세요~ 이거가 나오고 업로드가 완료되면 저 손주가 기뻐하는 애니메이션이 나오면서 글 업로드가 완료됐어요 / 댓글을 달았어요! 이런 멘트가 나오는 건 어때? 지금은 잠시만 기다려주세요랑 저 기뻐하는 애니메이션이 겹쳐서 잘 안보여.
 
 - **Why it helped:** Specified the transition from waiting to successful completion, replacing an ambiguous request to celebrate during loading. J02/J03 in the prompt log preserve the same inputs and attachment context.
+
+**Junha Ham — separating evaluation responsibilities**
+
+- **Before (request summary):** Evaluate and improve the existing Post Summary prompt using normal and edge cases.
+- **After (follow-up summary):** Evaluate basic summaries and follow-up questions separately, then distinguish retrieval evidence coverage from final-answer completeness.
+- **Why this refinement matters:** It separates factual summarization, family-memory retrieval and answer generation, making failures easier to investigate. Measured improvement requires the corresponding experiment results.
 
 ## 6. Manual Fixes and Why
 
