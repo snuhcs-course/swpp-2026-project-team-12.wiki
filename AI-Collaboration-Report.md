@@ -86,7 +86,7 @@ Full prompts and source notes: [Prompt Log – Iteration 1](Prompt-Log#iteration
 
 - **Android UI and review fixes — Jeongah Hong:** Recording controls, posting feedback, feed refresh, photo presentation, and review-driven fixes; relevant files include `MainActivity.kt`, `PhotoCarousel.kt`, `ViewportPhotoLoader.kt`, and `TodakSuccessView.kt`.
 - **Code and Graphiti understanding — Daehyeop Kim:** Code writing, document wording, and questions about unfamiliar Graphiti behavior, including episode ingestion in `construction_graphiti.py`.
--**
+-**Family-memory QA and speech tests - Jangha Lee:** Configuration, events, images, loading, evaluation and visualization in testbed/family-memory-qa.
 - **Not used — Daehyeop Kim:** Independently reading Graphiti functions and construction/search flows to align his understanding with the implementation; manually managing Git to keep commit history clean.
 
 ## 2. Prompt History
@@ -99,11 +99,13 @@ Original wording and typos are preserved.
 
 - **UI behavior:** Helped implement one recording control and separate waiting/success feedback. In the reviewed code, the [waiting overlay is removed](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/00ea2d04fb0b9c5814615ecfc868b732d7888dfd/client/app/src/main/java/kr/talkdock/app/MainActivity.kt#L254) before the completion callback, and a [separate success overlay](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/00ea2d04fb0b9c5814615ecfc868b732d7888dfd/client/app/src/main/java/kr/talkdock/app/MainActivity.kt#L288) handles confirmation.
 - **Graphiti explanation:** Distinguished reading up to 100 posts from combining them into one episode. The [construction loop](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/00ea2d04fb0b9c5814615ecfc868b732d7888dfd/backend/integrations/ai_workers/construction_workers.py#L53) supports the explanation: it adds each post separately. The supplied bulk-ingestion advice provides a comparison to investigate, not a measured speedup. Time savings were unrecorded.
+- **Testbed and viewer comparison - Jangha Lee: Reusable family/event configurations support evaluation. 
 
 ## 4. Hallucinations / Errors
 
-- **Overlapping feedback:** Hong visually found waiting text overlapping the celebratory animation. She requested waiting first and celebration after successful upload. Cost: another UI revision; time unrecorded.
-- **Reported lifecycle mismatch:** Kim identified per-request Graphiti creation by reading the code. The [reviewed search worker](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/00ea2d04fb0b9c5814615ecfc868b732d7888dfd/backend/integrations/ai_workers/searching_workers.py#L34) has request-scoped creation and cleanup. His original failure exchange, intended lifecycle, corrective diff, and cost are missing. This allocation pattern alone does not establish a bug across event loops; the concern remains unverified rather than recorded as fixed.
+- **Overlapping feedback:** Jeongah visually found waiting text overlapping the celebratory animation. She requested waiting first and celebration after successful upload. Cost: another UI revision; time unrecorded.
+- **Reported lifecycle mismatch:** Daehyeop identified per-request Graphiti creation by reading the code. The [reviewed search worker](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/00ea2d04fb0b9c5814615ecfc868b732d7888dfd/backend/integrations/ai_workers/searching_workers.py#L34) has request-scoped creation and cleanup. His original failure exchange, intended lifecycle, corrective diff, and cost are missing. This allocation pattern alone does not establish a bug across event loops; the concern remains unverified rather than recorded as fixed.
+- **Premature diagnosis:** Jangha found codex initially prioritizing model/tier problems. Subsequent traceback-based diagnosis identified a placeholder API key and HTTP 401. Cost: another log exchange and environment check; time unrecorded.
 
 ## 5. Prompt Revisions
 
@@ -122,7 +124,8 @@ Original wording and typos are preserved.
 ## 6. Manual Fixes and Why
 
 - **Human-applied changes:** Daehyeop reported manual inspection, with no specific handwritten correction supplied.
-- **Attribution:** Agent-applied corrections are not counted as human rewrites. Under v1.1, all AI-generated code does not require marking; a short nearby comment is appropriate when it helps locate a manual fix discussed here. No such marker is claimed in this draft.
+- **Attribution:** Agent-applied corrections are not counted as human rewrites. Under v1.1, all AI-generated code does not require marking; a short nearby comment is appropriate when it helps locate a manual fix discussed here.
+- **Human decisions:** Chose summary tone/relationship wording and PR base/merge decisions. Codex applied tests, testbed changes and STT extraction.
 
 ## 7. Takeaway for Iteration 3
 
