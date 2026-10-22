@@ -7,37 +7,11 @@
 
 ## 1. Test Responsibility & Schedule
 
-### 1.1 Test Execution Schedule
+### Test Execution Schedule
 
 | Scope | Owner | Schedule |
 | --- | --- | --- |
 | MemoryQA dataset, reference answers, and family-memory QA evaluation | Junha | Iteration 2 evaluation completed on October 22, 2026 |
-
-### 1.2 Pull Request and Merge Requirements
-
-Changes are submitted through separate feature branches and pull requests.
-The October 16 meeting assigned PR review to Daehyeop.
-
-During Iteration 2, Junha performed additional manual validation:
-
-- PR #13 recorded 45 passing backend tests and one skipped live test.
-- PR #17/#18 were checked together for build, lint, UI behavior,
-family-room consistency, and photo memory usage. Blocking findings
-were followed by fixes and rechecks.
-- Integration PR #21 recorded a conflict-free merge preview and
-119 backend tests: 116 passed and three skipped.
-
-Proposed checks for subsequent merges:
-
-- Run tests covering the changed behavior and affected existing features.
-- For Android changes, require the debug build, lint, and affected
-instrumentation tests to pass.
-- Fix and recheck blocking correctness, privacy, and resource-use issues.
-- Validate interacting branches together before integration.
-- Record the tested revision, commands, results, and reasons for skipped tests.
-
-These records demonstrate manual review and validation; they do not
-establish automatically enforced CI or branch-protection requirements.
 
 ### Pull Request and Merge Requirements
 
