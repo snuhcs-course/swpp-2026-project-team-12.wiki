@@ -3,7 +3,7 @@
 ### September 28, 2026 — Iteration 1 Prototype Planning
 
 **Time:** 22:56–23:58 KST  
-**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeonga Hong
+**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongha Hong
 
 #### Key decisions
 
@@ -15,7 +15,7 @@
 - **Daehyeop:** Create the GitHub repository and set up the review rule.
 - **Junha:** Share the requirements and prototype documentation by October 1.
 - **Jangha:** Test candidate AI, TTS, and STT models.
-- **Jeonga:** Prepare sample family photos and voice replies.
+- **Jeongha:** Prepare sample family photos and voice replies.
 
 #### Next check-ins
 
@@ -26,7 +26,7 @@
 ### September 30, 2026 — Iteration 1 Prototype Requirements and Implementation Planning
 
 **Time:** 17:40–18:40 KST  
-**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeonga Hong
+**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongha Hong
 
 ### Key decisions
 
@@ -53,7 +53,7 @@ That is, Junha should fix the starting point of our project.
 ### October 2, 2026 — Wireframe Review and Prototype Testing Plan
 
 **Time:** 19:57–20:28 KST 
-**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeonga Hong
+**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongha Hong
 
 #### Key decisions
 
@@ -66,8 +66,8 @@ That is, Junha should fix the starting point of our project.
 
 - **Jangha:** Test candidate AI models using older adults’ speech data from AI Hub and share a recommendation.
 - **Junha:** Connect the selected models, push the prototype code to a separate branch, collect hands-on feedback, and update the project schedule.
-- **Daehyeop, Jeonga, Jangha:** Try the Android prototype and send feedback to Junha.
-- **Junha, Daehyeop, Jeonga:** Review the requirements and design documents.
+- **Daehyeop, Jeongha, Jangha:** Try the Android prototype and send feedback to Junha.
+- **Junha, Daehyeop, Jeongha:** Review the requirements and design documents.
 - **Daehyeop:** Investigate how to provide family context to the LLM.
 
 #### Next check-ins
@@ -77,7 +77,7 @@ That is, Junha should fix the starting point of our project.
 ### October 5, 2026 — Android Prototype Test and UI Review
 
 **Time:** 22:48–23:14 KST 
-**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeonga Hong
+**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongha Hong
 
 #### Key decisions
 
@@ -94,8 +94,8 @@ That is, Junha should fix the starting point of our project.
 
 #### Action items
 
-- **Jeonga:** Draft the design implementation document from the requirements and specification by the evening of **October 6**.
-- **Junha:** Send Jeonga the source documents and add sample images and related entries to the project schedule.
+- **Jeongha:** Draft the design implementation document from the requirements and specification by the evening of **October 6**.
+- **Junha:** Send Jeongha the source documents and add sample images and related entries to the project schedule.
 - **Daehyeop:** Clean up and push the current code.
 - **Daehyeop, Junha:** Check whether the daily digest generates at midnight. $\to$ we checked it!
 
@@ -108,7 +108,7 @@ That is, Junha should fix the starting point of our project.
 ### October 9, 2026 — Iteration 1 Review and Iteration 2 Planning
 
 **Time:** 21:30–21:55 KST  
-**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeonga Hong
+**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongha Hong
 
 #### Key discussion
 
@@ -141,7 +141,7 @@ That is, Junha should fix the starting point of our project.
 ### October 11, 2026 — Iteration 2 Kickoff and Family Context Evaluation Planning
 
 **Time:** 17:04–17:48 KST  
-**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeonga Hong
+**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongha Hong
 
 #### Key decisions
 
@@ -153,7 +153,7 @@ That is, Junha should fix the starting point of our project.
 
 #### Action items
 
-- **Jeonga:** Prepare the test-bed prompt and family storyline, including confusing Korean names, relationships, and varied speech situations, by **October 15**.
+- **Jeongha:** Prepare the test-bed prompt and family storyline, including confusing Korean names, relationships, and varied speech situations, by **October 15**.
 - **Junha, Jangha, Daehyeop:** Independently survey LLM memory and context-management approaches and share findings by **October 15**.
 - **Team:** Run and archive baseline prototype evaluations using the test scenarios.
 - **Team:** Group the remaining prototype feedback by feature and priority, then divide the implementation tasks after reviewing the survey results.
@@ -166,7 +166,7 @@ That is, Junha should fix the starting point of our project.
 ### October 13, 2026 — Graphiti Prototype Review and Iteration 2 Scope
 
 **Time:** 22:05–22:57 KST  
-**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeonga Hong
+**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongha Hong
 
 #### Key decisions
 
@@ -195,7 +195,7 @@ That is, Junha should fix the starting point of our project.
 ### October 14, 2026 — AI Worker Architecture and Evaluation Design
 
 **Time:** 15:26–16:03 KST
-**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeonga Hong
+**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongha Hong
 
 #### Key decisions
 
@@ -222,7 +222,7 @@ That is, Junha should fix the starting point of our project.
 ### October 15, 2026 — UI Progress, Character Design, and Prompt Evaluation
 
 **Time:** 21:59–22:58 KST 
-**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeonga Hong
+**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongha Hong
 
 #### Key decisions
 
@@ -234,7 +234,7 @@ That is, Junha should fix the starting point of our project.
 
 #### Implementation notes
 
-- Jeonga demonstrated password validation and masking, multiple-photo selection with a limit of five, and separate text and voice comment controls.
+- Jeongha demonstrated password validation and masking, multiple-photo selection with a limit of five, and separate text and voice comment controls.
 - Junha's prompt tests exposed confusion about who performed an action, unsupported family relationships, nickname interpretation errors, and prompt-injection cases.
 - Daehyeop outlined further worker integration and family-relationship database changes to improve how prompts identify relatives.
 
@@ -243,7 +243,7 @@ That is, Junha should fix the starting point of our project.
 - **Daehyeop:** Switch the model for comparison testing and continue improving the worker integration and family-relationship structure.
 - **Junha:** Re-run the prompt tests with Luna and prepare character design candidates for team review.
 - **Jangha:** Improve image descriptions and captions, design retrieval queries, and refine the evaluation metrics.
-- **Jeonga:** Improve photo swiping and cropping, investigate free character assets and their costs, and prepare a pencil-style design reference.
+- **Jeongha:** Improve photo swiping and cropping, investigate free character assets and their costs, and prepare a pencil-style design reference.
 - **Team:** Agree on a consistent visual style and define clear success and failure criteria for AI outputs.
 
 #### Next check-ins
@@ -254,7 +254,7 @@ That is, Junha should fix the starting point of our project.
 ### October 16, 2026 — Family Tree Changes, Prompt Selection, and Presentation Planning
 
 **Time:** 19:59–20:44 KST 
-**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeonga Hong
+**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongha Hong
 
 #### Key decisions
 
@@ -266,7 +266,7 @@ That is, Junha should fix the starting point of our project.
 
 #### Implementation notes
 
-- Jeonga demonstrated multi-photo selection and deletion, square photo crops, larger removal controls for older users, and character placement for posting, guidance, and follow-up questions.
+- Jeongha demonstrated multi-photo selection and deletion, square photo crops, larger removal controls for older users, and character placement for posting, guidance, and follow-up questions.
 - The team considered collecting images and generating matching stories, as well as using an existing social-post dataset, to reduce manual test-data preparation.
 
 #### Action items
@@ -274,8 +274,8 @@ That is, Junha should fix the starting point of our project.
 - **Junha:** Upload the follow-up button and prompt changes on **October 17**, and prepare suitable images and test cases.
 - **Jangha:** Upload the construction-related changes on **October 18** and develop the dataset and evaluation plan with Junha.
 - **Daehyeop:** Prepare the system architecture and technical approach sections for the presentation, and review the feature PRs.
-- **Jeonga:** Prepare the project summary, title, and concept sections, assemble the presentation, and reduce the intensity of red UI elements to improve readability.
-- **Team:** Share presentation content by the next meeting so Jeonga can assemble the slides and collect feedback.
+- **Jeongha:** Prepare the project summary, title, and concept sections, assemble the presentation, and reduce the intensity of red UI elements to improve readability.
+- **Team:** Share presentation content by the next meeting so Jeongha can assemble the slides and collect feedback.
 
 #### Next check-ins
 
@@ -285,7 +285,7 @@ That is, Junha should fix the starting point of our project.
 ### October 17, 2026 — Retrieval Benchmark Design and Presentation Preparation
 
 **Time:** 17:27–17:55 KST  
-**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeonga Hong
+**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongha Hong
 
 #### Key decisions
 
@@ -304,8 +304,8 @@ That is, Junha should fix the starting point of our project.
 
 - **Jangha:** Refine reference answers to include targets, values, and evidence post IDs, and preserve the balanced author assignment in the generated scenarios.
 - **Junha, Jangha:** Run the memory and graph-construction comparisons with a shared model, dataset, and evaluation criteria.
-- **Daehyeop:** Send the architecture and technical content for the presentation to Jeonga after dinner.
-- **Jeonga:** Assemble the slides from the shared material and post them in the team chat that evening for feedback.
+- **Daehyeop:** Send the architecture and technical content for the presentation to Jeongha after dinner.
+- **Jeongha:** Assemble the slides from the shared material and post them in the team chat that evening for feedback.
 
 #### Next check-ins
 
