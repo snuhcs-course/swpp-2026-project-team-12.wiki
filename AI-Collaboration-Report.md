@@ -90,15 +90,9 @@ Full prompts and source notes: [Prompt Log – Iteration 1](Prompt-Log#iteration
 
 ## 2. Prompt History
 
-**[Daehyeop Kim — episode ingestion, submitted request]**
-
-> 지금 C:\Users\DaehyeopKim\Desktop\26-2\SWPP\team12_project_public\swpp-2026-project-team-12\backend\integrations\ai_workers\construction_graphiti.py에서 add_episode 사용하고 있는데, 지금은 sqlite에서 100개 읽어서 episode 한 번에 넣는 거니까 add_episode_bulk가 더 좋으려나?
-
-**[Jeongah Hong — recording controls, original request text]**
-
-> 굿. 그리고 여기서 빨간색 버튼이 두개잖아. 그걸 하나로 합쳤으면 좋겠어. 말하기 시작 -> 버튼 누르면 다 말했어요로 바뀌게. 
-
-Available inputs and context: [Prompt Log – Iteration 2](Iteration-2-Prompt-Log). Original wording and typos are retained; assistant responses are omitted. Reviewing every member’s relevant interaction history remains pending. Publishing full transcripts is not required.
+Available input prompts are recorded in the
+[Prompt Log](https://github.com/snuhcs-course/swpp-2026-project-team-12/wiki/Prompt-Log).
+Original wording and typos are preserved.
 
 ## 3. What AI Did Well
 
