@@ -1,5 +1,5 @@
 # Team 12 AI Collaboration Report
-----------------------------------
+
 # Iteration 1
 
 **Written by:** Junha Ham | **Contributors:** Junha Ham, Daehyeop Kim, Jeongah Hong, Jangha Lee  
