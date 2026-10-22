@@ -19,7 +19,7 @@
 | Version | Date | Key changes |
 | --- | --- | --- |
 | Rev 1.0 | 2026-10-06 | Initial Iteration 1 design. |
-| Rev 1.1 | 2026-10-19 | Reconciled the Iteration 2 architecture and code: personal accounts and profile changes, canonical family membership, text-only/multi-photo posts, gallery selection and bounded image loading, sequential publication feedback, feed refresh, updated UI, direct post summaries, family-scoped memory construction/retrieval, and current API/data models. Added diagrams, runtime dependencies, explicit limitations and two current pattern examples. |
+| Rev 1.1 | 2026-10-22 | Reconciled the Iteration 2 architecture and code: personal accounts and profile changes, canonical family membership, text-only/multi-photo posts, gallery selection and bounded image loading, sequential publication feedback, feed refresh, updated UI, direct post summaries, family-scoped memory construction/retrieval, and current API/data models. Added diagrams, runtime dependencies, explicit limitations and two current pattern examples. |
 
 ## 2. Purpose and Design Scope
 
