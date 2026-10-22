@@ -80,12 +80,13 @@ Full prompts and source notes: [Prompt Log – Iteration 1](Prompt-Log#iteration
 # Iteration 2
 
 **Written by:** Jeongah Hong | **Contributors:** Jeongah Hong, Daehyeop Kim, Jangha Lee, Junha Ham
-**Tools used:** OpenAI Codex, 
+**Tools used:** OpenAI Codex(gpt-5.6-sol, gpt-5.6-terra)
 
 ## 1. Where AI Was Used
 
 - **Android UI and review fixes — Jeongah Hong:** Recording controls, posting feedback, feed refresh, photo presentation, and review-driven fixes; relevant files include `MainActivity.kt`, `PhotoCarousel.kt`, `ViewportPhotoLoader.kt`, and `TodakSuccessView.kt`.
 - **Code and Graphiti understanding — Daehyeop Kim:** Code writing, document wording, and questions about unfamiliar Graphiti behavior, including episode ingestion in `construction_graphiti.py`.
+-**
 - **Not used — Daehyeop Kim:** Independently reading Graphiti functions and construction/search flows to align his understanding with the implementation; manually managing Git to keep commit history clean.
 
 ## 2. Prompt History
