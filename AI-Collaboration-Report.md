@@ -1,4 +1,6 @@
-# Team 12 AI Collaboration Report: Iteration 1
+# Team 12 AI Collaboration Report
+----------------------------------
+# Iteration 1
 
 **Written by:** Junha Ham | **Contributors:** Junha Ham, Daehyeop Kim, Jeongah Hong, Jangha Lee  
 **Tools used:** OpenAI Codex (GPT 6 sol recorded for Design); ChatGPT (export labels: `gpt-6-astra-wm`, `gpt-5.6-terra-wm`).
@@ -73,3 +75,61 @@ Full prompts and source notes: [Prompt Log – Iteration 1](Prompt-Log#iteration
 
 - Record the prompt, reviewer, test result, and any manual edit with each adopted feature.
 - Supply target files and a shared repository commit before requesting documentation or cross-file changes.
+
+
+# Iteration 2
+
+**Written by:** Jeongah Hong | **Contributors:** Jeongah Hong, Daehyeop Kim, Jangha Lee, Junha Ham
+**Tools used:** OpenAI Codex, 
+
+## 1. Where AI Was Used
+
+- **Android UI and review fixes — Jeongah Hong:** Recording controls, posting feedback, feed refresh, photo presentation, and review-driven fixes; relevant files include `MainActivity.kt`, `PhotoCarousel.kt`, `ViewportPhotoLoader.kt`, and `TodakSuccessView.kt`.
+- **Code and Graphiti understanding — Daehyeop Kim:** Code writing, document wording, and questions about unfamiliar Graphiti behavior, including episode ingestion in `construction_graphiti.py`.
+- **Not used — Daehyeop Kim:** Independently reading Graphiti functions and construction/search flows to align his understanding with the implementation; manually managing Git to keep commit history clean.
+
+## 2. Prompt History
+
+**[Daehyeop Kim — episode ingestion, submitted request]**
+
+> 지금 C:\Users\DaehyeopKim\Desktop\26-2\SWPP\team12_project_public\swpp-2026-project-team-12\backend\integrations\ai_workers\construction_graphiti.py에서 add_episode 사용하고 있는데, 지금은 sqlite에서 100개 읽어서 episode 한 번에 넣는 거니까 add_episode_bulk가 더 좋으려나?
+
+**[Jeongah Hong — recording controls, original request text]**
+
+> 굿. 그리고 여기서 빨간색 버튼이 두개잖아. 그걸 하나로 합쳤으면 좋겠어. 말하기 시작 -> 버튼 누르면 다 말했어요로 바뀌게. 
+
+Available inputs and context: [Prompt Log – Iteration 2](Iteration-2-Prompt-Log). Original wording and typos are retained; assistant responses are omitted. Reviewing every member’s relevant interaction history remains pending. Publishing full transcripts is not required.
+
+## 3. What AI Did Well
+
+- **UI behavior:** Helped implement one recording control and separate waiting/success feedback. In the reviewed code, the [waiting overlay is removed](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/00ea2d04fb0b9c5814615ecfc868b732d7888dfd/client/app/src/main/java/kr/talkdock/app/MainActivity.kt#L254) before the completion callback, and a [separate success overlay](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/00ea2d04fb0b9c5814615ecfc868b732d7888dfd/client/app/src/main/java/kr/talkdock/app/MainActivity.kt#L288) handles confirmation.
+- **Graphiti explanation:** Distinguished reading up to 100 posts from combining them into one episode. The [construction loop](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/00ea2d04fb0b9c5814615ecfc868b732d7888dfd/backend/integrations/ai_workers/construction_workers.py#L53) supports the explanation: it adds each post separately. The supplied bulk-ingestion advice provides a comparison to investigate, not a measured speedup. Time savings were unrecorded.
+
+## 4. Hallucinations / Errors
+
+- **Overlapping feedback:** Hong visually found waiting text overlapping the celebratory animation. She requested waiting first and celebration after successful upload. Cost: another UI revision; time unrecorded.
+- **Reported lifecycle mismatch:** Kim identified per-request Graphiti creation by reading the code. The [reviewed search worker](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/00ea2d04fb0b9c5814615ecfc868b732d7888dfd/backend/integrations/ai_workers/searching_workers.py#L34) has request-scoped creation and cleanup. His original failure exchange, intended lifecycle, corrective diff, and cost are missing. This allocation pattern alone does not establish a bug across event loops; the concern remains unverified rather than recorded as fixed.
+
+## 5. Prompt Revisions
+
+**Jeongah Hong — posting feedback timing**
+
+**Before, original request text:**
+
+> 그리고 댓글 남기거나 글올리면 여기서 두번째 손주가 기뻐하는 애니메이션이 잠깐 화면 중앙에 떴으면 좋겠어. 그 로딩하는 시간동안! 지금은 로딩할 때 세번째가 뜨잖아. 근데 댓글이나 글 올린 경우에만 그렇게! 
+
+**After, original follow-up text:**
+
+> 흠.. 그럼 잠시만 기다려주세요~ 이거가 나오고 업로드가 완료되면 저 손주가 기뻐하는 애니메이션이 나오면서 글 업로드가 완료됐어요 / 댓글을 달았어요! 이런 멘트가 나오는 건 어때? 지금은 잠시만 기다려주세요랑 저 기뻐하는 애니메이션이 겹쳐서 잘 안보여.
+
+- **Why it helped:** Specified the transition from waiting to successful completion, replacing an ambiguous request to celebrate during loading. J02/J03 in the prompt log preserve the same inputs and attachment context.
+
+## 6. Manual Fixes and Why
+
+- **Human-applied changes:** Daehyeop reported manual inspection, with no specific handwritten correction supplied.
+- **Attribution:** Agent-applied corrections are not counted as human rewrites. Under v1.1, all AI-generated code does not require marking; a short nearby comment is appropriate when it helps locate a manual fix discussed here. No such marker is claimed in this draft.
+
+## 7. Takeaway for Iteration 3
+
+- Record tool/model, original inputs, failure evidence, and manual-edit reasons alongside each adopted change.
+- Review the full relevant sessions before finalizing team findings; check resource lifetimes and UI transitions against the code.
