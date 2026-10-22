@@ -135,3 +135,179 @@ That is, Junha should fix the starting point of our project.
 #### Next check-ins
 
 - Next meeting (iteration 2 kick off) will be  **Sun day, October 11**
+
+## Iteration 2
+
+### October 11, 2026 — Iteration 2 Kickoff and Family Context Evaluation Planning
+
+**Time:** 17:04–17:48 KST  
+**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeonga Hong
+
+#### Key decisions
+
+- Extend family context beyond names and relationships to include shared acquaintances, pets, familiar places, and past events.
+- Build a complete family storyline and test bed before dividing the context implementation into separate features. Include scenarios spanning a week to a month to evaluate how the system retains changing information.
+- Compare the current prototype under different context conditions: no context, names only, names and relationships, and names, relationships, and the post author. Archive the baseline results for later comparisons.
+- Survey graph-based memory, retrieval, and context compression before settling on the implementation. Context preparation should support STT correction and comments that meaningfully connect to family history.
+- Record task owners, test criteria, and planned validation before implementation. Prioritize the UI and backend issues collected during Iteration 1 alongside the AI work.
+
+#### Action items
+
+- **Jeonga:** Prepare the test-bed prompt and family storyline, including confusing Korean names, relationships, and varied speech situations, by **October 15**.
+- **Junha, Jangha, Daehyeop:** Independently survey LLM memory and context-management approaches and share findings by **October 15**.
+- **Team:** Run and archive baseline prototype evaluations using the test scenarios.
+- **Team:** Group the remaining prototype feedback by feature and priority, then divide the implementation tasks after reviewing the survey results.
+
+#### Next check-ins
+
+- Hold an intermediate progress and feedback meeting at **22:00 on October 14**.
+- Review the survey and test-bed work on **October 15**, then allocate coding tasks at the Friday meeting.
+
+### October 13, 2026 — Graphiti Prototype Review and Iteration 2 Scope
+
+**Time:** 22:05–22:57 KST  
+**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeonga Hong
+
+#### Key decisions
+
+- Focus Iteration 2 on building a Neo4j-backed Graphiti context store and passing relevant family history to the LLM.
+- Defer photo-based identity recognition and image-based context matching. Continue with text-based family relationships and event history for this iteration.
+- Exclude recommendations based on comparisons between different families. Keep each family's context within its own group.
+- Prepare objective facts from post content before storing them as episode context, and include basic family information in the prompt.
+- Explore time-based prompts or notifications that encourage relatives to follow up on family events. Keep the remaining feature scope limited while the graph and LLM integration are established.
+
+#### Implementation notes
+
+- Daehyeop demonstrated Graphiti's entity, episode, and community structures. Graph construction was slow enough to require background processing, while retrieval was responsive in the initial test.
+- The team discussed handling changing facts through temporal information and retrieving only history relevant to the current post or question.
+
+#### Action items
+
+- **Daehyeop:** Complete and share the graph database construction setup by the morning of **October 14**, and add a basic family-information prefix to prompts.
+- **Jangha:** Refine the format of retrieved graph information and the preprocessing needed for LLM input.
+- **Junha, Jangha:** Use the shared database to connect the summary and AI features.
+- **Junha:** Develop concrete cases that demonstrate why preserving family context improves the app's responses.
+
+#### Next check-ins
+
+- Meet around the **October 14 lab session** to review the database and integration progress.
+
+### October 14, 2026 — AI Worker Architecture and Evaluation Design
+
+**Time:** 15:26–16:03 KST
+**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeonga Hong
+
+#### Key decisions
+
+- Preprocess posts into objective facts before storing family history, then use the prepared history for digest generation.
+- Evaluate retrieval quality and whether generated responses use information relevant to the post. Define measurable criteria and a scoring rubric for the test scenarios.
+- Refine prompts and constraints to improve response quality while considering latency and token costs for personalized summaries.
+- Explore a shared character interface with animations during AI processing to make waiting easier for users.
+
+#### Implementation notes
+
+- Daehyeop presented a shared searching worker and a construction worker for each family. Construction workers process queued graph updates asynchronously.
+- The team compared direct user questions with a flow where an LLM generates search questions before producing a response. Summary requests could involve several seconds of delay and additional model calls.
+
+#### Action items
+
+- **Daehyeop:** Clean up and upload the implemented worker and AI integration commits before dinner, and implement preprocessing before history storage.
+- **Jangha:** Develop retrieval and response-quality metrics and a scoring rubric using the test scenarios.
+- **Team:** Improve the prompts, explore the character UI, and record individual tasks in the shared document.
+
+#### Next check-ins
+
+- Review progress at **20:00 on October 16**.
+
+### October 15, 2026 — UI Progress, Character Design, and Prompt Evaluation
+
+**Time:** 21:59–22:58 KST 
+**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeonga Hong
+
+#### Key decisions
+
+- Use preset characters for the initial implementation and defer generating avatars from individual users' faces. Explore family-themed loading animations, with the final visual style still to be decided.
+- Drop the paid 3D conversion tool and investigate free character and animation assets. Review a warmer, pencil-style direction after discussing concerns about the generated 3D designs.
+- Test the Luna model on the same cases used for GPT-4.1 before deciding whether the model change resolves the observed errors.
+- Make subject identification and avoiding invented family relationships central evaluation criteria. Also assess retrieval latency, relevance, history retention, and filtering of incorrect history.
+- Add swipeable photo viewing and review the crop ratio for the multi-photo interface.
+
+#### Implementation notes
+
+- Jeonga demonstrated password validation and masking, multiple-photo selection with a limit of five, and separate text and voice comment controls.
+- Junha's prompt tests exposed confusion about who performed an action, unsupported family relationships, nickname interpretation errors, and prompt-injection cases.
+- Daehyeop outlined further worker integration and family-relationship database changes to improve how prompts identify relatives.
+
+#### Action items
+
+- **Daehyeop:** Switch the model for comparison testing and continue improving the worker integration and family-relationship structure.
+- **Junha:** Re-run the prompt tests with Luna and prepare character design candidates for team review.
+- **Jangha:** Improve image descriptions and captions, design retrieval queries, and refine the evaluation metrics.
+- **Jeonga:** Improve photo swiping and cropping, investigate free character assets and their costs, and prepare a pencil-style design reference.
+- **Team:** Agree on a consistent visual style and define clear success and failure criteria for AI outputs.
+
+#### Next check-ins
+
+- Continue the design discussion on the morning of **October 16**.
+- Review implementation and evaluation progress at the **October 16 evening meeting**.
+
+### October 16, 2026 — Family Tree Changes, Prompt Selection, and Presentation Planning
+
+**Time:** 19:59–20:44 KST 
+**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeonga Hong
+
+#### Key decisions
+
+- Separate adding people to a family tree from selecting the joining user's position. Support relatives without registered accounts and represent parent-child and spouse relationships explicitly.
+- Provide a short, post-focused summary first, then let users request family-history-based follow-up through a character button.
+- Adopt the more detailed summary instructions after comparing relationship errors and prompt-injection cases. Use prompt option C for follow-up question generation, explicitly separating subjects and allowing up to five questions.
+- Evaluate factual consistency, correct relationships and actions, and robustness to prompt injection. Continue discussing dataset construction and the exact scoring procedure at the next meeting.
+- Submit changes through separate feature branches and pull requests, with Daehyeop reviewing the PRs.
+
+#### Implementation notes
+
+- Jeonga demonstrated multi-photo selection and deletion, square photo crops, larger removal controls for older users, and character placement for posting, guidance, and follow-up questions.
+- The team considered collecting images and generating matching stories, as well as using an existing social-post dataset, to reduce manual test-data preparation.
+
+#### Action items
+
+- **Junha:** Upload the follow-up button and prompt changes on **October 17**, and prepare suitable images and test cases.
+- **Jangha:** Upload the construction-related changes on **October 18** and develop the dataset and evaluation plan with Junha.
+- **Daehyeop:** Prepare the system architecture and technical approach sections for the presentation, and review the feature PRs.
+- **Jeonga:** Prepare the project summary, title, and concept sections, assemble the presentation, and reduce the intensity of red UI elements to improve readability.
+- **Team:** Share presentation content by the next meeting so Jeonga can assemble the slides and collect feedback.
+
+#### Next check-ins
+
+- The next meeting was planned for **19:30 on October 17**.
+- Aim to assemble the slides by **October 18**, ahead of the **October 19 evening submission deadline**.
+
+### October 17, 2026 — Retrieval Benchmark Design and Presentation Preparation
+
+**Time:** 17:27–17:55 KST  
+**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeonga Hong
+
+#### Key decisions
+
+- Keep the core and probe post structure, with roughly 30–40% of follow-up events assigned to other family members so retrieval cannot rely only on the original author.
+- Prioritize retrieval of relevant follow-up and updated facts. Also evaluate whether responses use that evidence, reject distractors, and address relatives correctly.
+- Keep the initial summary fast and focused on the current post. Retrieve family history during the follow-up question stage.
+- Define reference answers using the target, value, and supporting post IDs so distractors and changed facts can be evaluated precisely.
+- Compare the memory PR and construction changes using the same model and metrics. Start with about 100 posts and compare graph retrieval with supplying the full history, considering input-token cost as well as answer quality.
+
+#### Implementation notes
+
+- Junha reported a test set containing 40 photo posts and 60 text posts. Larger collections were discussed as a further test of context handling and retrieval cost.
+- The proposed test-data format used member placeholders in captions and explicit viewer-author relationships for checking personalized responses.
+
+#### Action items
+
+- **Jangha:** Refine reference answers to include targets, values, and evidence post IDs, and preserve the balanced author assignment in the generated scenarios.
+- **Junha, Jangha:** Run the memory and graph-construction comparisons with a shared model, dataset, and evaluation criteria.
+- **Daehyeop:** Send the architecture and technical content for the presentation to Jeonga after dinner.
+- **Jeonga:** Assemble the slides from the shared material and post them in the team chat that evening for feedback.
+
+#### Next check-ins
+
+- Meet again on **October 24**
+- Complete the presentation review before the **October 19 submission deadline**.
