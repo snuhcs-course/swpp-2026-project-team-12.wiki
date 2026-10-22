@@ -76,7 +76,7 @@ Full prompts and source notes: [Prompt Log – Iteration 1](Prompt-Log#iteration
 - Record the prompt, reviewer, test result, and any manual edit with each adopted feature.
 - Supply target files and a shared repository commit before requesting documentation or cross-file changes.
 
-
+----------------
 # Iteration 2
 
 **Written by:** Jeongah Hong | **Contributors:** Jeongah Hong, Daehyeop Kim, Jangha Lee, Junha Ham
