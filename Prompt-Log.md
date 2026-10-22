@@ -119,3 +119,9 @@ Original requests are retained below. Excerpts and shortened-history records are
 | Jangha Lee | **Create media for a speech-related test** · Original input text<br>이 텍스트 우리 STT 있는걸로 변환해서 test_media에 넣어줄래?<br><br> |
 | Jangha Lee | **Authorize the one-time action** · Original input text<br>넵 이번만 허용<br> |
 | Jangha Lee | **Apply the same changes to the inline-actions branch** · Original input text<br>feature/frontend-inline-post-actions<br><br>여기 브랜치ㅔ 똑같이 수정한거 ㅗㄹ리고 싶ㅇ<br> |
+| Junha Ham | **Build and validate scaled family datasets** · Original input text<br>MemoryQA를 기반으로 4인 가족의 테스트베드를 구성해줘. 과거 기록은 100/200/300개, 사진은 40/80/120장으로 확장하고, 공통 평가 게시글 20개와 질문 30개를 사용해줘. 작성자·가족 관계·시간을 반영하고, 모든 규모에서 정답과 근거 게시글 ID가 유효한지 검수해줘. |
+| Junha Ham | **Compare Full History and Graphiti** · Original input text<br>동일한 질문 30개를 100/200/300개 기록 규모에서 Full History와 Graphiti로 각각 3회씩, 총 540회 비교해줘. 모델은 Luna Fast를 사용하고 공유 앱 코드는 변경하지 마. 질문 시점 이후 기록은 제외하고, 실제 답변·검색 근거·입출력 토큰·응답 시간을 저장해줘. |
+| Junha Ham | **Analyze retrieval quality and resource costs** · Original input text<br>실험 결과를 정답 충족률·정확도·근거 확보율·기억 갱신 오류·토큰·응답 시간으로 분석해줘. Full History를 1.00으로 두고 Graphiti의 상대 비율을 제시해줘. 실패 원인은 기억 추출·검색·답변 생성 단계로 구분해줘. |
+| Junha Ham | **Evaluate and revise the summary prompt** · Original input text<br>현재 Post Summary 프롬프트를 정상 사례와 Edge Case로 평가하고 baseline을 기록해줘. 실패한 답변을 근거로 수정안을 만든 뒤, 같은 사례로 다시 비교해줘. 특정 사례에만 맞춘 수정인지 확인할 수 있도록 추가 검증 사례도 구성해줘. |
+| Junha Ham | **Separate basic summaries from follow-up questions** · Original input text<br>Post Summary를 기본 요약과 추가 질문으로 분리해서 평가해줘. 기본 요약은 본문·사진의 사실을 정확히 전달하는지와 Prompt Injection으로 왜곡되는지를 확인하고, 추가 질문은 가족의 과거 기록을 올바르게 반영하는지 평가해줘. 간결한 지시안과 상세 지시안을 같은 조건에서 비교해줘. |
+| Junha Ham | **Refine search-question decomposition** · Original input text<br>3-way 흐름에서 검색이 필요한 시점과 질문을 분리하는 기준을 구체화해줘. 대상·독립적인 속성·사건 시점이 다르면 검색 질문을 나누고, 최대 5개까지 생성하도록 해줘. 필요한 근거를 모두 확보했는지와 최종 답변이 질문을 모두 해결했는지를 구분해서 평가해줘. |
