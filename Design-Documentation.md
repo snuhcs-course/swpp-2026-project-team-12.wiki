@@ -4,15 +4,15 @@
 
 ## Contents
 
-1. [Document Revision History](about:blank#1-document-revision-history)
-2. [Purpose and Design Scope](about:blank#2-purpose-and-design-scope)
-3. [System Design](about:blank#3-system-design)
-4. [Design Details](about:blank#4-design-details)
-5. [UI and Accessibility Design](about:blank#5-ui-and-accessibility-design)
-6. [Runtime and Deployment](about:blank#6-runtime-and-deployment)
-7. [Limitations and Implementation Roadmap](about:blank#7-limitations-and-implementation-roadmap)
-8. [Design Patterns](about:blank#8-design-patterns)
-9. [Implementation References](about:blank#9-implementation-references)
+1. [Document Revision History](#1-document-revision-history)
+2. [Purpose and Design Scope](#2-purpose-and-design-scope)
+3. [System Design](#3-system-design)
+4. [Design Details](#4-design-details)
+5. [UI and Accessibility Design](#5-ui-and-accessibility-design)
+6. [Runtime and Deployment](#6-runtime-and-deployment)
+7. [Limitations and Implementation Roadmap](#7-limitations-and-implementation-roadmap)
+8. [Design Patterns](#8-design-patterns)
+9. [Implementation References](#9-implementation-references)
 
 ## 1. Document Revision History
 
