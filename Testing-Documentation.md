@@ -7,37 +7,43 @@
 
 ## 1. Test Responsibility & Schedule
 
+### Test Responsibility
+
+| Component / Architectural Layer | Test Owner | Responsibility |
+|---|---|---|
+| MemoryQA dataset, reference answers, and family-memory QA evaluation | Junha | Creates and maintains the frozen evaluation dataset, reference answers, evaluation metrics, and failure analysis. |
+| Django backend service and model layer | Jangha | Maintains unit tests for validation, relationship rules, model constraints, media processing, serialization, and provider-boundary behavior. |
+| Django backend API layer | Jangha | Maintains integration tests for authentication, family permissions, posts, comments, voice replies, media access, and API error contracts. |
+| Android frontend instrumentation layer | Daehyeop | Maintains Android device/emulator tests for feed refresh, recording, image UI, posting feedback, inline audio, comments, questions, and Android-to-Django API integration. |
+
+### Policy for New Code
+
+- The author of a feature is responsible for writing or updating tests for the changed behavior in the same pull request.
+- A pull request must include tests for new business rules, API endpoints, bug fixes, or UI behavior when the behavior is testable.
+- When a live external dependency cannot be used reliably in automated tests, the feature author must test the application boundary with mocks and document the limitation.
+- The reviewer checks that changed behavior has corresponding test evidence before approving the pull request.
+- If a test cannot be added, the PR description must explain why and describe the manual validation performed.
+
 ### Test Execution Schedule
 
-| Scope | Owner | Schedule |
-| --- | --- | --- |
+| Test Scope | When Executed | Required Before Merge |
+|---|---|---|
+| Backend unit and integration tests | Before requesting PR review and again after changes requested during review | All relevant tests must pass. |
+| Backend coverage report | At the end of each iteration and when backend test scope changes significantly | Overall coverage target and relevant component targets must be checked. |
+| Android instrumentation tests | Before requesting PR review for Android changes and after changes requested during review | Affected tests must pass. The full suite must be rerun before merging frontend-wide changes. |
+| MemoryQA evaluation | At the end of an iteration or when retrieval, prompts, or evaluation data change | Evaluation metrics and failure analysis must be recorded. |
+| Full integration validation | Before merging interacting frontend and backend branches | Relevant backend tests, Android tests, and manual integration checks must be completed. |
+
+The project currently records these checks manually through local test commands, pull request discussions, and iteration reports. It does not yet use automatically enforced CI, scheduled nightly testing, or branch-protection rules.
+
+### Current Iteration 2 Execution Record
+
+| Scope | Owner | Schedule / Result |
+|---|---|---|
 | MemoryQA dataset, reference answers, and family-memory QA evaluation | Junha | Iteration 2 evaluation completed on October 22, 2026 |
-
-### Pull Request and Merge Requirements
-
-Changes are submitted through separate feature branches and pull requests.
-The October 16 meeting assigned PR review to Daehyeop.
-
-During Iteration 2, Junha performed additional manual validation:
-
-- PR #13 recorded 45 passing backend tests and one skipped live test.
-- PR #17/#18 were checked together for build, lint, UI behavior,
-family-room consistency, and photo memory usage. Blocking findings
-were followed by fixes and rechecks.
-- Integration PR #21 recorded a conflict-free merge preview and
-119 backend tests: 116 passed and three skipped.
-
-Proposed checks for subsequent merges:
-
-- Run tests covering the changed behavior and affected existing features.
-- For Android changes, require the debug build, lint, and affected
-instrumentation tests to pass.
-- Fix and recheck blocking correctness, privacy, and resource-use issues.
-- Validate interacting branches together before integration.
-- Record the tested revision, commands, results, and reasons for skipped tests.
-
-These records demonstrate manual review and validation; they do not
-establish automatically enforced CI or branch-protection requirements.
+| Backend unit and integration testing | Jangha | October 23, 2026: 14 passed, 0 failed, 0 skipped; overall backend coverage 71% |
+| Android instrumentation testing | Jangha | October 23, 2026: 51 executed, 47 passed, 4 failed on a Samsung SM-S931N physical device |
+| Context-retrieval and family-memory evaluation dataset | Jangha | Prepared under `testbed/iter3_context_retrieval` for Iteration 3 evaluation |
 
 ## 2. Unit Testing & Integration Testing
 
@@ -156,7 +162,9 @@ adb reverse tcp:8000 tcp:8000
 | Android frontend code coverage | AndroidJUnit4, AndroidX Test Runner | 60% | Not measured | Not assessed | 10/23 | No code-coverage report generated |
 | Android frontend test pass rate | AndroidJUnit4, AndroidX Test Runner | 100% | 92.2% (47/51) | Fail | 10/23 | `client/app/build/reports/androidTests/connected/debug/index.html` |
 
-Attach screenshots of the backend terminal coverage output, backend HTML coverage report, and Android HTML test report as supporting evidence.
+| ![이미지1](https://github.com/user-attachments/assets/09707dc7-6191-41c2-b3fa-05f5773a0a93) | ![이미지2](https://github.com/user-attachments/assets/76492332-df02-467f-a1dc-f1a77caa6406) |
+| :---: | :---: |
+| Backend | Frontend |
 
 #### Backend test result and failure analysis
 
