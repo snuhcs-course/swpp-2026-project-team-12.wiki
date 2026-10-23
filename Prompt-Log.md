@@ -36,89 +36,13 @@ Original requests are retained below. Excerpts and shortened-history records are
 | Jeongah Hong | **Show celebration during posting** · Original input text<br>그리고 댓글 남기거나 글올리면 여기서 두번째 손주가 기뻐하는 애니메이션이 잠깐 화면 중앙에 떴으면 좋겠어. 그 로딩하는 시간동안! 지금은 로딩할 때 세번째가 뜨잖아. 근데 댓글이나 글 올린 경우에만 그렇게! |
 | Jeongah Hong | **Separate loading and success feedback** · Original input text<br>흠.. 그럼 잠시만 기다려주세요~ 이거가 나오고 업로드가 완료되면 저 손주가 기뻐하는 애니메이션이 나오면서 글 업로드가 완료됐어요 / 댓글을 달았어요! 이런 멘트가 나오는 건 어때? 지금은 잠시만 기다려주세요랑 저 기뻐하는 애니메이션이 겹쳐서 잘 안보여.
 | Jangha Lee | **Photo crawling and caption feasibility** · Original input text<br>지금 이 폴더에 대한 test 데이터베이스를 만드려고 해.<br><br>먼저, 너가 이것들 할 수 있는지 답변해줘.<br><br><br><br>1. 웹에서 필요한 사진 크롤링<br>2. 사진에 어울리는 코멘트 달기<br> |
-| Jangha Lee | **Inspect the feed schema** · Original input text<br>지금 폴더 내 feed의 형태를 볼래?<br> |
-| Jangha Lee | **Identify feed fields** · Original input text<br>ㅇㅇ 그 feed 이루고 있는 필드들을 먼저 확인해주<br> |
 | Jangha Lee | **Define a four-person family evaluation dataset** · Original input text<br>테스트 데이터를 가족 4인 기준 일주일치 데이터로 구성하고 싶어요. 우리가 확인해야할 요소들은 다음과 같아요.<br><br><br><br>1. 새로운 feed가 들어왔을 때, LLM이 graphiti를 통해 neo4j 데이터베이스에서 어떤 메모리를 retrieve해오는지<br>2. retrive해온 context를 LLM이 feed에 대한 comment에 얼마나 반영하고 얼마나 filter out 하는지<br>3. 가족마다 feed에 다른 comment가 나오는지<br> |
 | Jangha Lee | **Choose quantitative evaluation metrics** · Original input text<br>위의 3가지 metric을 정량적으로 평가한다면 어떤 metric이 좋을까요?<br> |
 | Jangha Lee | **Measure personalization with rules** · Original input text<br>personalization accuracy도 정량적인 rule based로 잴 수 있도록 테스트 데이터를 구성할 수 이쓸까요?<br> |
-| Jangha Lee | **Connect core feeds and follow-up records** · Original input text<br>개인화는 흠 우선 올바른 관계만 보도록 짜야겠네요.<br><br>당신이 얘기한 것처럼, feed 기록에 몇가지 core feed가 있고, 거기에서 줄기쳐서 나가는 느낌으로 구성하면 정량적으로 tracking 가능한 데이터베이스를 구축할 수 있을 것 같죠?<br> |
 | Jangha Lee | **Build a configurable family testbed** · Original input text<br>core feed에 따른 sub feeds를 한명만이 올리는게 아니라, 서로 다른 사람들도 올릴 수 잇는 simulation을 만들면 좋을거 같아요. 가족 인원 수 및 관계 선택, 게시물 개수 선택 가능하도록 swpp-2026-project-team-12/test 폴더 만들어서 구현해볼래요? 사건들을 먼저 정의하고, 적절한 사진을 ㅞㅂ 크롤링해오는 방식으로 구현.<br> |
-| Jangha Lee | **Check the current test results** · Original input text<br>혹시 지금꺼 테스트 결과는 어떻게 나오나요?<br> |
-| Jangha Lee | **Find realistic photos with people** · Original input text<br>혹시 위키피디아 사진은 너무 사물만 잡아서 현실성이 없는 것 같은데, 인물도 포함되는 사진들이 좀 있는 클롤링 할 곳은 업승ㄹ까요?<br> |
-| Jangha Lee | **Apply the photo-source revision** · Original input text<br>네 한번 그렇게 수정해줄래요<br> |
-| Jangha Lee | **Check Openverse and Flickr API requirements** · Original input text<br>openverse, flikr 둘다 key가 피룡해?<br> |
-| Jangha Lee | **Diagnose Openverse access** · Original input text<br>openverse가 ㅗ애 안되는거야?<br> |
-| Jangha Lee | **Check Pexels API pricing** · Original input text<br>pexels API ㅠ료임?<br> |
-| Jangha Lee | **Report Pexels API-key unavailability** · Original input text<br>pexels API key가 currently 안된대...<br> |
-| Jangha Lee | **Select photos through direct web browsing** · Original input text<br>혹시 API 방식 말고 너가 직접 웹에서 골라오는건 안되는건가?<br> |
-| Jangha Lee | **Confirm configuration-based reuse** · Original input text<br>python test\dataset_builder.py --config test\config.example.json<br><br>그러면 여기서 config만 바꾸면 다른 사람도 쉽게 쓸 수 있는거죠<br> |
-| Jangha Lee | **Align post counts with the event catalog** · Original input text<br>post count가 바뀌면, 그에 맞춰 event_catalog를 적당히 바꾸주면 되지 않나요?<br> |
-| Jangha Lee | **Expand the catalog to forty events** · Original input text<br>혹시 event_catalog를 40개로 맞출 수 있을까요?<br> |
-| Jangha Lee | **Keep configuration and event catalog aligned** · Original input text<br>아 지금 보니까 config 바뀌면 event catalog에 적당히 추가해야겠네요?<br> |
-| Jangha Lee | **Document event configuration for other agents** · Original input text<br>혹시 다른 사람들이 agent에게 시킬 수 있도록, 새로운 event로 config 만들때 참고할 문서 좀<br> |
 | Jangha Lee | **Visualize feed relationships as a graph** · Original input text<br>지금 저희 폴더 안에 있는거 혹시 이쁘게 그래프 형태 (node: feed 내용)으로 구성해서 visualize해줄래요?<br> |
-| Jangha Lee | **Locate the graph preview** · Original input text<br>음 어디서 화긴해요? 안보이는데<br> |
-| Jangha Lee | **Display photos in the visualization** · Original input text<br>혹시 사진도 보이게 해줄래요?<br> |
-| Jangha Lee | **Clarify the image acquisition method** · Original input text<br>지금 이미지 크롤링 방식이 아니지?<br> |
-| Jangha Lee | **Explain the configuration-to-dataset workflow** · Original input text<br>지금 우리 테스트 베드 만드는 방식을 설명해줘. config가 주어진 상태에서<br> |
 | Jangha Lee | **Add six story threads and a larger family** · Original input text<br>혹시 또 다른 story config를 6개 만들어주고, 가족 구성원 6명 (아들, 어머니, 아버지, 할아버지,할머니)으로 일주일치 데이터셋 한번 더 만들어볼까? 먼저 config에 내용 담고, thread_ids 6개 추가하는거부터 해봅시다<br> |
-| Jangha Lee | **Add the new events to the catalog** · Original input text<br>이것들 event_catalog에 추가해줄래?<br> |
-| Jangha Lee | **Search photos for each event** · Original input text<br>그럼 이제 catalog별로 feed에 들어갈 이미지 직접 search해줘<br> |
-| Jangha Lee | **Create an HTML preview for the new dataset** · Original input text<br>얘도 똑가티 html 파일 하나 만들어줘<br> |
-| Jangha Lee | **Explain post-author distribution** · Original input text<br>혹시 지금 게시물 분배 방식이 어떻게 되지?<br> |
-| Jangha Lee | **Make author distribution more realistic** · Original input text<br>근데 이렇게 하면 좀 현실성이 떨어지는거 같기도.. 보통 core 게시물 올린 사람이 주로 나머지 게시물들도 올리지 않나? 완전 순환형은 좀 빡센거 같은데<br> |
-| Jangha Lee | **Apply the revised author distribution** · Original input text<br>네 그렇게 해서 바꿔볼까요?<br> |
-| Jangha Lee | **Check the demo branch freshness** · Original input text<br>혹시 지금 iter-2-demo에 있는게 up-to-date인지 확인해볼래요?<br> |
-| Jangha Lee | **Explain the value of Neo4j** · Original input text<br>neo4j DB를 쓰는것의 장점이 있을까요? 그냥 DB보다<br> |
-| Jangha Lee | **Assess context hallucination risk** · Original input text<br>LLM이 context를 hallucination할 일이 없을까요?<br> |
-| Jangha Lee | **Consider a separate test repository and submodule** · Original input text<br>이 test 코드 내용은 repo로 파서 원ㄹ repo의 submoudle로 만들고자 합니다. 어떻게 생각하시나요?<br> |
-| Jangha Lee | **Consider a standalone test repository** · Original input text<br>submodule 말고 그냥 독립적으로 가능한 repo로 짜는건?<br> |
-| Jangha Lee | **Choose a clean integration boundary** · Original input text<br>뭔가 기존 코드 베이스와 가장 깔끔하게 붙는 방식이 뭘까요?<br> |
-| Jangha Lee | **Keep the testbed independent of application code** · Original input text<br>음 근데 이건 기존 어플 코드에 엮이지 않았으면 좋겠는데<br> |
-| Jangha Lee | **Check backend branch freshness** · Original input text<br>현재 branch가 가장 최근인가? backend 폴더 기준<br> |
-| Jangha Lee | **Minimize testbed dependencies on the backend** · Original input text<br>흠 그러면 일단 저희 작업을 하시죠. 제 생각엔 생성 코드가 어플 코드에 의존하는건 좋은데, 그 반대가 생기면 너무 복잡할듯해서 test 폴더에서 backend 폴더를 최대한 조금 부른채로 가능하도록<br> |
-| Jangha Lee | **Explain testbed phases** · Original input text<br>phase는 뭘 의미하는거야?<br> |
-| Jangha Lee | **Merge agent guidance into the README and clean files** · Original input text<br>AGENTS.md 없애고 리드미에 병합해줘. 그리고 그럼 이제 test 내 필요없는 파일들은 삭제하자<br> |
-| Jangha Lee | **Explain how to use the testbed** · Original input text<br>그러면 이 testbed 사용법 좀 알려줘봐<br> |
-| Jangha Lee | **Refactor automation by phase** · Original input text<br>자동화가 너무 안되는거 같은데, 코드를 좀 잘 factorize해봅시다 phase 별로<br> |
-| Jangha Lee | **Expose separate functions for each phase** · Original input text<br>seed_database 말고 걍 각 phase의 함수를 따로 만들면 안되나?<br> |
-| Jangha Lee | **Document automatic curated-source generation** · Original input text<br>이제 된 것 같고, curated sources는 AI가 자동으로 event_catalog 보고 채우라고 해야돼요. 리드미에 추가<br> |
-| Jangha Lee | **Explain the execution sequence** · Original input text<br>그러면 이제 작동 순서와 원리 설명좀<br> |
-| Jangha Lee | **Add evaluation and step-completion messages** · Original input text<br>evaluate 하는 phase 넣어줄래 그럼?<br><br>그리고 좀 깔끔하게 하기 위해서 cmd 출력에 각 step 끝나면 끝났다는 문구 display되도록해줘<br> |
-| Jangha Lee | **Inspect backend changes affecting the testbed** · Original input text<br>혹시 testbedㅔ서 참조하는 backend 폴더 내 파ㅣㄹ들 중에 꼭 봐야할 바뀐 내용ㅇ 있는지 확인해볼래?<br> |
-| Jangha Lee | **Check compatibility with on-demand QA** · Original input text<br>그니까 지금은 필요할때만 qa가 이뤄지기 때문에 그냥 하면 의미가 없을 것이라는거죠?<br> |
-| Jangha Lee | **Adapt the testbed to follow-up QA** · Original input text<br>저희는 qa에 댛ㄴ test를 해야하니, 그ㅔ 맞춰서 바꿔봅시다. 해당 부분 backend 코드도 fetch 해오고<br> |
-| Jangha Lee | **Explain the default database path** · Original input text<br>만약에 DJANGO_DB_PATH를 explicit하게 안넣어주면 어떻게 되지?<br> |
-| Jangha Lee | **Review readiness for sharing** · Original input text<br>아 네 알겠습니다. 그러면 이제 올릴 준비가 다 된걸까요?<br> |
-| Jangha Lee | **Group input JSON and limit commit scope** · Original input text<br>testbed 내에 json 파일ㄷ르 input 폴더에 묵어버리자.<br><br>그리고 커밋은 testbed에 필수적인 변경만<br> |
-| Jangha Lee | **Prepare a testbed branch and pull request** · Original input text<br>branch를 새로 파서 Pull request 올려야함. testbed/~ 이런 식으로<br> |
-| Jangha Lee | **Draft an English PR change description** · Original input text<br>PR에 changes를 영어로 달고 싶어 텍스트만 줘<br> |
-| Jangha Lee | **Switch to the integration branch** · Original input text<br>현재 iteration-2-demo 브랜치로 이동하고 싶으면 어떻게 하면 돼?<br> |
-| Jangha Lee | **Inspect relationship-aware summary personalization** · Original input text<br>지금 이동한 브랜치에, 혹시 feed 올라왔을때 기본 LLM 요약이 user마다 호칭 반영이 되는지 아님 모두 동일 적용인지 확인해볼래?<br> |
-| Jangha Lee | **Locate the summary prompt for tone changes** · Original input text<br>그리고 ~다는 너무 딱딱한데, 혹시 prompt 어디 코드에서 바꾸나요?<br> |
-| Jangha Lee | **Explain the default post-summary pipeline** · Original input text<br>지금 근데 feed가 들어오면 기본 요약은 어떻게 구해지는거지?<br> |
-| Jangha Lee | **Run sample post-summary tests** · Original input text<br>혹시 post summary 부분만 test 해보고 싶은데, sample 기준으로 돌려보는 command좀<br> |
-| Jangha Lee | **Test summaries from multiple family perspectives** · Original input text<br>할머니 말고 다른 사람 입장에서도 test 해봐야 돼요<br> |
-| Jangha Lee | **Diagnose a skipped live-summary test** · Original input text<br><details><summary>Read prompt</summary>  Applying contenttypes.0001_initial... OK<br>  Applying contenttypes.0002_remove_content_type_name... OK<br>  Applying auth.0001_initial... OK<br>  Applying auth.0002_alter_permission_name_max_length... OK<br>  Applying auth.0003_alter_user_email_max_length... OK<br>  Applying auth.0004_alter_user_username_opts... OK<br>  Applying auth.0005_alter_user_last_login_null... OK<br>  Applying auth.0006_require_contenttypes_0002... OK<br>  Applying auth.0007_alter_validators_add_error_messages... OK<br>  Applying auth.0008_alter_user_username_max_length... OK<br>  Applying auth.0009_alter_user_last_name_max_length... OK<br>  Applying auth.0010_alter_group_name_max_length... OK<br>  Applying auth.0011_update_proxy_permissions... OK<br>  Applying auth.0012_alter_user_first_name_max_length... OK<br>  Applying accounts.0001_initial... OK<br>  Applying families.0001_initial... OK<br>  Applying posts.0001_initial... OK<br>  Applying digests.0001_initial... OK<br>  Applying digests.0002_digest_updated_at... OK<br>  Applying posts.0002_adaptedmessage... OK<br>  Applying posts.0003_adaptedmessage_prompt_version... OK<br>  Applying replies.0001_initial... OK<br>  Applying replies.0002_voicedraft_comment_draft... OK<br>System check identified no issues (0 silenced).<br>test_live_family_member_post_summaries (developer.test_codes.test_posts.PostAPITests.test_live_family_member_post_summaries) ... skipped 'Set OPENAI_API_KEY to run live summaries'<br><br>----------------------------------------------------------------------<br>Ran 1 test in 8.478s<br><br>OK (skipped=1)<br>Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&amp;cache=shared')...<br><br>출력에 뭐가 안떠<br></details> |
-| Jangha Lee | **Investigate a failed summary status** · Original input text<br>  File "~\swpp-2026-project-team-12\backend\developer\test_codes\test_posts.py", line 176, in test_live_family_member_post_summaries<br>    self.assertEqual(result.json()["status"], "ready", result.json())<br>AssertionError: 'failed' != 'ready'<br>- failed<br>+ ready<br> : {'text': '', 'status': 'failed'}<br> |
-| Jangha Lee | **Diagnose API-key environment loading** · Original input text<br>.env에 OPENAI_API_KEY 채웠는데 왜 안되지?<br> |
-| Jangha Lee | **Provide a pasted traceback reference** · Original input text<br><br># Files pasted by the user:<br><br>## "return await answer(search, value, feature, images=images) ^^^^^^^^^^^^^^^^^^^^…": ~\.codex/attachments/f81f9e4d-1784-447e-be49-46a75e3cfe61/Pasted text.txt<br><br>Pasted text contains the user's request.<br><br>## My request:<br><br> |
-| Jangha Lee | **Consider TTS quality testing** · Original input text<br>혹시 TTS quality 테스트도 가능한가요?<br> |
-| Jangha Lee | **Locate the STT cleanup prompt** · Original input text<br>그 혹시 STT cleanup에 대한 prompt는 어디 있ㅇ<br> |
-| Jangha Lee | **Centralize the STT correction prompt** · Original input text<br>stt_corection prompt도 prompts.py에 넣어줘<br> |
-| Jangha Lee | **Recheck the incomplete prompt change** · Original input text<br>다시 확인해볼래? 수저이 잘 안됐어<br> |
-| Jangha Lee | **Explain how to run the test manually** · Original input text<br>직접 test 해보려면 어떻게 해야하지?<br> |
-| Jangha Lee | **Investigate a voice-reply HTTP 503 failure** · Original input text<br><details><summary>Read prompt</summary>----------------------------------------------------------------------<br>Traceback (most recent call last):<br>  File "~\swpp-2026-project-team-12\backend\developer\test_codes\test_voice_replies.py", line 157, in test_sample_replies_use_text_for_game_and_live_stt_for_paper<br>    self.assertEqual(prepared.status_code, 200, prepared.content)<br>AssertionError: 503 != 200 : b'{"error": "\\ub313\\uae00\\uc744 \\uc815\\ub9ac\\ud558\\uc9c0 \\ubabb\\ud588\\uc5b4\\uc694. \\ub2e4\\uc2dc \\uc2dc\\ub3c4\\ud574 \\uc8fc\\uc138\\uc694."}'<br><br>----------------------------------------------------------------------<br>Ran 1 test in 10.169s<br><br>FAILED (failures=1)<br>Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&amp;cache=shared')...<br><br>왜 error?<br></details> |
-| Jangha Lee | **Choose a commit and PR workflow** · Original input text<br>변경된 내용 PR로 올리고 싶어 같은 브랜치로의 commit으로 괜찮나? 아님 PR은 구딩?<br> |
-| Jangha Lee | **Request only the Git commands** · Original input text<br>커맨드만 알려줘<br> |
-| Jangha Lee | **Clarify branch-to-branch review** · Original input text<br>PR은 따로 없는데 그냥 브랜치에서 브랜치로 PR 올려도 될까? 무조건 검수 필요햇<br> |
-| Jangha Lee | **Clarify the same source and target branch** · Original input text<br>제 말은 지금 post-summary-follow-up-qa에서  post-summary-follow-up-qa 이거 그대로<br> |
-| Jangha Lee | **Check whether pushed commits are visible to others** · Original input text<br>그러면 commit 올리면 다른 사람들도 볼 수 있나요?<br> |
-| Jangha Lee | **Request the commit and push sequence** · Original input text<br>그냥 커밋 올리는게 좋을거 같아. 커맨드 순서 알려줄래?<br> |
-| Jangha Lee | **Apply the same changes on another branch** · Original input text<br>브랜치 옮겨서 그 브랜치에 동일하게 push하려면 어떻게 해?<br> |
-| Jangha Lee | **Create media for a speech-related test** · Original input text<br>이 텍스트 우리 STT 있는걸로 변환해서 test_media에 넣어줄래?<br><br> |
-| Jangha Lee | **Authorize the one-time action** · Original input text<br>넵 이번만 허용<br> |
-| Jangha Lee | **Apply the same changes to the inline-actions branch** · Original input text<br>feature/frontend-inline-post-actions<br><br>여기 브랜치ㅔ 똑같이 수정한거 ㅗㄹ리고 싶ㅇ<br> |
+| Jangha Lee | **Minimize testbed dependencies on the backend** · Original input text<br>제 생각엔 생성 코드가 어플 코드에 의존하는건 좋은데, 그 반대가 생기면 너무 복잡할듯해서 test 폴더에서 backend 폴더를 최대한 조금 부른채로 가능하도록<br> |
 | Junha Ham | **Build and validate scaled family datasets** · Original input text<br>MemoryQA를 기반으로 4인 가족의 테스트베드를 구성해줘. 과거 기록은 100/200/300개, 사진은 40/80/120장으로 확장하고, 공통 평가 게시글 20개와 질문 30개를 사용해줘. 작성자·가족 관계·시간을 반영하고, 모든 규모에서 정답과 근거 게시글 ID가 유효한지 검수해줘. |
 | Junha Ham | **Compare Full History and Graphiti** · Original input text<br>동일한 질문 30개를 100/200/300개 기록 규모에서 Full History와 Graphiti로 각각 3회씩, 총 540회 비교해줘. 모델은 Luna Fast를 사용하고 공유 앱 코드는 변경하지 마. 질문 시점 이후 기록은 제외하고, 실제 답변·검색 근거·입출력 토큰·응답 시간을 저장해줘. |
 | Junha Ham | **Analyze retrieval quality and resource costs** · Original input text<br>실험 결과를 정답 충족률·정확도·근거 확보율·기억 갱신 오류·토큰·응답 시간으로 분석해줘. Full History를 1.00으로 두고 Graphiti의 상대 비율을 제시해줘. 실패 원인은 기억 추출·검색·답변 생성 단계로 구분해줘. |
