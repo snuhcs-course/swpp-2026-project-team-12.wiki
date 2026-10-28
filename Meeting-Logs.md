@@ -311,3 +311,56 @@ That is, Junha should fix the starting point of our project.
 
 - Meet again on **October 24**
 - Complete the presentation review before the **October 19 submission deadline**.
+
+### October 24, 2026 — Iteration 2 Review and Testing Preparation
+
+**Time:** 21:08–21:46 KST  
+**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
+
+#### Key decisions
+
+- Prioritize testing, with clear methods, metrics, and reasons for choosing them. Include a heuristic evaluation based on lecture 8-2 in the testing document, using recorded usability issues and feedback.
+- Complete urgent database changes before family testing to avoid having to migrate users' existing posts and family information after deployment.
+- Consolidate photo storage in the post table, replacing the separate post-photo structure with a list of image hash keys for each post.
+- Review how detailed summaries for storing photo information and personalized summaries for users work together. Resolve the design choices in a separate discussion.
+- Prepare for user acceptance testing with Jeongah's family. Defer the memory album and video uploads beyond the immediate implementation scope.
+- Jeongah will give the next presentation, with teammates supporting the Q&A. The team also reviewed the final presentation's poster-session format.
+
+#### Implementation notes
+
+- A public web deployment was available for ongoing team use and feedback. The team discussed unresolved security concerns around exposing family data and requested a maintenance notice for server updates.
+- Defer latency measurements until the search worker and LLM worker have been separated.
+
+#### Action items
+
+- **Junha:** Consolidate the photo database structure, then take on testing after the **October 26** exam.
+- **Daehyeop, Jangha:** Review and integrate the detailed and user-facing summary flows.
+- **Junha, Jangha:** Run the heuristic evaluation and document the findings in the testing section.
+- **Jeongah:** Refine the app icon, character alignment, and other UI elements, and coordinate family installation and testing.
+- **Team:** Use the deployed app regularly, record issues and feedback, and prepare a maintenance notice image.
+- **Team:** Complete the assigned urgent items marked in red by **October 25** and keep the project schedule updated.
+
+#### Next check-ins
+
+- Hold a focused summary-integration discussion on **October 26**, before class.
+- Aim to finish the remaining implementation and readiness checks by **October 28–29** before starting family testing.
+- Adjust the family testing start as needed; **October 30 or later** was discussed as an alternative to the initial October 28 target.
+
+### October 26, 2026 — Summary Integration and Bot UI Design
+
+**Time:** 17:00–18:00 KST  
+**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
+
+#### Key decisions
+
+- Agree on the separate roles of Detailed Summaries and User Specific Summaries, including how each is stored in the database and used by the app.
+- Reuse User Specific Summaries rather than generating them again for each request.
+- Finalize the UI design for the Cute and Integrated Bot.
+
+#### Implementation notes
+
+- Identified an issue where Graphiti retrieval was not performing node searches.
+
+#### Next check-ins
+
+- Meet again on **October 28**.
