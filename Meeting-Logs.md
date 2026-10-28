@@ -364,3 +364,27 @@ That is, Junha should fix the starting point of our project.
 #### Next check-ins
 
 - Meet again on **October 28**.
+
+### October 28, 2026 — Daily Request Feature Planning
+
+**Time:** 17:00–17:40 KST  
+**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
+
+#### Key decisions
+
+- Add a Daily Request feature to help family members start conversations and encourage comments and new posts, addressing the professor's feedback from the midterm presentation.
+- Organize Daily Requests into two groups: Post prompts with polls and multiple-choice questions, and Quest prompts with activities and open-ended questions.
+- Use simple conversation starters, such as choosing a travel destination, posting a photo of the most beautiful thing seen that day, or sharing thoughts about life goals.
+- Tag posts related to quests so they can be identified easily. Explore a distinct post color or other visual treatment to make Daily Requests stand out in the feed.
+
+#### Action items
+
+- **Jangha:** Prepare templates for polls and multiple-choice prompts.
+- **Daehyeop:** Prepare templates for quests and open-ended prompts.
+- **Junha:** Implement the bot and post UI for Daily Requests.
+- **Jeongah:** Gather reference material for the feature by **October 29**.
+- **Team:** Populate the templates with example prompts and activities.
+
+#### Next check-ins
+
+- Meet again on **October 30**.
