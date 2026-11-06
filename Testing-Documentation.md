@@ -6,6 +6,7 @@
 | Rev 1.0 | 2026-10-23 | Initial version |
 | Rev 1.1 | 2026-11-06 | Add heuristic evaluation |
 | Rev 1.2 | 2026-11-06 | Add AI module testing for Iteration 3 and Post QA improvement results |
+| Rev 1.3 | 2026-11-06 | Refresh unit/integration test suites, CI commands, and current versus historical verification evidence |
 
 ## 1. Test Responsibility & Schedule
 
@@ -36,9 +37,9 @@
 | MemoryQA evaluation | At the end of an iteration or when retrieval, prompts, or evaluation data change | Evaluation metrics and failure analysis must be recorded. |
 | Full integration validation | Before merging interacting frontend and backend branches | Relevant backend tests, Android tests, and manual integration checks must be completed. |
 
-The project currently records these checks manually through local test commands, pull request discussions, and iteration reports. It does not yet use automatically enforced CI, scheduled nightly testing, or branch-protection rules.
+GitHub Actions now runs backend/web Python tests, web JavaScript tests, Android unit tests/test-APK assembly, and emulator instrumentation through `.github/workflows/ci.yml`. Local execution records and iteration reports supplement those checks. The workflow does not declare a nightly schedule or coverage pass threshold; branch-protection settings were not verified in this review.
 
-### Current Iteration 2 Execution Record
+### Iteration 2 Execution Record (historical)
 
 | Scope | Owner | Schedule / Result |
 |---|---|---|
@@ -51,171 +52,144 @@ The project currently records these checks manually through local test commands,
 
 ### Plan
 
-#### Frameworks
+#### Source baseline and frameworks
 
-**Backend**
+This section reflects the local application checkout at [`ed296d4`](https://github.com/snuhcs-course/swpp-2026-project-team-12/commit/ed296d4f6c86d4b2b6da48273d5e525e98bd641d) (`iteration-3-demo`), reviewed on **2026-11-06**. The active backend and Android tests now live alongside their components; the old `testbed/iter2_backend` and `testbed/iter2_frontend` paths are no longer the current test entry points.
 
-Backend tests use **pytest 9.1.1**, **pytest-django 4.14.0**, and **pytest-cov 7.1.0** on Python 3.12.8 and Django 5.2.18.
+| Suite | Current location | Framework and scope |
+| --- | --- | --- |
+| Backend service, model, and API tests | `backend/developer/test_codes/` | Django test cases, collected by the root `pytest.ini`. Covers accounts, family trees and memberships, multi-room permissions, posts/photos, comments, digests, daily questions, search, speech, and voice replies. |
+| AI request and input contracts | `backend/developer/test_ai_prompts/` | Mocked description and digest-input tests. Checks request construction and response handling without scoring live model quality. |
+| Web serving and API integration | `web/test_web.py` | Django tests for permitted static assets and a web/API user journey. Included in the root Python suite. |
+| Web JavaScript modules | Seven `web/test_*.mjs` files | Node's built-in `node --test` runner. Covers family-tree drafts/layout, authenticated images, signup and availability errors, assistant state, maintenance responses, memory evidence, and daily questions. |
+| Android JVM unit tests | `client/app/src/test/java/kr/talkdock/app/` | JUnit 4.13.2 and the real `org.json` implementation. Covers API availability, family-tree drafts/layout, memory-search results, assistant placement, and photo selection. |
+| Android device/emulator tests | `client/app/src/androidTest/kotlin/kr/talkdock/app/` | AndroidJUnit4, AndroidX Test Runner 1.6.2, and AndroidX Test JUnit 1.2.1. Covers account screens, trees, feed refresh, post composition/photos, recording, comments/audio, assistant questions, digests, daily questions, family memories, server availability, and the Django API round trip. |
 
-The backend test suite is stored in `testbed/iter2_backend/tests/`.
+`backend/requirements.txt` specifies Django `>=5.2,<5.3`, pytest `>=9,<10`, pytest-django `>=4.14,<5`, and pytest-cov `>=7,<8`. CI uses Python 3.12 and Node 22. Android uses Gradle 9.6.0, Android Gradle Plugin 9.4.1, and a JDK 21 daemon; Java source/target compatibility is 17.
 
-- `test_service_layer.py`: Service-level unit tests
-- `test_model_constraints.py`: Model constraint tests
-- `test_api_layer.py`: Django HTTP API integration tests
+#### Isolation, assertions, and exclusions
 
-**Frontend**
-
-Android frontend tests use **AndroidJUnit4**, **AndroidX Test Runner 1.6.2**, and **AndroidX Test JUnit 1.2.1**.
-
-The frontend test suite is stored in `testbed/iter2_frontend/androidTest/java/kr/talkdock/app/`.
-
-- `ApiRoundTripTest.kt`: Android-to-Django HTTP API integration test
-- `RecorderTest.kt`: Audio recording completion, cancellation, and output validation
-- `PhotoCarouselTest.kt`: Photo layout and carousel navigation tests
-- `FeedRefreshTest.kt`: Feed refresh behavior and failure handling
-- `PostingFeedbackTest.kt`: Upload completion feedback and animation tests
-- `ReviewRegressionTest.kt`: Family room, photo loading, audio playback, comment, and question UI regression tests
-
-External dependencies are isolated where possible.
-
-- OpenAI: Feed summary, Graphiti QA, and STT cleanup are mocked in backend tests.
-- Speech provider: STT transcription and TTS synthesis are mocked in backend tests.
-- Database: Backend tests use a Django in-memory test database.
-- File upload: Backend tests use a temporary media directory and generated test images.
-- Android UI regression tests use controlled internal HTTP mock-server responses where implemented.
-- `ApiRoundTripTest` connects to a running Django backend.
+- Backend tests assert service results, database constraints, HTTP status/payload contracts, authentication and room isolation, upload cleanup, migration compatibility, cache/retry behavior, and worker lifecycle/concurrency. OpenAI, Graphiti, STT, and TTS boundaries are mocked in offline tests. Set `MOCK_AI_TESTS=1`, `LIVE_GRAPHITI_TESTS=0`, and empty provider API keys to avoid live calls.
+- Django tests use a test database, temporary media, and generated or bundled fixtures. `conftest.py` clears `DJANGO_DB_PATH` and `DJANGO_MEDIA_ROOT` before root pytest setup so a manually seeded testbed database is not selected.
+- Most Android UI tests use a local mock HTTP server and generated/bundled media. `ApiRoundTripTest` needs a running Django server and leaves test accounts, a room, and a post in that server's database; use an isolated test database/media directory. `MemoryDemoLiveTest` is an explicitly enabled demo test and is skipped in the normal CI suite. The posting-animation test also skips when system animators are disabled.
+- `.coveragerc` enables branch coverage for `backend/apps` and `backend/integrations` and excludes migrations. Web Python tests execute in the same suite, but `web` and `backend/configs` are outside that coverage denominator. Local databases/media, caches, and test/coverage reports are excluded from Git.
+- `testbed/tests/` tests the evaluation harness separately with `python -m pytest testbed`; its configuration disables pytest-django. Live AI quality and family-memory retrieval are evaluated separately in Section 4 and the MemoryQA testbed.
 
 #### Coverage goals
 
-| Component | Target | Reason |
-|---|---:|---|
-| Backend application code (`apps`) | ≥ 70% | Covers the Django service, model, and API layers together. |
-| Family/Post core services | ≥ 80% | These contain family membership, permissions, post serialization, upload validation, and media-limit logic. |
-| Backend API views for core flows | ≥ 80% | Covers client-facing requests, authentication, access control, and success/failure contracts. |
-| Android frontend code coverage | ≥ 60% | UI and device-dependent code is harder to cover exhaustively; code coverage will be measured in a later run. |
-| Android frontend test pass rate | 100% | All discovered instrumentation tests should pass before release. |
+The existing project targets remain planning goals. The current workflow collects backend coverage but does not specify `--cov-fail-under` or enforce the component targets below.
 
-#### Scope and exclusions
+| Component | Target | Assessment |
+| --- | --- | --- |
+| Backend application code (`backend/apps`) | >=70% | Check application packages and report integration-package coverage alongside them. |
+| Family/Post core services and core API views | >=80% | Check the relevant files in the coverage report. |
+| Android code coverage | >=60% | Debug unit/device coverage is enabled in `client/app/build.gradle.kts`; no current coverage report was available for this review. |
+| Required offline and Android regression tests | 100% pass | Record optional live-test skips separately; source counts and partial runs do not establish a full-suite pass. |
 
-Backend coverage excludes Django migration files. Generated files, local virtual environments, IDE settings, Gradle build outputs, pytest caches, coverage HTML reports, environment variables, local databases, uploaded media, Android test reports, and device logs are excluded from Git.
+#### Continuous integration
 
-The backend suite does not contact real Neo4j, OpenAI, STT, or TTS services. It verifies application behavior at provider boundaries through mocks.
+[`.github/workflows/ci.yml`](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/ed296d4f6c86d4b2b6da48273d5e525e98bd641d/.github/workflows/ci.yml) runs on pull requests, pushes to `main` and `iteration-*-demo`, and manual dispatch.
 
-The Android suite covers family-room interactions, photo display and loading, feed refresh, upload feedback, recording, inline audio playback, comments, question UI, and an Android-to-backend API round trip.
+| Job | Checks | Evidence produced |
+| --- | --- | --- |
+| Backend and web integration | Missing-migration check; offline root pytest with coverage. | `coverage.xml`, uploaded as `backend-coverage`. |
+| Web modules | All seven Node test files. | Test output in the job log. |
+| Android unit tests and test build | `:app:testDebugUnitTest` and `:app:assembleDebugAndroidTest`. | Unit-test reports uploaded on failure. Building the test APK does not execute device tests. |
+| Android instrumented tests | Starts an isolated Django server, then runs `:app:connectedDebugAndroidTest` on an API 34 Google APIs x86_64 emulator with animations enabled. | Android HTML/XML reports and `runserver.log`, uploaded even on failure. |
 
-The current execution does not measure Android code coverage or the quality of live AI, STT, or TTS services.
+The workflow has no scheduled trigger. Its presence establishes the configured checks; this review did not fetch a current GitHub Actions run result or verify branch-protection settings.
 
 #### Reproducible commands
 
-**Backend**
+Run from the repository root with the backend dependencies installed and the intended Python environment active.
+
+**Backend and web Python tests (PowerShell)**
 
 ```powershell
-pytest -c testbed\iter2_backend\pytest.ini testbed\iter2_backend\tests --cov=apps --cov-branch --cov-report=term-missing --cov-report=html:testbed\iter2_backend\coverage_html
+$env:MOCK_AI_TESTS = "1"
+$env:LIVE_GRAPHITI_TESTS = "0"
+$env:OPENAI_API_KEY = ""
+$env:ELEVENLABS_API_KEY = ""
+python backend/manage.py makemigrations --check --dry-run
+python -m pytest --cov --cov-report=term-missing --cov-report=xml:coverage.xml --cov-report=html:htmlcov
 ```
 
-**Android frontend**
+The root configuration selects `backend/developer/test_codes`, `backend/developer/test_ai_prompts`, and `web/test_web.py`. The equivalent Django-runner entry point for these test modules is:
 
-Run from `client/` with a USB-connected Android device or emulator and a Django backend listening on port 8000.
+```powershell
+python backend/manage.py test developer.test_codes developer.test_ai_prompts web
+```
+
+The Django command does not generate the pytest coverage report. Live Graphiti, summary-matrix, TTS, and voice-reply checks require their explicit flags/credentials and are excluded from the offline pass total.
+
+**Web JavaScript tests**
+
+```powershell
+node --test web/test_family_tree.mjs web/test_images.mjs web/test_usability.mjs web/test_assistant.mjs web/test_maintenance.mjs web/test_memory_search.mjs web/test_daily_questions.mjs
+```
+
+**Android JVM tests and test-APK build (from `client/`, JDK 21 and Android SDK installed)**
+
+```powershell
+.\gradlew.bat :app:testDebugUnitTest :app:assembleDebugAndroidTest --console=plain
+```
+
+**Android device/emulator tests (from `client/`)**
+
+Start a dedicated Django test server on port 8000 first, using a separate `DJANGO_DB_PATH` and `DJANGO_MEDIA_ROOT`, and an empty `PUBLIC_ORIGIN` for local photo URLs. The CI emulator job provides the complete server-startup setup, including placeholder credentials needed to initialize the search pool; the API round-trip test does not perform a live memory search.
 
 ```powershell
 adb reverse tcp:8000 tcp:8000
-.\gradlew.bat :app:connectedDebugAndroidTest "-PtalkDockApiUrl=http://127.0.0.1:8000/api/"
+adb shell settings put global window_animation_scale 1
+adb shell settings put global transition_animation_scale 1
+adb shell settings put global animator_duration_scale 1
+.\gradlew.bat :app:connectedDebugAndroidTest "-PtalkDockApiUrl=http://127.0.0.1:8000/api/" --console=plain
 ```
 
-The Android HTML report is generated at:
+The CI emulator uses the default `http://10.0.2.2:8000/api/` instead. Coverage tasks documented in the Android build configuration are `:app:createDebugUnitTestCoverageReport` and `:app:createDebugAndroidTestCoverageReport`.
 
-```text
-client/app/build/reports/androidTests/connected/debug/index.html
-```
+Report locations:
+
+- Backend: `coverage.xml` and `htmlcov/index.html`.
+- Android JVM: `client/app/build/reports/tests/testDebugUnitTest/index.html` and `client/app/build/test-results/testDebugUnitTest/`.
+- Android device/emulator: `client/app/build/reports/androidTests/connected/debug/index.html` and `client/app/build/outputs/androidTest-results/connected/`.
 
 ### Results
 
-#### Test date, commit, and commands
+#### Current inventory and verification (2026-11-06)
 
-- Test date: **2026-10-23**
-- Branch: `testbed/unit-integration-testing`
-- Commit: `f487eec7281304887f4919c304ea31048e47f959`
-- Android device: **Samsung SM-S931N**, physical device connected through USB
+At `ed296d4`, source inspection found **232 Python test methods** (217 backend, 11 AI-input tests, 4 web tests), **39 Android JVM tests**, and **115 Android instrumentation tests**, including optional tests. These are inventory counts, not passing-test totals. The Node run below executed 54 tests across the seven module files.
 
-**Backend command**
+| Scope | Evidence date | Observed result | Scope and limitation |
+| --- | --- | --- | --- |
+| Web JavaScript modules | 2026-11-06 | **54 passed, 0 failed, 0 skipped** | Fresh execution of all seven files with Node 24.22.1. CI is configured for Node 22. |
+| Backend and web Python suite | 2026-11-06 | **232 discovered; full execution incomplete** | The available Python 3.11.17 / Django 5.2.17 environment lacks pytest-django and pytest-cov, so the Django entry point was used. A complete current pass total and fresh coverage were not established. |
+| Android JVM tests | 2026-10-31 | **33 passed, 0 failed, 0 skipped** | Saved XML reports cover five classes; they do not include the six current `MemorySearchResultTest` cases or establish that all 39 current tests pass. |
+| Android instrumentation | 2026-11-02 | **13 passed, 0 failed, 0 skipped** | Saved XML from the CodexDailyReview emulator contains only `DailyQuestionTest`; it is not a run of all 115 tests. |
+| Backend coverage | 2026-10-31 | **94.47% line coverage; 88.76% branch coverage** | Existing `coverage.xml` covers 1,709/1,809 lines and 442/498 branches across application/integration packages. It predates the current source snapshot and is historical evidence. |
+| Android unit-test/test-APK rebuild | 2026-11-06 | **Blocked before test execution** | The offline local attempt could not establish the Gradle daemon's loopback connection. It produced no new unit-test or device-test result. |
 
-```powershell
-pytest -c testbed\iter2_backend\pytest.ini testbed\iter2_backend\tests --cov=apps --cov-branch --cov-report=term-missing --cov-report=html:testbed\iter2_backend\coverage_html
-```
+#### Failure analysis and follow-up
 
-**Android frontend command**
+- **Local backend verification:** With a writable temporary directory, the Django run stalled while creating a Windows asyncio event loop in `FamilyGraphTests`. The diagnostic stack was waiting in `socket._fallback_socketpair` / `accept`; a 120-second diagnostic deadline stopped the run. This is an incomplete local execution, not evidence of an application assertion failure. Recheck loopback/event-loop support in the test environment before rerunning.
+- **Android posting feedback:** Commit `da8f0ac` updates the animation regression test to poll and capture frames on the main thread instead of relying on a fixed delay. CI explicitly enables animations. This source change requires execution evidence before it can be reported as a passing regression.
+- **Coverage:** Generate a fresh root pytest report for `ed296d4` or the next tested commit, including branch coverage and component results. The historical 71% and 94.47% figures have different dates/scopes and do not establish a current coverage improvement.
+- **Completion:** Rerun the required backend and Android suites in a working test environment, retain the commit/device/command/report for each run, and report expected opt-in skips separately. A targeted 13-test Android report cannot close earlier full-suite failures.
 
-```powershell
-adb reverse tcp:8000 tcp:8000
-.\gradlew.bat :app:connectedDebugAndroidTest "-PtalkDockApiUrl=http://127.0.0.1:8000/api/"
-```
+#### Iteration 2 baseline (historical)
 
-#### Coverage and execution result
+The **2026-10-23** run at `f487eec7281304887f4919c304ea31048e47f959` on branch `testbed/unit-integration-testing` remains a historical baseline:
 
-| Component | Frameworks | Target | Actual | Status | Date | Command / Report |
-|---|---|---:|---:|---|---|---|
-| Backend application code (`apps`) | pytest, pytest-django, pytest-cov | 70% | 71% | Pass | 10/23 | `testbed/iter2_backend/coverage_html/index.html` |
-| Account API views | pytest, pytest-django, pytest-cov | 80% | 100% | Pass | 10/23 | Same backend command |
-| Family services | pytest, pytest-django, pytest-cov | 80% | 83% | Pass | 10/23 | Same backend command |
-| Family API views | pytest, pytest-django, pytest-cov | 80% | 95% | Pass | 10/23 | Same backend command |
-| Post services | pytest, pytest-django, pytest-cov | 80% | 80% | Pass | 10/23 | Same backend command |
-| Post API views | pytest, pytest-django, pytest-cov | 80% | 86% | Pass | 10/23 | Same backend command |
-| Reply API views | pytest, pytest-django, pytest-cov | 80% | 100% | Pass | 10/23 | Same backend command |
-| Android frontend code coverage | AndroidJUnit4, AndroidX Test Runner | 60% | Not measured | Not assessed | 10/23 | No code-coverage report generated |
-| Android frontend test pass rate | AndroidJUnit4, AndroidX Test Runner | 100% | 92.2% (47/51) | Fail | 10/23 | `client/app/build/reports/androidTests/connected/debug/index.html` |
+| Scope | Recorded result |
+| --- | --- |
+| Backend | 14 passed, 0 failed, 0 skipped; 71% application coverage. Core family/post/API component targets were met in that report. |
+| Android on Samsung SM-S931N | 51 executed: 47 passed and 4 failed (92.2%). Failures concerned API round-trip family creation, feed refresh, and cached-audio cleanup when switching/stopping posts. Their current status requires a full rerun. |
 
-| ![이미지1](https://github.com/user-attachments/assets/09707dc7-6191-41c2-b3fa-05f5773a0a93) | ![이미지2](https://github.com/user-attachments/assets/76492332-df02-467f-a1dc-f1a77caa6406) |
+That run also recorded a pytest-cache permission warning and an initial zero-test Android discovery problem, which was corrected before the 51-test execution. The old external `androidTest` source-directory fix describes that historical setup; the current tests use the standard source directories listed above.
+
+| ![Backend Iteration 2 report](https://github.com/user-attachments/assets/09707dc7-6191-41c2-b3fa-05f5773a0a93) | ![Android Iteration 2 report](https://github.com/user-attachments/assets/76492332-df02-467f-a1dc-f1a77caa6406) |
 | :---: | :---: |
-| Backend | Frontend |
-
-#### Backend test result and failure analysis
-
-- Total: **14 passed**
-- Failed: **0**
-- Skipped: **0**
-- Warning: **1**
-
-The warning is `PytestCacheWarning`: pytest could not update `testbed/iter2_backend/.pytest_cache` because of a local Windows permission issue. This cache only stores metadata such as previously discovered test IDs and does not affect test execution or coverage.
-
-The overall backend coverage met the 70% target. Core family, post, reply, and API flows met their component targets.
-
-Coverage remains low for digest scheduling and search flows because those scenarios are not included in the current Iteration 2 suite. The next iteration should add tests for digest generation and retrieval, scheduler behavior, search validation and error responses, and account password-update invalidation behavior.
-
-#### Android frontend test result and failure analysis
-
-- Total executed: **51**
-- Passed: **47**
-- Failed: **4**
-- Skipped: **0**
-- Pass rate: **92.2%**
-
-| Test class | Total | Passed | Failed |
-|---|---:|---:|---:|
-| `ApiRoundTripTest` | 1 | 0 | 1 |
-| `CommentComposerTest` | 4 | 4 | 0 |
-| `FeedRefreshTest` | 1 | 0 | 1 |
-| `InlinePostAudioTest` | 19 | 17 | 2 |
-| `PhotoCarouselTest` | 4 | 4 | 0 |
-| `PhotoLoaderRegressionTest` | 5 | 5 | 0 |
-| `PostQuestionUiTest` | 5 | 5 | 0 |
-| `PostingFeedbackTest` | 2 | 2 | 0 |
-| `RecorderTest` | 1 | 1 | 0 |
-| `ReviewPhotoMemoryTest` | 1 | 1 | 0 |
-| `ReviewRoomUiTest` | 8 | 8 | 0 |
-| **Total** | **51** | **47** | **4** |
-
-| Test | Observed failure | Follow-up |
-|---|---|---|
-| `ApiRoundTripTest.inviteUploadAndPublicCommentRoundTrip` | An `ApiException` occurred while processing the family-room creation response from `families/create/`. | Inspect the response payload and corresponding Django server logs. |
-| `FeedRefreshTest.pullRefreshPreservesFeedUntilSuccessAndKeepsItOnFailure` | The expected refresh state was not reached. | Investigate refresh gesture handling and synchronization between requests and UI state. |
-| `InlinePostAudioTest.switchingPostsDuringSpeechRequestDoesNotPlayOldPost` | The audio cache cleanup assertion expected one file but found two. | Investigate stale audio-response cleanup when switching posts. |
-| `InlinePostAudioTest.stopDuringSpeechRequestDoesNotStartLateAudio` | A `post-listen-` cache file remained after stopping a pending speech request. | Investigate cleanup after cancellation and delayed responses. |
-
-These failures identify assertion mismatches; their underlying causes have not yet been confirmed. The audio failures concern cached-file cleanup and do not by themselves demonstrate that unwanted audio played.
-
-The initial Gradle execution discovered zero tests because the external Kotlin test directory was not included correctly. The `androidTest` source configuration was corrected to use `kotlin.srcDir`, after which all 51 tests executed.
-
-The full Android suite did not meet the 100% pass-rate target. After investigating and fixing the four failures, rerun the affected tests and then the complete frontend suite.
+| Backend (2026-10-23) | Android (2026-10-23) |
 
 ## 3. Heuristic evaluation
 ### Method and Follow-up Plan
