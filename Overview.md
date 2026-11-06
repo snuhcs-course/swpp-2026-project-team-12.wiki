@@ -60,3 +60,4 @@ Video, push, room leaving, post editing/deletion, password reset, free editing o
 | 1.1 | 2026-10-09 | JeongahHong | Finalized the final proposal |
 | 1.2 | 2026-11-06 | DaehyeopKim | Updated Design Documentation for Iteration 3 at `ed296d4`: multi-room trees, Android/web, questions/memories, AI workers, media, Digests, speech and deployment. |
 | 1.3 | 2026-11-06 | DaehyeopKim | Expanded Overview with Iteration 3 features, document roles, user flow, source/setup references and current boundaries. |
+| 1.4 | 2026-11-06 | DaehyeopKim | Updated Requirements and Specifications to v1.4: reconciled Stories 1-6, added post QA/memory/daily-question Stories 7-9, revised wireframes, acceptance inputs, NFR gaps and current-source traceability. |

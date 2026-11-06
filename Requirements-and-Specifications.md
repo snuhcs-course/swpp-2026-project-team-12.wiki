@@ -23,9 +23,11 @@
 | v1.2 | 2026-10-09 | Updated requirements to reflect the prototype; added CLOVA CareCall, color wireframe flows, and measurable NFR targets. |
 | v1.3 | 2026-10-22 | Updated the Iteration 2 baseline for personal accounts and profile changes, text-only and multi-photo posts, ordered photo selection, aspect-ratio-aware viewing, one recording control, separate waiting/success feedback, feed refresh, simplified settings, and current-family consistency. Added account acceptance criteria and revised wireframes, test inputs, and remaining gaps. |
 
+| v1.4 | 2026-11-06 | Reconciled Iteration 3 at `ed296d4`: multiple rooms and versioned family trees, Android photo-letter/assistant UI, desktop web, post questions and cited family memories, daily questions/answers, TTS voice choice, updated media limits and viewer-labelled author Digests. Preserved story IDs 1-6; added stories 7-9 and revised flows, acceptance inputs and remaining gaps. |
+
 ## 2. Project Abstract
 
-Talk Dock (토닥) is an Android application that helps older adults and their relatives exchange everyday updates in a private family space. A member creates a personal account, creates or joins one family room using an invitation code and room password, and registers a supported family position. Members publish text alone or attach up to five photos, browse a shared feed, and read comments from relatives. Photos retain their proportions, and members can refresh the feed to retrieve recent updates. Older adults can read or listen to generated explanations of posts and reply without typing. One recording button changes from starting to finishing a recording; the app then transcribes the speech and prepares a comment for review. The comment becomes public to the family only after confirmation. Waiting feedback and a brief completion animation distinguish processing from successful publication. A Daily Digest collects eligible family posts at the room's configured time and offers reading and listening. Members can sign in again, change their displayed name or password, and choose larger text. Talk Dock aims to reduce the effort of following family news and responding across generations while preserving authorship, meaning, privacy, and a clear distinction between drafts and published content.
+Talk Dock (토닥) helps older adults and relatives exchange everyday updates in private family spaces through Android and desktop web. Members create personal accounts and may join several family rooms, selecting the family they want to visit. An invitation-based family tree connects registered members and unregistered relatives, allowing multiple people in the same family role. Members share text or up to five ordered photos, browse family news and read comments. They can listen to explanations, ask the assistant about a post, and search earlier family memories with original posts supporting the answer. Voice replies become text for review and require explicit publication confirmation; daily answer voice input instead returns to an editable form. Each room also offers a daily conversation question with choices, short text, mood weather or tier ratings, one editable answer per member and shared discussion. A Daily Digest collects eligible news at the configured cutoff and presents author paragraphs with viewer-relative relationship labels. Members can revisit Digest dates, listen in a selected reading voice, change their name/password and use larger text. Android's photo-letter feed, contextual assistant and three bottom tabs provide direct access to news, the daily summary and memories. Talk Dock aims to reduce effort across generations while preserving authorship, meaning, room privacy and the distinction between drafts and confirmed family content.
 
 ## 3. Customer
 
@@ -37,7 +39,7 @@ The general audience is families whose members live apart or cannot regularly co
 | Adult family member | Bring relatives into a shared space and keep up with them around work or other commitments. | Create a room, share its invitation information, and help an older relative complete initial setup. |
 | Child or grandchild | Share a small part of daily life with little effort. | Publish a short text update or several photos, then read comments from family members. |
 
-The room creator may belong to any generation. The creator is a reference point for registration, not a fixed reference for every relationship label. A member may help an older adult with initial setup; the intended everyday experience lets the older adult listen and comment independently. This is a usability goal to evaluate, not a result already demonstrated by user testing.
+The room creator may belong to any generation. The creator starts the tree; joining relatives may extend it from existing people, and displayed relationship labels are relative to the viewer. A member may help an older adult with initial setup; the intended everyday experience lets the older adult listen and comment independently. This is a usability goal to evaluate, not a result already demonstrated by user testing.
 
 ## 4. Competitive Landscape
 
@@ -56,81 +58,76 @@ Talk Dock addresses family communication and older adults' access to everyday up
 | Term | Meaning |
 | --- | --- |
 | Account | A person's login identity, displayed name, and personal password. It persists independently of this device's saved session. |
-| Family room | A private space containing one family's members, posts, comments, and Daily Digests. Each account can create or join one room in the current baseline. |
-| Room creator | The member who creates the room and controls its invitation password and Daily Digest time. The creator is the reference for joining positions. |
-| Family-tree position | One of the supported relationship positions relative to the creator. An available position does not represent an active account until someone joins. |
+| Family room | A private space for a family's members, posts/comments, questions and Digests. An account may join multiple rooms and explicitly select the room being viewed. |
+| Room creator | The member who creates the room and controls its Daily Digest time. The creator begins the tree and chooses the shared invitation password; changing/resetting that password is not implemented. |
+| Family-tree person | A person linked by parent/child or spouse relationships, independently of an account. An unclaimed person may be selected during joining; one person can be claimed by one member in that room. |
 | Post / update | A published text update, a set of one to five photos with optional text, or both text and photos. |
 | Spoken update | A generated explanation of a post, shown as text and available to listen to. |
 | Voice comment | Text prepared from a member's speech, reviewed by that member, and published under a post for the entire room. The original recording is not published. |
-| Daily Digest | A dated, room-wide summary of eligible posts, with available source photos and a listening option. |
-| Saved account | An account previously signed in on this device. Choosing a saved account changes the signed-in identity; it is not family-room switching within one account. |
+| Daily Digest | A cutoff-dated collection of news, with one shared paragraph per author, viewer-relative relationship/name labels, original source posts and listening. |
+| Post question | A private interaction with the assistant about the selected news post, distinct from a published family comment. |
+| Family memory | An answer retrieved from earlier family records, optionally accompanied by its cited original news posts. Newly published news may not yet be searchable. |
+| Daily question | One conversation prompt per room/Korean day, separate from news, with one editable answer per member and shared comments. |
+| Saved account | An account previously signed in on Android. Choosing it changes identity; choosing a room within that identity is a separate action. Browser login is scoped to its tab session. |
 
 | Scope | Features |
 | --- | --- |
-| Current functional baseline | Personal registration and login; re-login to an existing membership; displayed-name and password changes; one family room per account; invitation-based creation/joining; supported family positions; text-only posts; camera input or ordered selection of up to five library photos; draft photo removal/reselection; family feed and pull-to-refresh; photo browsing without forced square cropping; supported viewer-relative labels and post explanations; typed and reviewed voice comments; one recording control; separate waiting and confirmed-publication feedback; configurable Daily Digests, date selection, listening controls, and a larger-text preference. |
-| Outside the current baseline | Video posts; Weekly/Monthly Digests; recurring reminders; push notifications; voice cloning; proactive conversations; full voice navigation; calendar integration; arbitrary or freely editable family trees; family-room switching/leaving; post editing/deletion; original-audio replies; direct editing of a prepared voice comment; password reset; voice replies rewritten into youth slang. |
-| Feedback or integration awaiting a decision | Simpler password rules; account recovery without the existing password; expanded relationship support; broader draft recovery and uncertain-upload duplicate handling; recording-processing disclosure and retention policy; Android access to the separately available post-question service. See Appendix A. |
+| Current functional baseline | Personal accounts/name/password editing and TTS voice selection; multiple room creation/joining/selection; append-only family-tree invitation drafts and viewer-relative relationships; text/ordered multi-photo sharing; Android photo-letter feed and refresh; original photo browsing; typed/reviewed voice comments; post assistant questions and family memories with original evidence; daily conversation questions/answers/history; cutoff-based author-grouped Digests/date calendar; large text; desktop web and recoverable maintenance notices. |
+| Outside the current baseline | Video; Weekly/Monthly Digests; push/recurring reminders; voice cloning; full voice navigation; external calendar integration; freely editing existing family-tree links; room leaving; post edit/delete; original-audio replies; Android direct editing of ordinary prepared voice comments; password reset; cross-device drafts; youth-slang rewriting. |
+| Review/validation still needed | Password/recovery policy; retained slot-database conversion; draft recovery and uncertain-upload duplicates; processing notice/retention/deletion; physical-device/older-adult acceptance and final UAT freeze record. See Appendix A. |
 
-The initial platform is Android 8.0 or later. The interface, explanations, transcription, and speech playback are initially in Korean. This document is in English. Sharing, generation, and speech processing require a connection to the configured service and, where applicable, available external speech/AI services. Scheduled Digests also require the scheduling service to be running. Installing an APK alone does not supply these services. Newly supplied photos, text, and recordings must be processed; prepared sample responses do not replace the real workflow.
+The native platform is Android 8.0 or later; a desktop browser is also supported through the same service. Browser recording requires HTTPS or localhost and microphone support. The interface, explanations, transcription, and speech playback are initially in Korean. This document is in English. Sharing, generation, and speech processing require a connection to the configured service and, where applicable, available external speech/AI services. Scheduled Digests also require the scheduling service to be running. Installing an APK alone does not supply these services. Newly supplied photos, text, and recordings must be processed; prepared sample responses do not replace the real workflow.
 
-These requirements describe user-visible behavior. Provider names, model versions, endpoints, database structures, image-decoding algorithms, and deployment commands belong in Design Documentation. Numerical limits describe the current baseline or explicitly labeled acceptance targets. Requirements are not proof that every device, deployment, or generated output has passed testing. Key stories for final user acceptance testing must be selected by the end of Iteration 3 and then kept fixed. This revision does not make that selection; User Stories 1-5 retain their identities, and account management is added as User Story 6.
+These requirements describe user-visible behavior. Provider names, model versions, endpoints, database structures, image-decoding algorithms, and deployment commands belong in Design Documentation. Numerical limits describe the current baseline or explicitly labeled acceptance targets. Requirements are not proof that every device, deployment, or generated output has passed testing. User Stories 1-6 retain their identities; Stories 7-9 record the implemented post-question, memory and daily-conversation flows. Core acceptance tests must be frozen after Iteration 3. The reviewed files do not record a final approved UAT subset, so this reconciliation does not invent one or claim UAT completion. Record the agreed subset and subsequent approved changes separately.
 
 ### 5.2 User Stories
 
-#### User Story 1: Create or join one family room
+#### User Story 1: Create, join and select family rooms
 
-**As a** signed-in family member, **I want** to create or join a family room and register my place in its family structure, **so that** I can share updates with relatives under my own identity.
+**As a** signed-in family member, **I want** to create/join rooms, claim my place in each family tree and choose which room to visit, **so that** I can communicate with several family groups under one identity.
 
 **Acceptance Criteria:**
 
 - **Scenario 1: Create a room**
-    - **Given** my account does not yet belong to a room and I have entered a room name and room password
-    - **When** I confirm creation with the default Daily Digest time or a selected time
-    - **Then** the room is created with me as its creator. The invitation screen shows the invitation code and the room password I just supplied. I can copy the code and open the feed. The default Digest time is 21:00 Korea Standard Time.
-- **Scenario 2: Missing input or failed creation**
-    - **Given** required room information is missing or creation cannot be completed
-    - **When** I submit the form
-    - **Then** the app identifies missing information or reports failure, does not claim success, and lets me correct the input or return.
-- **Scenario 3: Validate an invitation**
-    - **Given** my account has no room and I have an invitation code and room password
-    - **When** I submit valid details
-    - **Then** I see the creator-centered position view and registered members. Invalid details keep me outside the room and do not reveal its members or protected content.
-- **Scenario 4: Select a supported position**
-    - **Given** the invitation is valid
-    - **When** I use the up/down controls and choose an available position
-    - **Then** I can select up to two generations above or below the creator. Supported positions are father, mother, paternal grandmother, maternal grandmother, son, daughter, grandson, and granddaughter. Selecting the creator's name resets the reference view.
-- **Scenario 5: Confirm membership**
-    - **Given** I have selected an available position
-    - **When** I confirm the displayed relationship and text-size preference
-    - **Then** I join using my existing account name and reach the room feed. A grandmother can join without the intermediate parent having an account; no account is created for that unregistered parent.
-- **Scenario 6: Occupied or missing position**
-    - **Given** a position is occupied or no valid position has been selected
-    - **When** I view or submit registration
-    - **Then** an occupied position cannot be selected or claimed by another member, including when it becomes occupied after I opened the selection screen.
-- **Scenario 7: View and invite relatives**
+    - **Given** I am signed in, with or without existing memberships
+    - **When** I submit a valid room name/password and default or selected Digest time
+    - **Then** a new room is created with me as owner and its initial tree person. It is selected after service validation; invitation details show the code and just-supplied password. The default time is 21:00 KST.
+- **Scenario 2: Invalid setup or invitation**
+    - **Given** required room input is missing, invitation credentials are wrong or the service fails
+    - **When** I submit setup
+    - **Then** I receive correctable feedback without false success; an invalid invitation reveals neither tree/member setup data nor protected content.
+- **Scenario 3: Extend an invitation tree**
+    - **Given** a valid invitation and its current tree
+    - **When** I pan/zoom, add an empty father/mother/parent/spouse/child relative to an existing person, or undo an addition
+    - **Then** the draft shows parent/child and spouse links by generation. It supports multiple children in the same role, siblings through a shared parent, and unregistered intermediate relatives. Changes are local until joining is confirmed.
+- **Scenario 4: Select and confirm my person**
+    - **Given** an unclaimed existing/new person compatible with my account gender
+    - **When** I select it and confirm joining, including the Android text-size preference
+    - **Then** my account claims that person and the additions/membership are saved together. Empty intermediate people remain without accounts. Missing, occupied or incompatible people cannot be claimed.
+- **Scenario 5: Stale tree or competing claim**
+    - **Given** another member changes the tree or claims my selected person after I loaded it
+    - **When** I submit the old draft
+    - **Then** joining reports a conflict, saves none of my additions/membership, and lets me reload the latest tree and start again. Joining the same room twice is rejected; joining another room is allowed.
+- **Scenario 6: View and invite relatives**
     - **Given** I belong to a room
-    - **When** I open Family Room, Settings, or invitation details
-    - **Then** I can view registered members and supported relationship labels or view/copy the invitation code. Later invitation views ask me to share the originally chosen room password; they do not reveal that stored password.
-- **Scenario 8: Restore the actual current family**
-    - **Given** my account has a valid saved session
-    - **When** I reopen the app, sign in, or choose that saved account
-    - **Then** the app confirms the current family with the service before opening its feed. If the saved family differs, the confirmed family is used and a stale post draft is not carried into that family.
-- **Scenario 9: Block additional rooms**
-    - **Given** my account already belongs to a family
-    - **When** I open Family Room or attempt another creation/join request
-    - **Then** creation/join buttons are hidden and the service rejects additional membership without creating another room or membership. The current room and the destination of posts remain unchanged.
-- **Scenario 10: Check a membership that changed during setup**
-    - **Given** I opened creation/joining while my account had no family, but another device has since added a membership
-    - **When** I submit or complete setup
-    - **Then** the app rechecks the current family, prevents an additional membership, and shows the actual current family rather than accepting a different creation/join response as the posting destination.
-- **Scenario 11: Current-family check fails**
-    - **Given** my saved family cannot be confirmed because the service is unavailable
-    - **When** the app tries to restore access
-    - **Then** it reports the problem and does not open a cached family feed as if it had confirmed that room. An invalid or expired session requires re-login as specified in User Story 6.
+    - **When** I view its family tree/settings/invitation
+    - **Then** I see registered and unclaimed people, my highlighted place and supported viewer-relative labels, and can copy the invitation code. Later visits do not reveal the stored room password.
+- **Scenario 7: Restore room selection**
+    - **Given** I return with a valid account session
+    - **When** the app loads my memberships
+    - **Then** a still-valid saved room is verified before use, a sole membership can open directly, and multiple memberships without a saved choice show selection. No membership offers Create/Join.
+- **Scenario 8: Switch rooms safely**
+    - **Given** I belong to rooms A and B
+    - **When** I choose B from the room header/selection screen
+    - **Then** B's feed, publication destination, Digest, questions and memory searches use B. A's open post/photo/answer/memory context is cleared rather than carried into B; joining B does not create another account.
+- **Scenario 9: Failed membership check**
+    - **Given** the service cannot validate a saved/selected room
+    - **When** I return or switch
+    - **Then** I see connection/retry or login guidance and no unverified cached room is presented as confirmed. The application does not silently post into another room.
 
 **Notes:**
 
-Each supported position has one occupant per room; this does not model two sons, two daughters, siblings of the creator, or an arbitrary extended family. The invitation password differs from each person's account password. Existing historical multiple memberships are not deleted by this revision; the service's established current room remains authoritative, and new memberships are blocked until explicit room switching is supported.
+The tree supports append-only invitation additions, up to 200 per join, at most two parents per person and no arbitrary rewriting of existing links. No age is collected; uncertain/unsupported kinship uses neutral labels. Room leaving and old slot-schema import are not part of this flow. A personal password remains distinct from a room invitation password.
 
 #### User Story 2: Publish a text or photo update
 
@@ -141,7 +138,7 @@ Each supported position has one occupant per room; this does not model two sons,
 - **Scenario 1: Compose text alone**
     - **Given** I belong to a room and have opened the composer
     - **When** I enter non-blank text of at most 2,000 characters and publish without photos
-    - **Then** the text-only post is saved under my identity and appears in the family feed without an empty photo panel.
+    - **Then** the text-only post is saved under my identity and appears in the family feed with a text-letter presentation rather than a broken/missing-photo error.
 - **Scenario 2: Choose library photos in order**
     - **Given** the app has access to at least one library photo
     - **When** I open the photo picker, enable multiple selection if needed, select up to five photos, and choose Next
@@ -161,7 +158,7 @@ Each supported position has one occupant per room; this does not model two sons,
 - **Scenario 6: Reject empty or invalid input**
     - **Given** both text and photos are empty, text exceeds 2,000 characters, or an attached photo is unreadable or exceeds the supported limits
     - **When** I attempt publication
-    - **Then** the app or service rejects the input with a visible explanation. At most five photos are accepted, each at most 10 MiB and 20 million pixels, with a combined photo size at most 30 MiB. A partially valid selection is not published as a successful complete post.
+    - **Then** the app or service rejects the input with a visible explanation. At most five photos and 100 million source pixels per photo are accepted. The earlier 10 MiB/file and 30 MiB/selection app limits are removed; an actual deployment may still reject a whole request (the committed proxy allows up to 200 MiB). A partially valid selection is not published as a successful complete post.
 - **Scenario 7: Camera or library access unavailable**
     - **Given** camera/library access is denied, limited by the operating system, or unavailable
     - **When** I choose that input method
@@ -181,7 +178,7 @@ Each supported position has one occupant per room; this does not model two sons,
 
 **Notes:**
 
-The first selected photo is the representative photo, while every accepted photo remains part of the post. The main post viewer preserves photo proportions rather than forcing a square; small selection thumbnails may use cropped previews. Retry retention does not guarantee recovery after clearing app data, changing devices, or every interruption. Duplicate prevention after an uncertain upload result remains open. Video is outside this baseline.
+The first selected photo is the representative photo, while every accepted photo remains part of the post. The detail/full-photo viewer preserves proportions; feed/evidence letter covers and small thumbnails intentionally crop previews without changing stored images. Long feed captions are truncated and open in full detail. Retry retention does not guarantee recovery after clearing app data, changing devices, or every interruption. Duplicate prevention after an uncertain upload result remains open. Video is outside this baseline.
 
 #### User Story 3: Browse and understand family posts
 
@@ -192,19 +189,19 @@ The first selected photo is the representative photo, while every accepted photo
 - **Scenario 1: Browse the feed**
     - **Given** my room contains posts
     - **When** I open or revisit the family feed
-    - **Then** I see the most recent posts first, with author name, supported relationship, posting time, supplied text and photos, and comment count. Text-only posts have no photo panel. The current feed shows up to the latest 100 posts.
+    - **Then** I browse the newest news first, up to 100 posts. Android shows one letter at a time with author/time, caption preview, cover/photo count and previous/next or swipe controls; opening it shows full text/photos, viewer-relative relationship and comments. Text-only letters are identified as text. System daily questions stay separate from that list.
 - **Scenario 2: Supported relationship labels**
     - **Given** registered information supports a relationship between me and an author
-    - **When** I view their post or explanation
+    - **When** I view their post detail, comment or explanation
     - **Then** the author’s name is accompanied by that supported relationship from my perspective. When a specific label cannot be established, the app uses a neutral label such as “가족” rather than inventing a relationship.
 - **Scenario 3: Empty feed or failed loading**
     - **Given** the room has no posts or loading fails
     - **When** I open the feed
-    - **Then** an empty state provides a logging action, while a failed request reports a problem without implying that loading succeeded.
+    - **Then** an empty state provides a writing action, while a failed request reports a problem without implying that loading succeeded.
 - **Scenario 4: Read an explanation**
     - **Given** a text-only or photo-containing post exists
-    - **When** I open its listening view
-    - **Then** I see the original text, any photos, and author information alongside a generated explanation, or an indication that it is being prepared. A text-only post does not require a photo before it can be explained.
+    - **When** I choose the assistant's summary or listening action for the selected letter, or use the detail controls
+    - **Then** the detail view retains the original text/photos/author and shows a generated explanation or preparation state. Summary alone does not request audio; Listen uses that explanation. A text-only post does not require a photo before it can be explained.
 - **Scenario 5: Listen, stop, and listen again**
     - **Given** the explanation is ready
     - **When** I choose Listen or Stop
@@ -224,11 +221,11 @@ The first selected photo is the representative photo, while every accepted photo
 - **Scenario 9: Browse multiple photos without distortion**
     - **Given** a post has several photos with different proportions
     - **When** I swipe, choose a thumbnail, use Previous/Next, or open a photo for a larger view
-    - **Then** I can navigate in publication order and identify the current photo number. The main image keeps its original proportions without forced square cropping or decorative blue side bands. Thumbnail crops are previews and do not change the stored photo.
+    - **Then** I can navigate in publication order and identify the current photo number. The detail/full-view image keeps its original proportions; feed covers are separate cropped previews. Thumbnail crops are previews and do not change the stored photo.
 
 **Notes:**
 
-For a creator whose information supports “손자” and a grandmother who joined in the appropriate position, their views can show “손자 준하” and “할머니 영희”. When the creator’s gender-specific label is unspecified, “손주” is used. Other member-to-member combinations have limited coverage and may use “가족”. This is a supported-position system, not general kinship inference.
+Relationship labels derive from the confirmed person graph, not a creator-relative fixed slot. Parent/child, spouse and supported extended paths are evaluated from the viewer; age-specific sibling labels and uncertain relations use neutral wording. The assistant captures the current letter when its question sheet opens; paging or dragging does not redirect a pending answer to another post.
 
 A presentation photo captioned “오늘 발표 끝 ㅋㅋ” supports saying the author finished a presentation. It does not establish that they won an award or received a good evaluation. These are meaning-based criteria, not exact required sentences. Generated-output correctness still requires evaluation.
 
@@ -243,9 +240,10 @@ A presentation photo captioned “오늘 발표 끝 ㅋㅋ” supports saying th
     - **When** I confirm sending it
     - **Then** it appears under that post with my name and supported relationship, and every member of the room can see it after loading the post.
 - **Scenario 2: Start and complete recording**
-    - **Given** microphone access is available and the recording screen shows one primary recording button labeled "말하기 시작"
-    - **When** I press it to start speaking
-    - **Then** recording begins and that same button changes to "다 말했어요". Pressing it again ends recording and begins preparing the comment draft; the screen does not show separate Start and Finish buttons together. Recording is limited to 60 seconds; reaching the limit ends recording and leaves it available for explicit submission for processing.
+    - **Given** I explicitly open Android voice reply
+    - **When** its recording screen becomes active and microphone permission is available
+    - **Then** recording starts and one primary control finishes it; when idle it starts/retries. The screen indicates recording and a 60-second limit. Finishing transcribes/prepares a draft; hitting the limit stops capture but still requires explicit processing. Denied permission leaves a recoverable state.
+
 - **Scenario 3: Review before publication**
     - **Given** speech processing succeeds
     - **When** the review screen opens
@@ -260,8 +258,8 @@ A presentation photo captioned “오늘 발표 끝 ㅋㅋ” supports saying th
     - **Then** that reviewed text is published under the original post with my identity and a successful result is shown. Sending the same voice draft again produces one published comment, not an additional copy.
 - **Scenario 6: Speak again or cancel**
     - **Given** a voice draft is ready
-    - **When** I choose Speak again or Cancel
-    - **Then** that draft is not published. Speak again returns to recording, while Cancel returns to the post’s listening view.
+    - **When** I choose Speak again or leave without sending
+    - **Then** that draft is not published. Speak again returns to recording, while leaving returns without publication. Android review provides Send/Speak again and Back navigation, not a separate editable draft form.
 - **Scenario 7: No usable speech or failed recording**
     - **Given** microphone access is denied, recording fails, or speech cannot be recognized within the supported input limit
     - **When** I attempt to prepare a reply
@@ -285,7 +283,7 @@ A presentation photo captioned “오늘 발표 끝 ㅋㅋ” supports saying th
 
 **Notes:**
 
-“대협이 고생했다고 전해줘” may become “대협아 수고 많았다”; “올 수 있으면 와” must not become “꼭 와”. Exact phrasing may vary while meaning stays intact. The current flow publishes text, not the original recording. Direct editing of recognized speech or the prepared voice draft is not available; the user can speak again. Recognized speech used for preparation is limited to 2,000 characters. Typed comments and text/photo uploads do not yet have the same confirmed duplicate-prevention behavior as a repeated send of one voice draft.
+“대협이 고생했다고 전해줘” may become “대협아 수고 많았다”; “올 수 있으면 와” must not become “꼭 와”. Exact phrasing may vary while meaning stays intact. The current flow publishes text, not the original recording. Android ordinary replies do not directly edit recognized/prepared text; the user can speak again. Web ordinary replies permit correction of the transcription before requesting a rewrite, then require review/confirmation of the final draft. Browser recording has a two-minute/5 MiB boundary; the 60-second criteria above describe Android. Recognized speech used for preparation is limited to 2,000 characters. Typed comments and text/photo uploads do not yet have the same confirmed duplicate-prevention behavior as a repeated send of one voice draft.
 
 #### User Story 5: Read or listen to the nightly Daily Digest
 
@@ -304,7 +302,7 @@ A presentation photo captioned “오늘 발표 끝 ㅋㅋ” supports saying th
 - **Scenario 3: Correct collection interval**
     - **Given** posts occur before, at, and after the cutoff
     - **When** the Digest is generated
-    - **Then** it includes posts at or after the preceding interval’s end and strictly before this cutoff. If there is no previous-day interval, it starts at the previous day’s configured cutoff. Posts at or after the new cutoff belong to a later interval. Comments do not contribute to the current Digest.
+    - **Then** it includes posts at or after the preceding interval’s end and strictly before this cutoff. If there is no previous-day interval, it starts at the previous day’s configured cutoff. Posts at or after the new cutoff belong to a later interval. Comments, daily questions and their answers do not contribute to the Digest.
 - **Scenario 4: Date and midnight**
     - **Given** a room is set to 00:00
     - **When** generation takes place at midnight on October 6
@@ -312,11 +310,11 @@ A presentation photo captioned “오늘 발표 끝 ㅋㅋ” supports saying th
 - **Scenario 5: Read, listen, and open source posts**
     - **Given** a Digest is ready
     - **When** I select its date
-    - **Then** I can read the summary, view available photos from eligible posts, start/stop/restart speech playback, and open a source post from its photo. Text-only posts can contribute to the summary without supplying a photo. The summary is shared by the room and names its authors; it is not rewritten separately for each viewer’s relationship labels.
+    - **Then** I can read the summary, view available photos from eligible posts, start/stop/restart speech playback, and open a source post from its photo. Text-only posts can contribute to the summary without supplying a photo. It contains one shared event paragraph per author, with current author names and viewer-relative relationship prefixes. These labels vary by viewer without changing the underlying events; text-only source posts remain openable using their source tiles.
 - **Scenario 6: Preserve attribution and facts**
     - **Given** eligible posts have distinct authors and annotated facts
     - **When** their Digest is generated
-    - **Then** it does not invent activities or attribute one author’s event to another. Photos outside the collection interval are not presented as source photos.
+    - **Then** it does not invent activities, transfer facts between authors or mix photos from independent posts. Text-only posts keep their own attribution. Photos outside the interval are not presented as sources.
 - **Scenario 7: No updates, processing, or failure**
     - **Given** the selected interval is empty, still being processed, or failed
     - **When** I view its date
@@ -351,7 +349,7 @@ The daily time can be set outside evening hours for testing or family preference
 - **Scenario 2: Use the current password policy**
     - **Given** I am registering or changing my personal password
     - **When** I submit a password that is shorter than 10 or longer than 128 characters, lacks a digit, contains only numbers, is commonly used, or is too similar to my username/name under the current policy
-    - **Then** the request is rejected with guidance. The client checks length and digit presence; further service validation may reject a value that passes those initial checks. A failed change does not alter the stored name or password. This policy is unchanged pending the team discussion in Appendix A.
+    - **Then** the request is rejected with guidance. The client checks length and digit presence; further service validation may reject a value that passes those initial checks. A failed change does not alter the stored name or password. This policy remains in force; usability review is recorded in Appendix A.
 - **Scenario 3: Sign in on this or another device**
     - **Given** my account and membership already exist and the same service is reachable
     - **When** I submit the correct username and personal password
@@ -375,19 +373,136 @@ The daily time can be set outside evening hours for testing or family preference
 - **Scenario 8: Choose a saved account**
     - **Given** more than one account has been signed in on this device
     - **When** I choose an account from this device's account list
-    - **Then** the app uses that account's session and confirms its current family before opening the feed. This does not create another membership or switch family rooms within a single account.
+    - **Then** the app uses that account's session and validates its saved room or offers room selection before opening a feed. This does not create another membership. Family-room selection within that account is the separate User Story 1 flow.
 - **Scenario 9: Log out**
     - **Given** I am signed in
     - **When** I choose Log out and the service confirms it
     - **Then** the current session is revoked, its saved account entry is removed from this device, and the welcome screen opens. The account, family membership, and published content are preserved.
+- **Scenario 10: Select and preview a reading voice**
+    - **Given** registration or account settings offers configured reading voices
+    - **When** I preview an available sample and save my choice
+    - **Then** subsequent generated speech uses that account preference. No preview is offered as playable when its sample is unavailable; an unset or removed preference uses the configured default. Previewing does not publish family content.
+- **Scenario 11: Confirm registration password**
+    - **Given** I enter a password and confirmation during registration
+    - **When** the values differ or confirmation is missing
+    - **Then** the client identifies the problem without submitting a successful registration; correcting the fields allows normal validation.
 
 **Notes:**
 
-A personal password is different from the shared family invitation password. Lost-password reset, username changes, relationship-position correction, and changing the account's relationship-wording preference after registration are outside the current baseline. Signing in again on another device is supported; transferring an unsent draft or a device-specific larger-text preference is not promised. Changing the debug service address clears saved account sessions and requires login to the selected service.
+A personal password is different from the shared family invitation password. Registration confirms the password before submission and can offer optional reading-voice selection/preview; existing accounts can change voice from account settings. Unavailable previews must not appear playable, and a removed voice preference uses the default. Changing voice does not publish a post or comment. Lost-password reset, username changes, relationship-position correction, and changing the account's relationship-wording preference after registration are outside the current baseline. Signing in again on another device is supported; transferring an unsent draft or a device-specific larger-text preference is not promised. Changing the debug service address clears saved account sessions and requires login to the selected service.
+
+#### User Story 7: Ask about the current family post
+
+**As a** family member, **I want** to ask the assistant about a selected post, **so that** I can understand expressions, photos or family context without publishing my question as a comment.
+
+**Acceptance Criteria:**
+
+- **Scenario 1: Open a contextual question**
+    - **Given** a news letter is selected on Android or a post is selected in the web assistant
+    - **When** I choose “이 소식 물어보기”
+    - **Then** a conversation shows that post's author/preview and a question field. Opening/moving the assistant does not submit a request. The family voice-reply action remains separate.
+- **Scenario 2: Submit and follow up**
+    - **Given** a non-blank question of at most 1,000 characters
+    - **When** I submit it
+    - **Then** pending feedback prevents duplicate sends and a successful answer appears with the dialogue. Bounded previous dialogue can inform follow-up answers; the captured post remains the target even if other UI context changes.
+- **Scenario 3: Explain meaning with evidence**
+    - **Given** a question about the post or related family facts
+    - **When** the answer is generated
+    - **Then** it explains relevant slang/jokes/photo context, uses family records when needed, preserves author/time/conditions and does not invent identities or events. If evidence is insufficient, it communicates that uncertainty.
+- **Scenario 4: Failure, close and no publication**
+    - **Given** a question draft, a failed request or an open conversation
+    - **When** failure is reported or I close/navigate away
+    - **Then** errors retain the correctable draft while open, closing dismisses pending presentation and stale results do not repaint another screen. No family post/comment is created.
+- **Scenario 5: Current-post controls**
+    - **Given** the assistant offers question, listen/stop, summary and memory actions
+    - **When** I page to another letter or move the mascot
+    - **Then** paging updates the current-post target and closes its menu; movement changes only the mascot position. Listening/summary operates on the selected post, and memory search is a separate room-wide action.
+
+#### User Story 8: Find family memories and open their sources
+
+**As a** family member, **I want** to ask about past family updates and inspect the original posts behind an answer, **so that** I can recall events and check their source.
+
+**Acceptance Criteria:**
+
+- **Scenario 1: Search the selected family**
+    - **Given** I have selected a room and open **추억**, its assistant shortcut or web memories
+    - **When** I submit a non-blank question of at most 1,000 characters
+    - **Then** a visible pending state leads to a grounded answer from that family's organized records, not an unrelated room or merely the latest loaded-feed filter.
+- **Scenario 2: Inspect supporting posts**
+    - **Given** the answer cites original news posts
+    - **When** its result is displayed
+    - **Then** ordered, deduplicated source cards show real author/date/caption/photo information and can open normal detail/photos/comments. Only existing posts in the searched room are resolved; unknown generated IDs or graph registry records do not fabricate cards.
+- **Scenario 3: Return to Android search state**
+    - **Given** an answer, question draft, evidence and scroll position
+    - **When** I open a source detail and return, including after activity recreation
+    - **Then** that state is restored within the same account/server/room. Selecting another account or room does not expose the previous search state.
+- **Scenario 4: No records or no source cards**
+    - **Given** no matching memory or no displayable original posts
+    - **When** the request completes
+    - **Then** the view distinguishes an honest no-records/no-source result from a loading failure. It does not add unrelated feed posts as apparent evidence. A notice explains AI mistakes and that new posts may still be organizing.
+- **Scenario 5: Partial evidence or older service response**
+    - **Given** a source is missing/inaccessible, temporarily unavailable, or a compatible older service returns only retrieved provenance
+    - **When** the client builds the evidence list
+    - **Then** missing/forbidden posts are omitted and temporary failures keep the answer with retry guidance. Older provenance resolves only authenticated exact post references and is treated as retrieved evidence; an explicit empty source list does not trigger uncited fallback.
+- **Scenario 6: Retry and privacy**
+    - **Given** search fails, my session expires or I navigate away
+    - **When** the result is handled
+    - **Then** a failed open search keeps its question and allows retry/re-login, navigation discards stale callbacks, and no unauthorized original text/photos are disclosed. A multi-room account's search in A cannot display B evidence simply because it also belongs to B.
+
+#### User Story 9: Participate in daily family conversation
+
+**As a** family member, **I want** a small daily question, editable personal answers and shared discussion, **so that** I can start a conversation even without news or photos to post.
+
+**Acceptance Criteria:**
+
+- **Scenario 1: Open today's question**
+    - **Given** I open a room's feed on a Korean calendar day
+    - **When** its question preview is loaded/opened
+    - **Then** the actual title leads to that room/day's question. A single question is created on first access without AI generation or a separate scheduling process; reopening does not duplicate it.
+- **Scenario 2: Read without answering**
+    - **Given** I have not participated
+    - **When** I open the question
+    - **Then** I can read existing family answers/comments without submitting my own. Opening clears its local unread dot; my own answers/comments do not create new unread activity for me.
+- **Scenario 3: Choice and weather**
+    - **Given** a choice or mood-weather prompt
+    - **When** I choose an offered option, optionally add a reason and save
+    - **Then** one answer is stored under my identity. **기타** reveals a required custom value of at most 100 characters, kept separately from the optional reason; empty custom content cannot be submitted as a valid answer.
+- **Scenario 4: Short text and tiers**
+    - **Given** a text or tier prompt
+    - **When** I enter non-blank text, or grade every listed item S/A/B/C, and save
+    - **Then** the answer is validated and stored; explanation/reason text is at most 1,000 characters. Missing required text or incomplete tiers remains correctable.
+- **Scenario 5: Review voice answer input**
+    - **Given** I choose voice input for an answer/comment
+    - **When** recording/transcription succeeds
+    - **Then** recognized text returns to its editable field without sending. I may correct it before explicitly saving the answer or sending the shared comment. Cancelling does not replace a saved answer.
+- **Scenario 6: Edit my answer**
+    - **Given** I already answered
+    - **When** I choose Edit and save a new valid response
+    - **Then** that answer is updated, not duplicated, and others' answers remain unchanged. Choice/weather options remain visible after saving with my selection marked; shared discussion is not duplicated under each answer.
+- **Scenario 7: Preserve unsent Android work**
+    - **Given** I have unsent choices/custom text/reason/tiers/comment
+    - **When** I close/reopen the same question or return from another feature
+    - **Then** its draft is restored for the same account/server/room/question and feed letter/scroll can be retained. Today's question is resolved before restoration, so yesterday's draft cannot appear as today's answer. Failure retains a correctable draft without false success.
+- **Scenario 8: Discuss and revisit**
+    - **Given** today's or a past question
+    - **When** I open shared comments/history or select my past answer for editing
+    - **Then** text/voice discussion uses that question's comments, history loads additional dates as needed, and past answers stay readable/editable. Discussing never automatically changes my saved answer.
+- **Scenario 9: Keep conversation separate from news**
+    - **Given** question posts, answers and discussion exist
+    - **When** I browse normal letters, a Digest or family memories
+    - **Then** question activity does not occupy news slots, appear as ordinary memory evidence, or contribute to Digest/post-memory construction.
+- **Scenario 10: Concurrent publication and room isolation**
+    - **Given** simultaneous first access or members from other rooms
+    - **When** they load or modify questions
+    - **Then** the room/day still has one question and each member one answer; a conflict can report retry without an orphan publication. Only room members can read/discuss/answer, and one member cannot overwrite another's answer.
+
+**Notes:**
+
+Question definitions come from a curated rotation or editorial date override; they are not proactive AI conversations or notifications. Published title/options remain stable. Draft restoration is local and scoped, not cross-device synchronization; future daily templates do not rewrite already published questions.
 
 ## 6. Non-functional Requirements
 
-The following values are engineering acceptance targets. Measured results belong in Testing Documentation; the targets below do not represent completed performance or user testing.
+The following values remain engineering acceptance targets, not values lowered to match the current implementation. Android-only units and reference-device conditions do not automatically apply to desktop browsers. Iteration 3 features add the functional invariants below; browser/QA/history end-to-end latency budgets still require explicit agreement and measurement. Measured results belong in Testing Documentation; the targets below do not represent completed performance or user testing.
 
 ### 6.1 Measurement conditions
 
@@ -396,7 +511,7 @@ The following values are engineering acceptance targets. Measured results belong
 | Reference device | A physical Android 12-or-later phone with 4 GiB RAM. Android 8.0-or-later remains the supported functional range; these performance targets apply to the reference device. Record the model, OS, and app build. Emulator results are reported separately. |
 | Service resources | A backend host allocated 2 CPU cores and 4 GiB RAM. Record the service build, hosting location, and external-service configuration. Start the app and service before timed trials; startup is measured separately. |
 | Network | At least 20 Mbps download and 10 Mbps upload, with device-to-service round-trip time at most 100 ms before each batch. Include the tunnel and external processing in elapsed time. Record conditions before and after testing. |
-| Family workload | Five active users in total across three rooms; each room contains 100 posts and 200 comments. Standard latency inputs use photos at most 2 MiB and captions at most 200 characters; speech is 5-15 seconds and produces at most 200 recognized characters. Test maximum-size inputs separately. |
+| Family workload | Five active users in total across three rooms; each room contains 100 posts and 200 comments. Standard latency inputs use photos at most 2 MiB and captions at most 200 characters; speech is 5-15 seconds and produces at most 200 recognized characters. Test high-byte-size, 48-50MP, 100-million-pixel-boundary and five-photo inputs separately; there is no longer a 10/30 MiB application byte boundary. |
 | Timing rule | Run 20 trials for each latency target and each applicable load level: one user and five concurrent users. Each concurrent batch starts five operations within a 1-second window. The 95th percentile is the 19th value after sorting 20 durations; at least 19 of 20 must meet the target. |
 | Trial accounting | Include the first uncached request and its upload/download time. Test uncached and cached speech separately. A failed, timed-out, or incorrect result counts as exceeding the latency target. Record outages separately, but do not remove failed trials from a started batch. |
 | Time boundaries | Measure from the stated user action to the complete visible result or audible playback. Voice processing starts after the user finishes recording; it includes upload, transcription, and comment preparation. Digest timing starts at the saved cutoff and includes scheduling delay. |
@@ -408,16 +523,28 @@ The following values are engineering acceptance targets. Measured results belong
 | --- | --- | --- |
 | NFR-01 Meaning preservation | In 30 annotated outputs, preserve 100% of names, author attribution, supported kinship, negation, conditions, dates, and quantities; add 0 unsupported factual claims. Retain at least 95% of the remaining annotated meaning units across the set. | Use 10 post explanations, 10 prepared voice comments, and 10 Digests. Annotate required facts and intent before generation. Two reviewers independently assess outputs and resolve disagreements against the source. Different wording is acceptable. |
 | NFR-02 Accessible interaction | Body text is at least 18sp in standard mode and 24sp in large-text mode. Primary touch targets are at least 64 × 64dp; listening and recording actions are at least 76dp high. Other actionable targets are at least 48 × 48dp. Body-text contrast is at least 4.5:1 ([W3C contrast guidance](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)). At least 4 of 5 users aged 60 or older complete the listen-review-send task within 3 minutes without typing or facilitator help after setup. | Inspect all interactive screens in both text modes. Evaluate the user task with one family post and a spoken reply of at most 15 seconds under section 6.1 conditions. Start timing when the user opens the post; stop when the published comment is shown. Retain the selected text mode through 10 app restarts. |
-| NFR-03 Response time | Meet the operation-specific 95th-percentile limits in section 6.3. Show local button/recording feedback within 200 ms and a processing indicator within 500 ms for a waiting action. | Measure both one-user and five-user workloads under section 6.1. Record start/end events and whether the result is correct. Frame or screen recordings verify feedback timing independently of network timing. |
-| NFR-04 Private family content | Disclose 0 protected posts, images, comments, Digests, or drafts to a non-member, another room’s member, or an invalid/expired session in 50 unauthorized attempts. Publish 0 drafts submitted by anyone other than their author. | Distribute attempts across the five content types, the three unauthorized identities, and draft-send ownership. A rejected request must return no protected text or media bytes. Valid invitation lookup may reveal setup information, but must not reveal protected content. |
+| NFR-03 Response time | Meet the operation-specific 95th-percentile limits in section 6.4. Show local button/recording feedback within 200 ms and a processing indicator within 500 ms for a waiting action. | Measure both one-user and five-user workloads under section 6.1. Record start/end events and whether the result is correct. Frame or screen recordings verify feedback timing independently of network timing. |
+| NFR-04 Private family content | Disclose 0 protected posts, images, comments, Digests, drafts, daily answers/discussion, or memory evidence to a non-member, another room’s member, or an invalid/expired session in 50 unauthorized attempts. Publish 0 drafts submitted by anyone other than their author. | Distribute attempts across these protected content types, the three unauthorized identities and draft/answer ownership. Also query room A as a member of both A and B and require A-only memory evidence. Public valid-invitation setup and public voice previews are separate from protected content. A rejected request must return no protected text or media bytes. Valid invitation lookup may reveal setup information, but must not reveal protected content. |
 | NFR-05 Failure feedback and recovery | Show an error and a usable retry/return action within 1 second of detecting a failure. Resolve or report ordinary data requests within 30 seconds and foreground AI/speech requests within 90 seconds. A Digest still incomplete 180 seconds after its cutoff must show a failed/retry state rather than remain indefinitely preparing. | Inject network loss, microphone denial, camera denial, invalid input, external-service failure, and failed publication. Test each class 5 times. All 30 cases must avoid false success and provide a recovery or return action. Timeouts release blocked foreground controls. |
 | NFR-06 Persistence and sessions | Preserve 100% of 20 confirmed posts, 20 confirmed comments, 3 completed Digests, and the saved account identity/membership through 10 app restarts and 3 service restarts with the same persistent storage. Sessions remain valid for 30 days from issue and grant 0 protected access after expiry. Sending one reviewed voice draft 10 times creates exactly 1 comment. | Compare IDs and content before and after restarts. Use controlled time to check just before and at expiry. Re-login to the same persistent service must restore the account and membership, including on another device. Clearing app data does not retain local drafts/preferences, and service-storage loss remains outside this guarantee. Verify that password changes revoke prior sessions and rejected profile changes leave stored data unchanged. |
 | NFR-07 Korean speech usability | Aggregate STT character error rate is at most 15% across 30 real Korean recordings of 5-15 seconds. At least 4 of 5 listeners aged 60 or older correctly answer both an author question and an event question after hearing each of 5 TTS samples. No voice comment is published before confirmation. | Use at least 5 speakers, including at least 3 aged 60 or older, in a quiet room with the phone 20-40 cm away. Include names, numbers, dates, pauses, negation, and conditions. Character error rate is total insertions, deletions, and substitutions divided by total reference characters after normalizing Korean composition and removing spaces/punctuation. Correct critical details are also required by NFR-01. Synthetic samples do not substitute for these recordings. |
 | NFR-08 Recording privacy | Publish 0 unconfirmed recordings or drafts. Persist 0 incoming raw-audio files in the app service. Remove on-device temporary reply recordings within 60 seconds of successful sending, cancellation, replacement, or screen exit. Display the external-processing notice before the first recording submission on a device. | Exercise each cleanup trigger 5 times, check temporary storage after 60 seconds, and inspect service storage after 20 submissions. Preserve a local recording during a recoverable processing failure until the user retries or exits. Draft-text and generated-audio retention periods remain a separate policy decision. |
-| NFR-09 Concurrent use and reliability | Support 5 concurrent members across 3 rooms for a 30-minute mixed-use session with 0 app crashes, service crashes, or Android not-responding incidents. At least 99 of 100 valid non-AI operations and 19 of 20 AI workflows complete correctly. Meet section 6.3 latency limits at this load. | Mix room lookup, feed/comment reads, photo uploads, text comments, spoken updates, voice comments, and Digest viewing. Include simultaneous publication and privacy checks. Use newly supplied media and speech. Record all failures and partial completions; do not count prepared sample responses as AI success. |
+| NFR-09 Concurrent use and reliability | Support 5 concurrent members across 3 rooms for a 30-minute mixed-use session with 0 app crashes, service crashes, or Android not-responding incidents. At least 99 of 100 valid non-AI operations and 19 of 20 AI workflows complete correctly. Meet section 6.4 latency limits at this load. | Mix room lookup, feed/comment reads, photo uploads, text comments, spoken updates, voice comments, and Digest viewing. Include simultaneous publication and privacy checks. Use newly supplied media and speech. Record all failures and partial completions; do not count prepared sample responses as AI success. |
 | NFR-10 Memory and temporary storage | Android app total proportional set size (PSS) is at most 256 MiB ([Android memory diagnostics](https://developer.android.com/tools/dumpsys#meminfo)). Combined backend and Digest-worker resident memory (RSS) is at most 1 GiB. App-owned temporary photo/audio storage is at most 50 MiB. After 20 repeated compose-listen-reply cycles, idle app PSS is no more than 20 MiB above the warmed-up baseline. | Sample memory and temporary-storage usage every second during the 30-minute workload and maximum-size input checks. Also browse a feed of 30 posts with five photos each, including wide and tall images; inspect initial loading, thumbnail sizing, scrolling, navigation away, and queued work for off-screen views. Images that leave the visible area must not retain unbounded display allocations. Emulator/mock-service results are diagnostic evidence and do not establish the physical-device target. Warm up with 3 complete cycles before the growth check; compare 60-second idle medians before and after 20 cycles. Count only the app process for PSS and service/worker processes for RSS; exclude the OS, external camera app, and external AI infrastructure. This does not cap permanent family media stored on the service. |
 
-### 6.3 Operation-specific latency limits
+### 6.3 Iteration 3 consistency and evidence invariants
+
+| Invariant | Acceptance check |
+| --- | --- |
+| Room context | Switch A -> B with unsent post/question/memory state; no A draft is published in B. A user joined to both rooms receives only A evidence for an A memory search. |
+| Family-tree transaction | Competing stale/occupied joins create no partial people/edges/membership; a valid retry claims one person once, without blocking another room membership. |
+| Daily publication/answer | Concurrent first access creates one room/day question and no orphan post; repeated saves maintain one answer per member. Read-before-answer and voice-draft non-publication stay intact. |
+| Evidence integrity | Every displayed source is an existing authorized news post resolved from allowed provenance; unknown citations are discarded, explicit empty evidence stays empty and daily question posts are excluded. |
+| Digest attribution | One paragraph per author; independent posts keep photo/text boundaries; viewer labels change without assigning another author's events to that viewer. |
+
+Current transport timeouts can exceed the earlier NFR-05 90-second goal (history/browser requests allow 150 seconds), and some standard letter text is below NFR-02's 18sp target. These remain explicit implementation/validation gaps. No physical-phone, older-adult, browser performance or live AI quality pass is inferred from code inspection. Browser recording's two-minute limit also needs a separate long-input latency budget; the Android 60-second target below is not reused for it.
+
+### 6.4 Operation-specific latency limits
 
 All limits use the 95th-percentile rule in section 6.1. The photo, explanation, voice, and speech limits cover complete user-visible operations, including required external processing.
 
@@ -426,7 +553,7 @@ All limits use the 95th-percentile rule in section 6.1. The photo, explanation, 
 | Open feed/comments or select an already prepared Digest, to the complete requested text and visible media thumbnails | The family workload in section 6.1; up to 20 currently visible thumbnails totaling at most 2 MiB | 2 seconds |
 | Submit valid creation/invitation/join information or a typed comment, to success confirmation | Valid inputs within their functional limits | 2 seconds |
 | Upload, to the confirmed new post appearing in the feed | One photo at most 2 MiB and at most 200 text characters | 5 seconds |
-| Upload, to the confirmed new post appearing in the feed | One valid photo at the 10 MiB / 20-million-pixel boundary; text at most 2,000 characters | 15 seconds |
+| Upload, to confirmed storage | Historical benchmark: one 10 MiB / 20-million-pixel photo and at most 2,000 text characters; these are benchmark dimensions, no longer rejection limits | 15 seconds |
 | Open an uncached spoken update, to its explanation being available for reading | One photo at most 2 MiB and at most 200 text characters | 15 seconds |
 | Select Listen on a ready explanation, to audible playback starting | At most 300 Korean characters; no existing generated audio | 10 seconds |
 | Select Listen, to audible playback starting | Audio already retained on the device | 1 second |
@@ -436,61 +563,42 @@ All limits use the 95th-percentile rule in section 6.1. The photo, explanation, 
 | Confirm Send, to the published voice comment appearing under the post | Prepared draft already available | 2 seconds |
 | Saved cutoff, to a ready Digest being retrievable | At most 20 eligible posts per room; up to 3 rooms reach the cutoff together | 120 seconds |
 
-Reading a ready explanation and listening are separate actions. If Listen is requested before its explanation is ready, the combined explanation-plus-audio-start target is 25 seconds for the standard input. Generation is not included in the 2-second limit for viewing an already prepared Digest. Record end-to-end durations separately for text-only uploads and five-photo uploads up to the 30 MiB combined limit; their acceptance budgets require team review and must not be inferred from the one-photo limits. Keep the upload/loading result separate from the approximately three-second success animation; measure the confirmation event and the final feed arrival separately.
+Reading a ready explanation and listening are separate actions. If Listen is requested before its explanation is ready, the combined explanation-plus-audio-start target is 25 seconds for the standard input. Generation is not included in the 2-second limit for viewing an already prepared Digest. Record end-to-end durations separately for text-only uploads and five-photo uploads, including high-byte-size and 100-million-pixel-boundary photos; their acceptance budgets require team review and must not be inferred from the one-photo limits. Keep the upload/loading result separate from the approximately three-second success animation; measure the confirmation event and the final feed arrival separately.
 
 ## 7. User Interface Requirements
 
 ### 7.1 Wireframes and transition sequences
 
-The revised low-fidelity screen maps below describe the Iteration 2 flows. They are embedded Mermaid diagrams rendered directly by the Wiki; no separate image upload is required. Controls are labeled in English for this specification; the app uses Korean labels. Each screen shows its primary input/action, and arrows name the action or confirmed event that advances the flow. Dashed arrows and error-state boxes describe rejection, failure, and recovery. These wireframes specify behavior and are not screenshots or evidence of completed user testing.
+The revised low-fidelity screen maps below describe the reconciled Iteration 3 flows for Android, with browser differences noted below. They are embedded Mermaid diagrams rendered directly by the Wiki; no separate image upload is required. Controls are labeled in English for this specification; the app uses Korean labels. Each screen shows its primary input/action, and arrows name the action or confirmed event that advances the flow. Dashed arrows and error-state boxes describe rejection, failure, and recovery. These wireframes specify behavior and are not screenshots or evidence of completed user testing.
 
-Historical design references: [earlier interactive WallFrame](https://daehyeopkim.github.io/SWPP_team12/docs/index.html#welcome), [earlier full WallFrame](https://daehyeopkim.github.io/SWPP_team12/docs/wall-frame.svg), and [earlier Figma wireframes](https://www.figma.com/design/LDF288sqKuaDGpU4CYGAfe). These predate the account, multi-photo, and recording changes. Where they differ, the revised flows and screen specifications in this document define the baseline.
+Historical design references: [earlier interactive WallFrame](https://daehyeopkim.github.io/SWPP_team12/docs/index.html#welcome), [earlier full WallFrame](https://daehyeopkim.github.io/SWPP_team12/docs/wall-frame.svg), and [earlier Figma wireframes](https://www.figma.com/design/LDF288sqKuaDGpU4CYGAfe). These are historical references predating the current account, tree, photo-letter, assistant and web flows. Where they differ, the revised flows and screen specifications in this document define the baseline.
 
-**Flow A - Account and family entry (User Stories 1 and 6)**
+**Flow A - Accounts, rooms and family tree (Stories 1 and 6)**
 
 ```mermaid
 flowchart TB
-    W["Welcome<br/>Register / Log in / Choose saved account"]
-    A["Account form<br/>Username and personal password<br/>Registration also asks name and relationship wording"]
-    C{"Service-confirmed<br/>current family?"}
-    N["Family setup<br/>Create a family / Join by invitation"]
-    R["Create form<br/>Room name, room password, Digest time"]
-    J["Invitation entry<br/>Code and room password"]
-    P["Select an available position<br/>Confirm relationship and text preference"]
-    V["Verify current family after creation/joining"]
-    F["Existing-family feed<br/>Posting uses the same confirmed family"]
-    E["Input or invitation error<br/>Correct the form; no success claimed"]
-    X["Family check failed<br/>Show error; do not open a stale-room feed"]
-    B["Already a member<br/>Hide Create/Join; reject extra membership"]
-    W -->|"Register or log in"| A
-    A -->|"Valid account"| C
-    W -->|"Valid saved account"| C
-    A -.->|"Rejected input"| E
-    C -->|"No membership"| N
-    C -->|"Existing membership"| F
-    C -.->|"Unavailable or expired session"| X
-    N -->|"Create"| R
-    N -->|"Join"| J
-    R -->|"Confirmed creation"| V
-    J -->|"Valid invitation"| P
-    P -->|"Confirm joining"| V
-    J -.->|"Wrong invitation"| E
-    P -.->|"Occupied position"| E
-    V -->|"Use authoritative family"| F
-    V -.->|"Check fails"| X
-    R -.->|"Membership added elsewhere"| B
-    P -.->|"Membership added elsewhere"| B
-    B -->|"Confirm current family"| C
-    class W,A,N,R,J,P,F screen;
-    class C,V info;
-    class E,X,B failure;
-    classDef screen fill:#FFFDF7,stroke:#E9E0D7,color:#443C38;
-    classDef action fill:#F8DED9,stroke:#A64E44,color:#443C38;
-    classDef info fill:#E5F2F7,stroke:#466B7B,color:#443C38;
-    classDef failure fill:#FFF0EB,stroke:#A64E44,color:#443C38;
+  W["Welcome: register / login / Android saved account"] --> A["Account: credentials, registration name/gender/optional reading voice"]
+  A -->|"Valid session"| R["Load joined rooms: restore valid choice / choose sole room / select room"]
+  R -->|"Create"| C["Room name, invitation password, Digest time"]
+  R -->|"Join another room"| J["Invitation code and password"]
+  J -->|"Valid invitation"| T["Pan/zoom tree; add empty relatives / undo; select unclaimed person"]
+  T -->|"Confirm versioned draft"| V["Save additions and claim together; verify selected room"]
+  C -->|"Created"| V
+  V --> F["Selected family feed"]
+  R -->|"Existing room"| F
+  F -->|"Room header / change family"| R
+  T -.->|"Stale tree / occupied person"| E["No partial save; reload tree"]
+  E --> T
+  A -.-> X["Validation / login / connection error; correct or retry"]
+  R -.-> X
+  J -.-> X
+  class W,A,R,C,J,T,V,F screen;
+  class E,X failure;
+  classDef screen fill:#FFFFFF,stroke:#EEDFCC,color:#442C30;
+  classDef failure fill:#FFEFE1,stroke:#BE5239,color:#442C30;
 ```
 
-Registration and personal login precede family setup. A returning member goes to the service-confirmed existing family; only an account with no membership sees Create/Join. Joining continues through invitation validation, available-position selection, and confirmation. Existing members cannot create or join another room. The account form validates required fields; a failed current-family check does not open an unverified cached room.
+Create/Join remain available with existing memberships. Room switching resets owned drafts/context, while account selection changes identity. Invalid invitations do not reveal setup data; failed membership checks do not open an unverified feed. Tree changes are local until joining succeeds.
 
 **Flow B - Compose, select and publish (User Story 2)**
 
@@ -531,217 +639,203 @@ flowchart TB
     class V,Q,D info;
     class S action;
     class E,L,U failure;
-    classDef screen fill:#FFFDF7,stroke:#E9E0D7,color:#443C38;
-    classDef action fill:#F8DED9,stroke:#A64E44,color:#443C38;
-    classDef info fill:#E5F2F7,stroke:#466B7B,color:#443C38;
-    classDef failure fill:#FFF0EB,stroke:#A64E44,color:#443C38;
+    classDef screen fill:#FFFFFF,stroke:#EEDFCC,color:#442C30;
+    classDef action fill:#FAE8DC,stroke:#BE5239,color:#442C30;
+    classDef info fill:#F7EDDB,stroke:#68483B,color:#442C30;
+    classDef failure fill:#FFEFE1,stroke:#BE5239,color:#442C30;
 ```
 
 The composer can publish text alone or attach one to five photos. The picker numbers photos in tap order and rejects a sixth. Selecting a new set replaces the prior set only after confirmation; cancelling keeps the open draft. Upload failure keeps the draft and shows an error. Successful publication replaces waiting with the joyful animation and completion message before returning to the feed.
 
-**Flow C - Browse, refresh and listen (User Story 3)**
+**Flow C - Photo letters, original detail and listening (Story 3)**
 
 ```mermaid
 flowchart TB
-    F["Family feed<br/>Latest updates first<br/>Text, photos, author and comment count<br/>Write / Comments / Voice reply / Listen / Digest"]
-    R["Refresh indicator<br/>One active request; top-of-feed pull gesture"]
-    P["Post and comments<br/>Read text and published comments<br/>Type a comment or open listening"]
-    I["Photo viewer<br/>Original proportions<br/>Swipe / Thumbnails / Previous / Next<br/>Tap for larger view; Close to return"]
-    S["Spoken update<br/>Original post and author<br/>Generated explanation; Listen / Stop"]
-    G["Explanation preparing<br/>Keep original post available"]
-    E["Refresh failed<br/>Stop indicator; preserve existing feed<br/>Show error and allow retry"]
-    X["Explanation or playback failure<br/>Retry; original-text speech where available"]
-    F -->|"Pull down at top or refresh action"| R
-    R -->|"Success: retrieve recent posts"| F
-    R -.->|"Failure"| E
-    E -->|"Retry"| R
-    F -->|"Open comments/post"| P
-    P -->|"Choose a photo"| I
-    I -->|"Change photo"| I
-    I -->|"Close"| P
-    F -->|"Open listening"| S
-    P -->|"Listen view"| S
-    S -->|"Explanation not ready"| G
-    G -->|"Ready text"| S
-    G -.->|"Generation fails"| X
-    S -.->|"Playback fails"| X
-    X -->|"Retry"| S
-    S -->|"Back; stop playback"| F
-    class F,P,I,S screen;
-    class R,G info;
-    class E,X failure;
-    classDef screen fill:#FFFDF7,stroke:#E9E0D7,color:#443C38;
-    classDef action fill:#F8DED9,stroke:#A64E44,color:#443C38;
-    classDef info fill:#E5F2F7,stroke:#466B7B,color:#443C38;
-    classDef failure fill:#FFF0EB,stroke:#A64E44,color:#443C38;
+  F["Feed: selected letter, caption preview, cover/count, author/date; swipe / previous / next"] -->|"Open letter"| D["Detail: full text, relationship, ordered photos and comments"]
+  F -->|"Pull refresh"| R["Single refresh indicator"]
+  R -->|"Ready"| F
+  R -.-> E["Keep existing letters; show retry"]
+  D -->|"Photo"| P["Carousel/full viewer: proportions, thumbnails, previous/next"]
+  P -->|"Close"| D
+  F -->|"Assistant summary / listen"| S["Detail with inline explanation / listen / stop"]
+  D --> S
+  S -.-> X["Preparing / retry / caption fallback; original remains visible"]
+  X -->|"Retry/check"| S
+  class F,D,P,S screen;
+  class R,E,X info;
+  classDef screen fill:#FFFFFF,stroke:#EEDFCC,color:#442C30;
+  classDef info fill:#F7EDDB,stroke:#68483B,color:#442C30;
 ```
 
-Pull-to-refresh is available at the top of the feed, with a visible indicator and no overlapping refresh request. The existing feed remains visible after a failed pull refresh. Main photos preserve their proportions; thumbnails can crop their small previews. A post's text and photos remain available while its explanation is prepared or retried. Listen/Stop controls do not publish a post or comment.
+Feed covers intentionally crop and long captions truncate; detail shows the original content and proportion-preserving photos. Summary-only does not start speech. Stop/navigation/background ends playback. Web uses a desktop feed and loaded-post text/author filter rather than the Android letter deck.
 
-**Flow D - Record, review and send a comment (User Story 4)**
+**Flow D - Record, review and send (Story 4)**
 
 ```mermaid
 flowchart TB
-    P["Source post / listening view<br/>Voice reply"]
-    I["Recording: idle<br/>One primary button: Start speaking<br/>Cancel"]
-    R["Recording: active<br/>The same button now says Finish speaking<br/>Up to sixty seconds"]
-    L["Duration limit reached<br/>Recording retained; wait for explicit Finish"]
-    Q["Processing<br/>Transcribe, then prepare a comment draft"]
-    V["Review before publication<br/>Source post, recognized speech, prepared text<br/>Listen / Send / Speak again / Cancel"]
-    S["Sending<br/>Waiting feedback"]
-    Y["Confirmed comment<br/>Joyful animation and Comment posted<br/>About three seconds"]
-    E["Microphone or speech failure<br/>Explain and allow another recording"]
-    X["Send failed<br/>Keep the reviewed draft for retry"]
-    P -->|"Voice reply"| I
-    I -->|"Press Start"| R
-    R -->|"Press the same button: Finish"| Q
-    R -->|"Sixty-second limit"| L
-    L -->|"Explicit Finish"| Q
-    I -.->|"Microphone unavailable"| E
-    Q -.->|"Unusable speech or processing failure"| E
-    E -->|"Speak again"| I
-    Q -->|"Draft prepared; not published"| V
-    V -->|"Speak again"| I
-    I -->|"Cancel without sending"| P
-    V -->|"Cancel without sending"| P
-    V -->|"Confirm Send"| S
-    S -->|"Service confirms publication"| Y
-    S -.->|"Publication fails"| X
-    X -->|"Review and retry"| V
-    Y -->|"Open published comments"| P
-    class P,I,R,V screen;
-    class L,Q,S info;
-    class Y action;
-    class E,X failure;
-    classDef screen fill:#FFFDF7,stroke:#E9E0D7,color:#443C38;
-    classDef action fill:#F8DED9,stroke:#A64E44,color:#443C38;
-    classDef info fill:#E5F2F7,stroke:#466B7B,color:#443C38;
-    classDef failure fill:#FFF0EB,stroke:#A64E44,color:#443C38;
+  P["Source post: voice reply"] --> R["Android active voice screen: capture after permission; one finish/retry control"]
+  R -->|"Finish"| Q["Transcribe then prepare comment"]
+  R -->|"60-second limit"| L["Stopped recording; explicit process action"]
+  L --> Q
+  Q --> V["Unpublished review: recognized text, converted text, source; listen / send / speak again"]
+  V -->|"Send"| S["Publication waiting"]
+  S -->|"Confirmed"| Y["Success about three seconds; then source/comments"]
+  V -->|"Speak again"| R
+  V -->|"Leave without sending"| P
+  Q -.-> E["Speech/processing error; retry without publication"]
+  S -.-> X["Keep reviewed draft; explicit retry"]
+  X --> V
+  class P,R,V,Y screen;
+  class Q,L,S,E,X info;
+  classDef screen fill:#FFFFFF,stroke:#EEDFCC,color:#442C30;
+  classDef info fill:#F7EDDB,stroke:#68483B,color:#442C30;
 ```
 
-The initial button says "말하기 시작". After recording starts, that same button says "다 말했어요". Pressing it finishes recording and starts transcription/preparation; reaching the duration limit leaves the recording available for explicit processing. The review screen shows recognized speech, prepared text, and the source post. Send publishes only after confirmation; Speak again and Cancel do not publish. Typed comments use the same waiting-then-success publication feedback without the voice-review stage.
+Web capture uses a two-minute/5 MiB boundary and an editable transcription step before rewrite. Android ordinary review is not directly editable. Both confirm the stored final draft before publishing; daily answer/comment transcription instead returns to its editable question form. Typed comments skip voice review but retain explicit send and confirmed feedback.
 
-**Flow E - Daily Digest and settings (User Stories 1, 5 and 6)**
+**Flow E - Daily Digest and profile/settings (Stories 1, 5 and 6)**
 
 ```mermaid
 flowchart TB
-    F["Feed<br/>Daily Digest entry"]
-    D["Daily Digest<br/>Select date or history<br/>Read / Listen / Stop / Source photos"]
-    C{"Result state?"}
-    N["Not due<br/>Show scheduled time"]
-    W["Preparing<br/>Check again"]
-    E["Empty<br/>No family updates in the interval"]
-    X["Failed<br/>Explicit generation retry"]
-    R["Ready<br/>Shared summary and available source photos"]
-    S["Settings tab<br/>Larger text; coral invitation card; members<br/>Edit account; creator-only Digest time<br/>Saved accounts; logout<br/>No duplicate Digest or Family Room shortcuts"]
-    A["Edit account<br/>Read-only username; displayed name<br/>Optional current/new password fields"]
-    P["Preferences / invitation<br/>Save local text size or view/copy invitation code"]
-    Y["Creator schedule<br/>Choose and save daily time"]
-    B["Rejected change<br/>Correct input; keep stored account unchanged"]
-    F -->|"Open Daily Digest"| D
-    D -->|"Retrieve selected date"| C
-    C -->|"Not due"| N
-    C -->|"Processing"| W
-    C -->|"No eligible posts"| E
-    C -.->|"Generation failure"| X
-    C -->|"Ready"| R
-    W -->|"Check again"| D
-    X -->|"Retry same interval"| D
-    R -->|"Select another date or revisit"| D
-    F -->|"Settings bottom tab"| S
-    S -->|"Edit account"| A
-    A -->|"Valid save; rotate session if password changes"| S
-    A -.->|"Invalid name/password or wrong current password"| B
-    B -->|"Correct form"| A
-    S -->|"Text preference or invitation"| P
-    P -->|"Return"| S
-    S -->|"Creator only"| Y
-    Y -->|"Saved"| S
-    class F,D,S,A,P,Y screen;
-    class C,N,W,E,R info;
-    class X,B failure;
-    classDef screen fill:#FFFDF7,stroke:#E9E0D7,color:#443C38;
-    classDef action fill:#F8DED9,stroke:#A64E44,color:#443C38;
-    classDef info fill:#E5F2F7,stroke:#466B7B,color:#443C38;
-    classDef failure fill:#FFF0EB,stroke:#A64E44,color:#443C38;
+  F["Android tabs: News / Day / Memories"] -->|"Day or header calendar"| D["Available Digest date; author paragraphs, source strip, listen/stop"]
+  D --> C{"State?"}
+  C --> N["Pending: show cutoff / Processing: check again"]
+  C --> R["Ready: read/listen; open original post"]
+  C --> E["Empty: no updates"]
+  C -.-> X["Failed: retry original interval"]
+  X --> D
+  N -->|"Revisit/check"| D
+  F -->|"Profile menu"| S["Settings: text size, invitation, family tree, account, owner Digest time, saved accounts/logout"]
+  S --> A["Edit name/reading voice; paired passwords; username read-only"]
+  A -->|"Valid save / replacement token if needed"| S
+  A -.-> B["Rejected change: stored account unchanged"]
+  class F,D,R,S,A screen;
+  class N,E,X,B info;
+  classDef screen fill:#FFFFFF,stroke:#EEDFCC,color:#442C30;
+  classDef info fill:#F7EDDB,stroke:#68483B,color:#442C30;
 ```
 
-The bottom navigation contains Feed (소식), Family Room (가족방), and Settings (설정). Daily Digest is entered from the feed. Settings contains the larger-text control, family invitation, members, account editing, owner-only Digest-time setting, saved-account selection, and logout. It does not repeat the old "하루 요약 보기" or "가족방 보기" shortcut buttons. The invitation card uses the coral action style. Digest viewing, processing, and failure states use ordinary loading/retry feedback rather than the post/comment completion animation.
+The date calendar selects a cutoff-based Digest, not an arbitrary calendar-day feed. Settings is reached through the profile menu, not a bottom destination. The web sidebar has family/news/memories/Digest navigation and separate account settings.
+
+**Flow F - Post assistant and family memories (Stories 7 and 8)**
+
+```mermaid
+flowchart TB
+  P["Current post"] -->|"Assistant: ask this post"| Q["Captured post; question draft; short dialogue"]
+  Q -->|"Submit"| A["Pending -> answer; optional family context"]
+  A --> Q
+  Q -.-> E["Error retains draft; close discards stale callbacks"]
+  M["Memories tab / assistant / web search"] --> H["Selected-room question"]
+  H -->|"Submit"| R["Answer + cited original news cards / no-records state"]
+  R -->|"Open source"| D["Normal detail/photos/comments"]
+  D -->|"Back on Android"| R
+  H -.-> X["Failure: keep question, retry/re-login"]
+  class P,Q,A,M,H,R,D screen;
+  class E,X failure;
+  classDef screen fill:#FFFFFF,stroke:#EEDFCC,color:#442C30;
+  classDef failure fill:#FFEFE1,stroke:#BE5239,color:#442C30;
+```
+
+Questioning the assistant does not publish a family comment. Original memory cards are resolved from authorized provenance; the generated answer never supplies trusted post URLs. Android back/recreation preserves the search answer, draft and scroll within its account/server/room.
+
+**Flow G - Today's question and discussion (Story 9)**
+
+```mermaid
+flowchart TB
+  F["Feed: fixed question preview / local unread dot"] -->|"Open"| Q["Today's title, family answers, shared comments; no participation gate"]
+  Q --> A["Choice/weather + optional reason; text; all S/A/B/C grades"]
+  A -->|"Other"| O["Required custom text, separate from reason"]
+  O --> A
+  A -->|"Voice input"| V["Transcribe into editable draft; nothing sent"]
+  V --> A
+  A -->|"Explicit save/edit"| S["One saved answer per member"]
+  S --> Q
+  Q -->|"Shared discussion"| C["Text/voice draft -> explicit comment send"]
+  Q -->|"Past questions"| H["Date history; read/edit past answer"]
+  A -.-> E["Failure retains draft; reopen only in matching question context"]
+  class F,Q,A,O,V,S,C,H screen;
+  class E failure;
+  classDef screen fill:#FFFFFF,stroke:#EEDFCC,color:#442C30;
+  classDef failure fill:#FFEFE1,stroke:#BE5239,color:#442C30;
+```
+
+Daily question activity is separate from news, Digests and memory construction. Opening clears the unread marker without forcing participation. Closing/reopening preserves the matching local draft; changing account/room/day cannot reuse an unrelated answer.
 
 ### 7.2 Screen specification
 
-| Screen | Inputs and actions | Result or transition | Failure or alternative state | Stories |
-| --- | --- | --- | --- | --- |
-| Welcome / saved accounts | Register, log in, choose an account previously signed in on this device. | Account form or current-family confirmation. | No saved account; invalid/expired session requires login. | 1, 6 |
-| Registration / login | Username, personal password; name and relationship wording at registration. Password visibility toggle. | Signed-in account, then family setup or confirmed existing feed. | Missing input, duplicate username, rejected password, incorrect credentials, unavailable service. | 6 |
-| Current-family confirmation | Automatic check after startup/login/account selection and during family setup. | Confirmed current family or Create/Join if no membership. | Failure is reported; stale family feed is not used as confirmed data. | 1, 6 |
-| Family Room | Existing-family card and members, or Create/Join for an account with no family. | Existing feed or room setup. | Existing members do not see Create/Join; additional membership is rejected. | 1 |
-| Room creation | Room name, shared room password, optional Digest time. | Verified room and invitation details. | Missing input, existing membership, or creation failure. | 1, 5 |
-| Invitation / position / confirmation | Code, room password; available position; relationship confirmation and larger-text preference. | Membership under the signed-in identity and confirmed room feed. | Invalid invitation, occupied/unsupported position, or membership added elsewhere. | 1 |
-| Invitation details | View/copy code, see/share the just-supplied password on creation, open feed. | Invite relatives or return. | Later visits do not retrieve the original room password. | 1 |
-| Feed | Browse, write a post, pull down at top, open comments, listen or voice-reply, open Digest. | Refreshed feed, composer, post, voice flow, or Digest. | Empty state; initial load failure; failed pull refresh retains existing posts. | 2-5 |
-| Composer | Text; library selection; camera capture; remove photos; publish; confirm discard. | Ordered post or returned feed without publication. | Empty/oversized/invalid input; failed upload retains the open draft. | 2 |
-| Photo picker | Single/multiple selection, preview, numbered order, deselect, Next, Back, access controls. | Confirm up to five photos in order or cancel without replacing draft. | Empty/inaccessible library, limited permissions, removed photo, rejected sixth selection. | 2 |
-| Post / photo viewer | Read text/comments; browse ordered photos by swipe, thumbnails or buttons; enlarge/close photo; type/send comment. | Current photo, published comment or listening/voice flow. | Text-only post has no empty photo panel; empty comments; image/send failure. | 3, 4 |
-| Spoken update | Read explanation; Listen/Stop; voice reply; view comments. | Playback, recording, or post detail. | Preparing, failed/retry, original-text speech fallback, playback failure. | 3, 4 |
-| Voice recording | One state-changing Start/Finish button; Cancel. | Record, then process and open review. | Microphone denial, unusable/short speech, duration limit, processing failure, interruption. | 4 |
-| Comment review | Source post; recognized/prepared text; listen; Send; Speak again; Cancel. | Confirmed comment, a new recording, or return without publication. | Failed send retains the reviewed draft. Text is not directly editable here. | 4 |
-| Waiting / publication success | Waiting indicator during a request; success requires confirmed post/comment publication. | Centered joyful animation and result message for about three seconds, then feed/post. | Failed requests show errors; ordinary loading never shows a publication-success result. | 2, 4 |
-| Daily Digest | Select date/history; read; Listen/Stop; open source photos; retry/check again. | Ready summary or source post. | Not due, preparing, empty, failed/retry, playback failure. | 5 |
-| Settings | Larger text; coral invitation card; members; account editing; creator-only Digest time; saved accounts; logout. | Updated preference/account/time or relevant view. | Non-owner cannot change Digest time; no redundant Digest/Family Room shortcuts. | 1, 5, 6 |
-| Edit account | Displayed name; optional paired current/new password; username read-only. | Saved information; replacement session after password change. | Invalid input or wrong password leaves stored account information unchanged. | 6 |
+| Screen | Inputs/actions and result | Failure/alternative | Stories |
+| --- | --- | --- | --- |
+| Welcome/account | Register, log in, Android saved accounts; registration name/gender, password confirmation, optional voice preview. | Duplicate username, invalid password/confirmation, expired session, connection failure. | 6 |
+| Room selection | Joined room cards; select, create or join even with existing rooms; verify destination. | No membership; invalid saved room; retry without using unverified content. | 1 |
+| Create/invitation | Room name/password/time; code/password lookup; copy code after creation. | Missing/invalid input; later visits cannot retrieve stored password. | 1, 5 |
+| Invitation tree | Pan/zoom/recenter; add parent/spouse/child, undo, select person, confirm local draft. | Occupied/gender-incompatible person; stale version reload; cancel saves nothing. | 1 |
+| Android feed | One letter, swipe/previous/next, cropped cover/photo count, caption preview, author/date, voice reply; refresh and fixed daily preview. | Text-letter/no-news state; failed pull refresh keeps existing letters. | 2-4, 9 |
+| Header/profile | Write, room selection, Digest calendar, profile menu/settings. | Calendar-load error preserves current screen; no unavailable/future date selection. | 1, 2, 5, 6 |
+| Composer/picker | Text, ordered camera/library photos, remove/replace, publish/discard; first photo is cover. | Sixth/unreadable/over-pixel photo, permissions or failed upload; keep correctable draft. | 2 |
+| Post/photos/comments | Full text and relationship; carousel/full photo; published comments; compact multiline comment send/voice. | Text-only view, missing photo, empty comments, keyboard/inline send error. | 3, 4 |
+| Inline summary/listen | Assistant summary-only or listen/stop, original post retained. | Preparing, failed/retry, caption speech fallback, audio failure. | 3 |
+| Floating assistant | Move/dock/accessibility actions; ask current post, listen/stop, summary, family memories. | No current post disables contextual question; modal/loading hides overlay. | 3, 7, 8 |
+| Post question sheet | Captured post/author, short dialogue, multiline question, pending/close. | Empty/too-long input, error retains draft, stale callbacks discarded. | 7 |
+| Memory search | Room-scoped question, answer, original evidence cards, detail/back. | No records/sources, partial source failure, retry/re-login; same-context Android restoration. | 8 |
+| Voice/review | Android active capture/one control; recognized+converted review/listen/send/speak again. | Permission/limit/no speech/provider failure; no auto-publication; failed send keeps draft. | 4 |
+| Daily question | Actual title, options/Other/reason, text/tiers, read family answers, edit own answer, shared comments/history, editable voice draft. | Missing choice/custom text/grade, failed save, unread/draft context mismatch. | 9 |
+| Digest | Day tab/calendar, date/count, author paragraphs, scrollable source strip, listen/stop/check/retry. | Pending/processing/empty/failed; source intervals follow cutoff. | 5 |
+| Settings/tree | Large text, invitation, members/read-only tree, account, owner-only time, saved accounts/logout. | Non-owner cannot change time; no free existing-tree edits. | 1, 5, 6 |
+| Edit account/voice | Read-only username; name, voice/available sample, paired passwords. | Invalid fields/current password; no partial save; voice sample may be unavailable. | 6 |
+| Publication/maintenance | Separate waiting -> confirmed three-second post/comment success; maintenance overlay has manual safe reconnect. | Failure never shows success; reconnect never resubmits a write. | 2, 4, 6 |
+| Desktop web | Sidebar/hash navigation, loaded-feed text/author filters, post/question dialogs, family tree, browser voice/transcription correction. | Microphone requires HTTPS/localhost; token is tab-scoped, not Android saved-account storage. | 1-9 |
 
 ### 7.3 User-triggered transitions
 
-| Flow | Triggered transitions |
+| Flow | User-triggered transitions |
 | --- | --- |
-| First use | Welcome -> **Register successfully** -> Signed-in account -> **No membership** -> Family setup |
-| Return | Welcome -> **Log in / choose saved account** -> **Confirm current family** -> Existing feed; failure -> Login or visible connection error |
-| Create | Family setup -> **Create** -> Room form -> **Submit valid information** -> **Verify current family** -> Invitation -> Feed |
-| Join | Family setup -> **Join** -> **Validate invitation** -> **Choose available position** -> **Confirm** -> **Verify current family** -> Feed |
-| Publish | Feed -> **Write** -> Composer -> **Enter text and/or confirm photos** -> **Publish** -> Waiting -> **Confirmed** -> Joy/message -> Feed |
-| Change photos | Composer -> **Open library** -> **Confirm ordered set** -> Replaced photos; **Cancel picker** -> Existing draft; **Successful capture** -> One-photo replacement |
-| Browse / refresh | Feed -> **Open post** -> Detail; **Swipe/select thumbnail** -> Another photo; **Pull down at top** -> Refresh -> Updated feed or preserved feed with error |
-| Listen | Feed/detail -> **Listen view** -> **Listen / Stop** -> Playback started/stopped; generation failure -> **Retry** -> Preparing |
-| Typed comment | Post -> **Enter text / Send** -> Waiting -> **Confirmed** -> Joy/message -> Post with comment |
-| Voice comment | Post/listening view -> **Voice reply** -> **Start** -> Same button becomes **Finish** -> **Finish** -> Processing -> Review -> **Confirm Send** -> Waiting -> **Confirmed** -> Joy/message -> Post |
-| Voice alternatives | Review -> **Speak again** -> Recording; Review -> **Cancel** -> Source view without publication; failed Send -> Review with retry |
-| Digest | Feed -> **Daily Digest** -> **Choose date / refresh** -> Ready, not due, preparing, empty or failed; failed -> **Retry** -> Preparing |
-| Preferences / account | Settings -> **Toggle text size** -> Updated display; **Edit account / Save** -> Updated name/password; creator -> **Set Digest time** -> Saved schedule |
+| Entry/rooms | Register/login -> load memberships -> validate saved/sole room or choose; room header -> choose/create/join -> verify destination -> feed. |
+| Join | Invitation -> versioned tree draft -> select person -> confirm additions/claim -> feed; stale/occupied -> reload without partial save. |
+| Share | Write -> text/ordered photos -> publish -> waiting -> confirmed success -> feed; failed upload -> retained open draft. |
+| Browse/listen | Page letters -> open detail/photos/comments; assistant listen/summary -> inline generation/playback; navigation/Stop -> stop. |
+| Comment | Typed send -> confirmation; voice reply -> capture -> transcribe/prepare -> review -> explicit Send -> confirmation; speak again/leave -> no publication. |
+| Assistant/memories | Current-post question -> submit/follow up; Memories -> search -> answer/sources -> detail -> restored Android result. |
+| Daily conversation | Preview -> read answers -> choice/text/tier/voice draft -> explicit save/edit; shared comments or history -> selected question; close -> matching draft retained. |
+| Digest | Day/calendar -> available cutoff-date result -> read/listen/open source; processing -> check, failure -> retry same interval. |
+| Profile/outage | Profile/settings -> name/voice/password/text/time changes; connection/maintenance -> manual safe reconnect; no automatic write replay. |
 
-Generation is a scheduled service event; selecting a date is a viewing or overdue-recovery action. Publishing does not switch the author into another member's identity. Other relatives see confirmed content after refreshing or reopening the relevant view. There is no promise of continuous background synchronization, push notification, or automatic midnight rollover.
+Other members see confirmed content after refresh/revisit; there is no continuous push synchronization or automatic midnight screen rollover. Scheduled Digest generation and lazy daily-question publication are distinct service events.
 
 ### 7.4 Visual and interaction consistency
 
-Primary actions use soft coral, supporting/information panels use pale sky blue, and screens use a warm off-white background with dark text. The invitation card follows the coral action style. Text labels and icons accompany important actions; color alone does not distinguish success, recording, selection, or errors. Main photos preserve their proportions, while gallery thumbnails may crop previews. Loading and success are sequential full-screen states, keeping their text and character animation legible.
+Android uses white paper, warm coral/peach actions, beige support panels and dark warm text. Pretendard body text and Dunggeunmiso headings accompany the photo-letter/child-mascot design. Captions/author/date remain readable and stationary when the assistant moves. Feed/evidence covers may crop; original detail photos preserve proportions. Labels/icons and explicit navigation supplement color/gestures, and multiline comments reserve visible send space above the keyboard.
 
-Large-text mode increases selected text and action labels and is retained for that saved account on the device. Accessibility dimensions and contrast remain acceptance targets in section 6; a visual redesign alone does not establish that all of those targets have passed measurement.
+Bottom destinations are **소식 / 하루 / 추억**; room/calendar/profile controls are in the header and settings is in the profile flow. Large text is local to the Android saved account; browser layout/text preferences follow the browser implementation. Waiting and confirmed publication success are sequential. Web supports keyboard interaction, responsive panels and reduced motion. NFR dimensions/contrast and target-user task completion remain acceptance targets, not inferred passes from appearance.
 
-### 7.5 Family position and relationship behavior
+### 7.5 Family-tree and relationship behavior
 
-The creator's name is the center reference for position selection. Up/down controls move one generation at a time; selecting the name resets the view. The two grandmother positions distinguish the father's and mother's side. Occupied positions show registered names and cannot be reclaimed. An unregistered intermediate relative is not an active user. Posts and comments use supported viewer-relative labels with a neutral fallback; the room-wide Daily Digest uses author names rather than one viewer's kinship labels.
+Joining uses a person graph with parent/child and explicit spouse links. Pan/zoom/recenter/undo replace creator-relative up/down slot selection. Occupied people show registered identities and cannot be reclaimed; unclaimed relatives remain account-independent. Additions are append-only, generation-consistent and committed atomically with a person claim. Multiple children/siblings are supported without fixed one-son/one-daughter slots. Settings shows a read-only tree and highlights the viewer. Labels use confirmed viewer-relative paths with neutral fallbacks; Digest event paragraphs are shared but prefixes use that viewer's relationship and the current author name.
 
 ## Appendix A Review Decisions and Remaining Gaps
 
-Completed feedback is incorporated above. Items in the last column are not silently added as approved features or represented as completed implementation.
+This revision records implemented behavior without treating code integration as UAT approval or measured quality. Earlier IDs are retained for continuity.
 
-| Earlier ID / source | Incorporated baseline | Remaining decision or validation |
+| Earlier ID / area | Iteration 3 baseline | Remaining decision/validation |
 | --- | --- | --- |
-| OD-01 | Default 21:00 KST; creator-selected time; explicit date/cutoff intervals; defer posts at/after cutoff. | Missing-date/backfill coverage, broader schedule changes, and automatic midnight refresh. |
-| OD-02 | Eight supported positions; occupied-slot exclusion; supported viewer-relative labels and neutral fallback. | Multiple relatives in one role, more kinship combinations, and correcting a chosen position. |
-| OD-03 / re-login feedback | Personal accounts, re-login on the same or another device, expiry handling, saved-account selection, and logout. | Lost-password reset, invitation/room-password reset, and migration of device-only drafts/preferences. |
-| OD-04 | Android 8.0+; larger-text preference; measurable accessibility, latency, speech, privacy, concurrency and memory targets. | Physical-phone and older-adult testing; all typography/touch/contrast targets; sustained varied-image memory measurements. An emulator regression pass is not completion of these NFRs. |
-| OD-05 / photo feedback | Text alone or up to five photos; ordered picker; removal/reselection; aspect-ratio-aware main photos; 10 MiB per photo / 30 MiB total / 20-million-pixel limits; open-draft retry. | Broader draft recovery, uncertain-result duplicate prevention, and latency budgets for text-only and maximum multi-photo uploads. |
-| OD-06 / recording feedback | One Start/Finish button; 60-second limit; recognized/prepared text review; explicit publication confirmation. | Long-pause usability and any future silence-based completion. Neither automatic silence completion nor direct voice-draft editing is promised. |
-| OD-07 | Daily only; text and photo posts as sources; date/history selection; failed-generation retry. | Notification scope, additional periods, and deployment of the required scheduling/AI services. |
-| OD-08 / feed feedback | Pull-to-refresh at the top; latest-first feed; oldest-first comments; explicit reload; idempotent sending of one voice draft. | Continuous synchronization, browsing beyond the latest 100 posts, and duplicate prevention for other uncertain publication retries. |
-| OD-09 / audio feedback | Voice replies publish reviewed text; unconfirmed drafts and original recordings are not public replies. | External-processing notice/consent and retention/deletion policy; original-audio replies require a separate decision. |
-| Account/password review | Name/password editing, validation feedback, atomic rejection, and revocation of previous sessions after password changes. | Whether similarity/common-password rules should be simplified for the target users. Until agreed and implemented, the current policy remains in force. |
-| Room-mismatch review | Hide additional-room actions, verify the service-confirmed family, reject additional memberships, and keep posting aligned with that family. | Explicit room switching/leaving and migration of historical multiple memberships. |
-| Posting-feedback review | Sequential waiting and approximately three-second joyful completion feedback for posts and typed/voice comments; simplified settings navigation. | Confirm legibility, timing and task comprehension with target users. |
-| Post-question service | A follow-up question capability exists in the backend. | It has no corresponding question input in the reviewed Android UI. Do not present it as an accepted end-to-end Android feature until the interaction and its acceptance criteria are agreed and implemented. |
+| OD-01 / Digest | Default 21:00 KST, configured cutoff/date intervals, empty extension/retry, author paragraphs, viewer labels and original source strip. | Missing-date backfill, broader schedule changes, automatic rollover and attribution/latency measurement. |
+| OD-02 / tree | Person graph replaces eight fixed slots; multiple children/siblings, unregistered intermediates, versioned atomic joins and read-only viewing. | Correcting existing links/claims, unsupported kinship and retained slot-database conversion. |
+| OD-03 / accounts | Personal re-login, saved Android identities, expiry/logout, name/password/reading-voice changes. | Password/room-password reset, account recovery and cross-device drafts/preferences. |
+| OD-04 / accessibility | Android 8.0+, large text, revised letter/assistant/tree controls; desktop browser available. | Physical-phone/older-adult tasks, keyboard/browser access, contrast/touch/type measurements. Some text/timeout values do not meet earlier targets yet. |
+| OD-05 / media | Text or up to five ordered photos; camera/picker/removal; detail proportions; 100-million-pixel guard; old app byte caps removed. | Whole-request proxy limits, large-image/multi-photo latency/memory and uncertain-result duplicate prevention. |
+| OD-06 / recording | Android starts capture on explicit entry with permission, one finish/retry control, 60-second limit and final review; web permits transcription correction and two-minute capture. | Pause/recording usability, platform-specific latency, broader interruption/draft recovery; no silence-triggered completion promise. |
+| OD-07 / periods | Daily Digest only; news inputs exclude question activity and comments; history/calendar/check/retry. | Push/other periods and sustained operation of scheduler/providers. |
+| OD-08 / feed | Android letter deck, latest-first 100 news, pull refresh, oldest-first comments, idempotent sending of one voice draft. | News pagination, continuous sync and other uncertain-write idempotency. |
+| OD-09 / privacy | Reviewed text replies; raw recording/unconfirmed draft is not a public reply; evidence is room-filtered. | External-processing notice/consent and complete retention/deletion across local/server/providers/derived graph. |
+| Password review | Existing password validation/atomic rejection/session revocation retained. | Whether common/similarity rules should change for target users. |
+| Room-mismatch review | Multiple memberships and explicit selection replace additional-room rejection; switching resets room-owned state. Object access checks its actual room. | Room leaving/ownership transfer and older-client/shared-database upgrade strategy. |
+| Publication feedback | Waiting precedes about three seconds of confirmed post/comment success; failure keeps correctable work. | Target-user legibility/comprehension and uncertain network outcome handling. |
+| Assistant / post QA (Story 7) | Android question sheet and desktop assistant, captured post, short dialogue, explicit ask and evidence-aware answers. | Live quality/latency and prompt robustness; ordinary family replies remain separate. |
+| Family memories (Story 8) | Dedicated entry, fact/episode retrieval, cited original posts, Android result restoration and older-response compatibility. | Ingestion coverage/delay, graph update/delete lifecycle, citation quality and source-error recovery under live load. |
+| Daily questions (Story 9) | Curated daily rotation, four kinds/Other, read-before-answer, one editable answer, shared discussion/history and scoped local drafts. | Editorial ownership, target-user usability and day-change/concurrency validation; not AI proactive conversation. |
+| Web / maintenance | Shared-origin desktop client, safe image fetch, tab session and recoverable static maintenance notice. | Browser matrix, HTTPS hosting/process supervision and desktop NFR/UAT budgets. |
+| Core acceptance freeze | Story IDs 1-6 preserved; added 7-9 and explicit acceptance inputs. | Course guidance freezes core acceptance tests after Iteration 3; the reviewed files contain no final approved subset. Record its approval/version separately rather than inferring it from implementation. |
 
-The UAT story selection must be finalized by the end of Iteration 3. This revision keeps it pending rather than claiming approval from implementation or automated tests. Measured results and their device/service conditions belong in Testing Documentation.
+Measured results belong in Testing Documentation. This update does not modify that document or assert that automated coverage, synthetic input or code review replaces target-user acceptance.
 
 ## Appendix B Acceptance Test Data
 
@@ -752,12 +846,12 @@ Use one consistent family scenario across interface review, generated-output eva
 | New account, duplicate username, missing fields, valid and invalid passwords | Registration success/rejection; length/digit guidance; service-side rejection of numeric-only/common/similar passwords; no false success. |
 | Existing account on this and a second device, wrong credentials, expired/revoked session | Same identity and membership after login; protected content unavailable before successful authentication; expiry routes to login. |
 | Name edit, valid password change, wrong current password, invalid or incomplete new password | Same membership, refreshed displayed name, regenerated stale wording, revoked old sessions, and no partial account change after rejection. |
-| Creator, a grandmother slot, absent intermediate parent, occupied slot | Supported joining, no phantom parent account, correct supported labels and neutral fallback. |
-| Wrong invitation, existing member, membership added on another device, stale saved room | Reject invalid/additional membership; hidden buttons; confirmed current family matches posting destination; failed family check never opens stale-room content. |
+| Creator, unclaimed grandmother through an absent parent, multiple sons/daughters/siblings, occupied person and gender mismatch | Append-only tree/undo/pan/zoom, no phantom accounts, correct viewer-relative labels/fallback and one claim per person. |
+| Wrong invitation, same-room duplicate, two valid rooms, stale version/competing claim and invalid saved selection | Allow another room; reject duplicate/conflicting join without partial saves; verify selected destination; clear cross-room drafts and never open unverified content. |
 | Text-only post; one camera photo; one library photo; five selected in a known tap order | Text-only publication, preserved author and order, representative first photo, camera replacement and picker replacement/cancellation. |
 | Sixth selection, deselection/reselection, revoked/limited photo access, missing photo | Five-photo limit without losing selected items; numbered order; accessible-only gallery and visible recovery. |
-| 10 MiB / 20-million-pixel photo, 30 MiB combined set, oversize/unreadable image, 2,000-character text | Boundary acceptance and rejection; no partial successful post; rejected content retains a correctable open draft. |
-| Portrait, landscape, panorama and tall photos in an ordered carousel | Main photo proportions, thumbnail selection, previous/next/swipe and full-screen close; no forced square cropping or decorative blue side bands. |
+| Photos above former 10/30 MiB byte caps, 48-50MP and 100-million-pixel boundary, unreadable/over-pixel photo, five-photo set and 2,000-character text | Former byte caps do not reject valid app input; count/pixel/text limits still apply, actual proxy cap is separate; no partial successful post; retained correctable draft. |
+| Portrait, landscape, panorama and tall photos in feed/evidence/detail | Feed preview crop versus original detail proportions; ordered carousel/thumbnails/previous/next, full-screen close and source-card detail/back. |
 | Successful and failed post, typed-comment and voice-comment sends | Waiting before success; no overlapping waiting/joy views; correct completion wording and approximately three-second display; failure does not show success. |
 | Feed with existing content, new remote post, empty feed, failed and repeated refresh attempts | Latest-first order; top-only pull gesture; no concurrent refresh; spinner stops; failed pull refresh preserves the existing feed. |
 | Speech with a name, number, date, negation, condition, pause and silence | One Start/Finish button, manual finish, duration limit, accurate intent, review before publication and visible no-speech failure. |
@@ -765,7 +859,12 @@ Use one consistent family scenario across interface review, generated-output eva
 | Two family members on separate devices, another room's member and a non-member | Shared confirmed content after reload; private room boundary; actual playback; no unconfirmed draft disclosure. |
 | Text-only and multi-photo posts before, exactly at and after a known cutoff | Correct Digest interval, author attribution, inclusion of eligible text, available source photos, and no outside-interval source photos. |
 | 00:00 cutoff, completed/empty/failed Digest, time moved later after today's empty result | Correct date label, no early generation, preserve completed summary, extend eligible empty window, retry original failed interval. |
-| Settings in both text modes, invitation and account views | Three bottom tabs; Digest entry from feed; coral invitation; no redundant Settings shortcuts; owner-only time control and read-only username. |
+| Header/profile/settings, three bottom tabs and account/voice views in both text modes | News/Day/Memories tabs, header room/calendar/profile, owner-only time, read-only username, available voice samples, saved/default voice behavior. |
+| Selected post, changing letter, moving assistant, follow-up question, insufficient evidence and API failure | Correct frozen post context; movement submits nothing; bounded dialogue, draft/error/close behavior; no family comment publication. |
+| Memory answer with cited, empty, unknown, duplicate, missing and older provenance; member joined to two rooms | Exact room-only original cards in citation order; explicit-empty behavior; partial-error notice; Android answer/draft/scroll restoration; no guessed links. |
+| Choice/Other, short text, mood weather, all tier grades, text/voice discussion and history | Read-before-answer, valid custom text/reasons, one editable answer, voice remains an editable draft, past editing and no news/Digest/memory contamination. |
+| Simultaneous first question access, repeated answer saves, day/account/server/room changes | One question/day without orphan posts; one own answer; scoped drafts/unread marker and no previous-day restoration. |
+| Desktop browser, refresh/tab close, HTTPS/localhost versus plain HTTP microphone, maintenance 503 and reconnect | Shared accounts/data, tab session, browser transcription correction, voice limits, safe image access and no automatic write replay. |
 | Camera/microphone/network denial and external processing failure | Visible error plus retry/return, retained recoverable draft, no false success. |
 | Reference physical phone/service, standard and boundary inputs, one-user and five-user workloads | Section 6 conditions; 20 timed trials per operation and the 95th percentile; report emulator/mock results separately. |
 | Thirty annotated outputs and thirty real Korean recordings | Meaning/critical-detail checks, STT character error rate and older-adult listening comprehension. |
@@ -775,15 +874,20 @@ Annotate the facts and intent that must survive generation before running each c
 
 ## Appendix C Revision Sources and Traceability
 
-This revision was prepared on 2026-10-19 from the existing v1.2 Wiki and the merged `iteration-2-demo` source at `00ea2d04fb0b9c5814615ecfc868b732d7888dfd`. It does not assert that a school or production server has deployed that revision. The course Requirements & Specifications Guidelines supplied with this revision require an English document, revision history, an approximately 200-word abstract, customers/competitors, at least five Connextra user stories with Given-When-Then criteria, non-functional requirements, and wireframes showing inputs, transitions and failures. The six stories and revised flows above cover those components.
+This revision was prepared on **2026-11-06** from the existing v1.3 Wiki and local merged `iteration-3-demo` source at `ed296d4f6c86d4b2b6da48273d5e525e98bd641d`, compared with the Iteration 2 baseline `00ea2d0`. It does not establish a remote server's deployed revision. Existing English abstract/customer/competitor/NFR structure and story identities are retained; revised diagrams and nine Connextra stories describe current inputs, transitions, failures and acceptance behavior.
 
-| Requirement area | Evidence used to reconcile the specification |
+| Requirement area | Pinned implementation evidence |
 | --- | --- |
-| Personal accounts, name/password edits and validation | [Account services](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/00ea2d04fb0b9c5814615ecfc868b732d7888dfd/backend/apps/accounts/services.py) and [PR #15](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/15) |
-| Text-only and multi-photo publication | [Post services](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/00ea2d04fb0b9c5814615ecfc868b732d7888dfd/backend/apps/posts/services.py) and [PR #14](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/14) |
-| UI, recording, completion feedback, refresh and settings | [Android main screens](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/00ea2d04fb0b9c5814615ecfc868b732d7888dfd/client/app/src/main/java/kr/talkdock/app/MainActivity.kt) and [PR #17](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/17) |
-| Ordered gallery selection and photo proportions | [Photo selection](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/00ea2d04fb0b9c5814615ecfc868b732d7888dfd/client/app/src/main/java/kr/talkdock/app/ui/PhotoSelection.java), [photo carousel](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/00ea2d04fb0b9c5814615ecfc868b732d7888dfd/client/app/src/main/java/kr/talkdock/app/ui/PhotoCarousel.kt), and [PR #18](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/18) |
-| Current-family consistency and additional-membership rejection | [Family services](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/00ea2d04fb0b9c5814615ecfc868b732d7888dfd/backend/apps/families/services.py) and [PR #19](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/19) |
-| Digest interval, retry, text and photo sources | [Digest services](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/00ea2d04fb0b9c5814615ecfc868b732d7888dfd/backend/apps/digests/services.py) and [generation adapter](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/00ea2d04fb0b9c5814615ecfc868b732d7888dfd/backend/integrations/ai/provider.py) |
+| Accounts and reading voices | [Account services](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/ed296d4f6c86d4b2b6da48273d5e525e98bd641d/backend/apps/accounts/services.py), [voice list/samples](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/ed296d4f6c86d4b2b6da48273d5e525e98bd641d/backend/integrations/speech/voices.py) |
+| Multiple rooms and object authorization | [Family services](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/ed296d4f6c86d4b2b6da48273d5e525e98bd641d/backend/apps/families/services.py), [post services](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/ed296d4f6c86d4b2b6da48273d5e525e98bd641d/backend/apps/posts/services.py) |
+| Tree drafts/claim/relationships | [Tree transactions](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/ed296d4f6c86d4b2b6da48273d5e525e98bd641d/backend/apps/families/utils/tree.py), [relationship resolver](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/ed296d4f6c86d4b2b6da48273d5e525e98bd641d/backend/apps/families/utils/relationships.py) |
+| Android navigation/letters/assistant | [MainActivity](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/ed296d4f6c86d4b2b6da48273d5e525e98bd641d/client/app/src/main/java/kr/talkdock/app/MainActivity.kt), [letter deck](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/ed296d4f6c86d4b2b6da48273d5e525e98bd641d/client/app/src/main/java/kr/talkdock/app/ui/PhotoLetterDeck.kt) |
+| Photo selection/storage/current limits | [PhotoSelection](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/ed296d4f6c86d4b2b6da48273d5e525e98bd641d/client/app/src/main/java/kr/talkdock/app/ui/PhotoSelection.java), [post models](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/ed296d4f6c86d4b2b6da48273d5e525e98bd641d/backend/apps/posts/models.py), [settings](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/ed296d4f6c86d4b2b6da48273d5e525e98bd641d/backend/configs/settings.py) |
+| Typed/voice comments | [Reply services](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/ed296d4f6c86d4b2b6da48273d5e525e98bd641d/backend/apps/replies/views.py), [comment composer](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/ed296d4f6c86d4b2b6da48273d5e525e98bd641d/client/app/src/main/java/kr/talkdock/app/ui/CommentComposer.kt) |
+| Digest interval/author paragraphs | [Digest services](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/ed296d4f6c86d4b2b6da48273d5e525e98bd641d/backend/apps/digests/services.py), [input adapter](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/ed296d4f6c86d4b2b6da48273d5e525e98bd641d/backend/integrations/ai/provider.py), [structured output](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/ed296d4f6c86d4b2b6da48273d5e525e98bd641d/backend/integrations/ai/digest_output.py) |
+| Post questions and meaning | [Post-QA flow](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/ed296d4f6c86d4b2b6da48273d5e525e98bd641d/backend/integrations/ai/post_flow.py), [shared prompts](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/ed296d4f6c86d4b2b6da48273d5e525e98bd641d/backend/integrations/ai/prompts.py) |
+| Family memories/original evidence | [Evidence resolution](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/ed296d4f6c86d4b2b6da48273d5e525e98bd641d/backend/apps/searching/evidence.py), [history citations](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/ed296d4f6c86d4b2b6da48273d5e525e98bd641d/backend/integrations/ai/history_evidence.py), [Android memory panel](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/ed296d4f6c86d4b2b6da48273d5e525e98bd641d/client/app/src/main/java/kr/talkdock/app/ui/FamilyMemoryPanel.kt) |
+| Daily questions/answers/history | [Daily-question API](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/ed296d4f6c86d4b2b6da48273d5e525e98bd641d/backend/apps/posts/daily_questions.py), [Android panel](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/ed296d4f6c86d4b2b6da48273d5e525e98bd641d/client/app/src/main/java/kr/talkdock/app/ui/DailyQuestionPanel.kt) |
+| Desktop and maintenance | [Web client](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/ed296d4f6c86d4b2b6da48273d5e525e98bd641d/web/assets/app.js), [web API adapter](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/ed296d4f6c86d4b2b6da48273d5e525e98bd641d/web/assets/api.js), [Nginx](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/ed296d4f6c86d4b2b6da48273d5e525e98bd641d/deploy/nginx/nginx.conf) |
 
-Implementation references support the baseline descriptions; they do not replace user acceptance tests or the performance targets in section 6. The separate backend follow-up-question route is recorded in Appendix A because it is not exposed in the reviewed Android interface.
+Implementation references reconcile the functional baseline; they do not replace user acceptance or measured non-functional results. The local course summary records the post-Iteration-3 core acceptance freeze; a final approved UAT subset is still a separate team record.
