@@ -388,3 +388,132 @@ That is, Junha should fix the starting point of our project.
 #### Next check-ins
 
 - Meet again on **October 30**.
+
+## Iteration 3
+
+### October 30, 2026 — Daily Request Scope and UI Review
+
+**Time:** 22:28–23:14 KST 
+**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
+
+#### Key decisions
+
+- Prioritize polls, multiple-choice questions, and open-ended conversation starters for Daily Requests. Defer the more complex quest and tagging flow, along with push notifications, to keep the iteration manageable.
+- Start with 50 manually prepared questions, including balance games and tier-list topics. Defer automatic AI question generation until the team can control and review its output reliably.
+- Show participants' choices and reasons in the Daily Request UI so family members can respond to one another.
+- Show supporting posts below memory-search answers and link them to the original posts. Reuse the existing post UI to make the evidence easy to inspect.
+- Simplify duplicate AI notices and summary labels, review font and button readability, and review the profile-image and name display to make post authors easy to identify.
+
+#### Action items
+
+- **Junha:** Prepare the first set of 50 questions by the evening of **October 31** and share them for feedback.
+- **Junha:** Implement the supporting-post display and links for memory-search results.
+- **Daehyeop:** Implement the Daily Request response UI, refine access to listening and summary controls through the bot, and deploy the current UI changes by the morning of **October 31**.
+- **Jangha:** Consolidate duplicate AI notices and review the remaining UI wording.
+- **Team:** Try the updated app and prepare the core features and UI for the heuristic evaluation.
+
+#### Next check-ins
+
+- Review the implementation and heuristic evaluation preparations on **November 1**.
+- Prepare for the in-class heuristic evaluation on **November 4**.
+
+### November 1, 2026 — Heuristic Evaluation Setup and Navigation Improvements
+
+**Time:** 20:59–21:35 KST 
+**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
+
+#### Key decisions
+
+- Preload existing family scenarios and history into the evaluation database. Prepare four test accounts with older-adult and younger-family-member roles so evaluators can try the app with meaningful content.
+- Cover posting, reading or listening to summaries, text and voice comments, post-related questions, memory search, and daily digests in the test scenarios. Prepare example memory questions alongside the data.
+- Add a direct memory-search entry to the bottom navigation, while retaining access through the bot.
+- Prioritize consistent layouts and the remaining usability issues before the evaluation. Continue to defer video uploads.
+
+#### Implementation notes
+
+- The team tried concurrent searches with five requests against four search workers. The small test showed no major delay, but did not establish capacity for a larger number of families.
+- Graph construction still required manually starting a worker for each family. The team discussed automating this setup or sharing construction workers because additional processes could exceed the server's available memory.
+- Moving the bot exposed a bug that mirrored post text, including names and dates. The team also noted thin borders and readability issues.
+
+#### Action items
+
+- **Daehyeop:** Apply PRs **#51 and #52** to the deployed test environment and create the evaluation accounts.
+- **Junha, Jangha:** Prepare the scenario datasets, family history, and example questions for the evaluation.
+- **Jangha:** Fix the four UI issues identified during hands-on testing.
+- **Junha:** Add the memory-search navigation entry and fix the mirrored name and date text.
+- **Junha:** Bring the course-provided test phones on **November 2**.
+- **Jeongah:** Store suitable sample photos on the test phones.
+- **Team:** Organize the evaluation tasks and continue reporting usability issues while using the updated app.
+
+#### Next check-ins
+
+- Check the test data and device setup on **November 2**.
+- Complete the remaining preparation before the **November 4 heuristic evaluation**.
+
+### November 2, 2026 — Evaluation Test Beds and Daily Digest Refinement
+
+**Time:** 16:50–17:30 KST (offline) 
+**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
+
+#### Key decisions
+
+- Group daily digest content by author and combine each person's activities into a coherent summary. Use a name-and-relationship label for each section so the wording does not depend on the LLM choosing the correct term of address or Korean name particle.
+- Improve digest readability with bold section labels and tighter paragraph spacing, and align the calendar and memory-search screens with the rest of the app.
+- Load Jangha's three-generation family scenario and Junha's MemoryQA scenario into separate family rooms on the web server for the heuristic evaluation.
+- Keep the main actions visible and understandable to older users, using text alongside icons. Review the crowded header and unused feed space; retain the bot's memory-search shortcut while reconsidering its role.
+- Relax photo upload restrictions that reject images from current phones, and consider downsampling for large images.
+- Re-run the graph-retrieval versus full-history comparison using the latest implementation and prompts, and inspect failed answers before drawing conclusions about retrieval quality.
+
+#### Implementation notes
+
+- Both evaluation family rooms were made available with preloaded posts. The team began collecting example memories and search questions for an evaluation guide.
+- Missing database migrations caused AI features to fail in the test environment and were applied during the day's checks.
+- Hands-on feedback indicated that the revised daily digests were better, while feed sizing and header clipping still varied across devices.
+- A later benchmark run showed improved accuracy with slightly higher token use and latency. Difficult cases still failed, and the team requested the individual failures for review.
+
+#### Action items
+
+- **Daehyeop:** Maintain the evaluation deployment, integrate the digest changes, and adjust feed sizing and the crowded main-screen layout.
+- **Jangha:** Finish the calendar and memory-search styling changes, digest formatting, and photo upload adjustments.
+- **Junha, Jangha:** Run the updated retrieval comparison and share failed questions and relevant database data for investigation.
+- **Junha, Jangha:** Supply the scenario memories and example questions for the evaluation guide.
+- **Team:** Check the preloaded family rooms and test phones, and review the primary listening, reply, and posting controls.
+
+#### Next check-ins
+
+- Finish the evaluation guide and device checks before the **November 4 heuristic evaluation and TA meeting**.
+- Bring the latest AI comparison results and remaining issues to the TA meeting.
+
+### November 4, 2026 — Heuristic Evaluation Feedback and AI Testing Review
+
+**Time:** 16:50–17:30 KST (offline)  
+**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
+
+#### Key discussion
+
+- Review the older-user interface around three core tasks: viewing posts, replying, and posting. Pursue separate UI treatments for older and younger users, with larger visible controls and clearer post navigation for older users.
+- Address the family-tree joining flow, where users can miss the next-step control below the visible area, and add photo enlargement. Consider a short tutorial and an example post in new family rooms to introduce the main actions.
+- Discuss interviewing older adults about which apps they use and how they learned them, to guide the balance between onboarding help and an interface they can understand immediately.
+- Improve how detailed descriptions, personalized summaries, and post Q&A connect captions with images and explain unfamiliar expressions. Allow cautious interpretation without inventing events or identities, and reduce repetitive caveats that make useful answers hard to understand.
+- Investigate the gap between benchmark failures and successful manual searches. Worker congestion or timeouts were possible explanations, but the cause was not confirmed; try requests one at a time and inspect the actual answers.
+- Keep unit and integration results distinct from AI module evaluations, and use the existing UAT criteria in the testing document. Consider adding everyday slang and image-caption interpretation cases alongside difficult memory-retrieval cases.
+
+#### Implementation notes
+
+- A testable APK had been submitted on **November 3**. Prompt changes and refreshed test data were checked before the evaluation, and memory searches worked in both prepared family rooms during the pre-evaluation checks.
+- Prompt review found that the two-sentence limit and strict fact-only rules could omit useful explanations in personalized summaries. Changes needed to be checked across the detailed-description and user-summary stages, including cached outputs.
+- The team reported digest TTS skipping author labels or repeating content, and the mobile keyboard covering part of the screen.
+- The testing material still contained older coverage figures. Jangha reported that the updated line coverage was around 93%; the figures needed updating separately from pass counts and API-dependent skipped tests.
+
+#### Action items
+
+- **Daehyeop:** Share the prompt changes in a PR, investigate the digest TTS behavior, and update affected digest regression tests.
+- **Jangha:** Re-run AI module evaluations with the updated prompts, try serialized requests to investigate the benchmark discrepancy, and update the unit and integration testing figures.
+- **Junha:** Check post Q&A and review the failed memory-retrieval cases with the team.
+- **Team:** Consolidate heuristic evaluation feedback into UI tasks, review the remaining user stories for Iteration 3, and plan the older-user interface and onboarding improvements.
+- **Team:** Validate prompt changes with newly generated descriptions and refreshed summaries so cached results do not hide their effects.
+
+#### Next check-ins
+
+- Aim to collect the updated AI module testing results by **November 5**.
+- Carry the remaining UI improvements, prompt evaluation, and retrieval investigation into **Iteration 4** planning.
