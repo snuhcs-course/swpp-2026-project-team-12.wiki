@@ -49,3 +49,49 @@ Original requests are retained below. Excerpts and shortened-history records are
 | Junha Ham | **Evaluate and revise the summary prompt** · Original input text<br>현재 Post Summary 프롬프트를 정상 사례와 Edge Case로 평가하고 baseline을 기록해줘. 실패한 답변을 근거로 수정안을 만든 뒤, 같은 사례로 다시 비교해줘. 특정 사례에만 맞춘 수정인지 확인할 수 있도록 추가 검증 사례도 구성해줘. |
 | Junha Ham | **Separate basic summaries from follow-up questions** · Original input text<br>Post Summary를 기본 요약과 추가 질문으로 분리해서 평가해줘. 기본 요약은 본문·사진의 사실을 정확히 전달하는지와 Prompt Injection으로 왜곡되는지를 확인하고, 추가 질문은 가족의 과거 기록을 올바르게 반영하는지 평가해줘. 간결한 지시안과 상세 지시안을 같은 조건에서 비교해줘. |
 | Junha Ham | **Refine search-question decomposition** · Original input text<br>3-way 흐름에서 검색이 필요한 시점과 질문을 분리하는 기준을 구체화해줘. 대상·독립적인 속성·사건 시점이 다르면 검색 질문을 나누고, 최대 5개까지 생성하도록 해줘. 필요한 근거를 모두 확보했는지와 최종 답변이 질문을 모두 해결했는지를 구분해서 평가해줘. |
+
+---
+## Iteration 3
+
+Selected inputs from Jangha's five Claude Code sessions are retained below with their original wording and typos. Dates are in KST; IDE metadata and automated task notifications are omitted. The other contributors' representative inputs were supplied in the team notes and are labelled accordingly.
+
+| Contributor | Prompt |
+| --- | --- |
+| Jangha Lee | **Plan selectable TTS voices** · 2026-10-26 10:11 KST · Original input text<br>지금은 TTS의 voice id가 하나로 고정되어 있는데, 이거를 둘 중에 하나로 선택 가능하게 하려고 해. 현재 구현상에서 수정할 지점을 backend/frontend 나눠서 설명해줄 수 있어? |
+| Jangha Lee | **Persist TTS choice per account** · 2026-10-26 10:14 KST · Original input text<br>계정별로 저장하는게 좋을 것 같아요. 그 방식으로 구현 해줄래요? |
+| Jangha Lee | **Clarify optional TTS selection before interruption** · 2026-10-26 10:31 KST · Original input text (interrupted)<br>선택을 필수로 하기보다는 기본값은 male로 해두고, ) |
+| Jangha Lee | **Clarify the TTS default and optional label** · 2026-10-26 10:31 KST · Original input text<br>선택을 필수로 하기보다는 기본값은 male로 해두고, (선택) 이런 식으로 postfix 달아서 설정할 수 있게 하면 어때요? |
+| Jangha Lee | **Keep a human-maintained voice catalog** · 2026-10-26 15:55 KST · Original input text<br>voice name, voice id, voice 특징이 필드로 있었으면 좋겠어요. 그리고 env에서 가져오지 말고, 제가 그냥 직접 넣을게요. |
+| Jangha Lee | **Centralize feature prompts** · 2026-10-26 21:19 KST · Original input text<br>혹시 위 8개 기능에 해당하는 prompts를 모두 integrations/ai/prompts.py에 넣는거 어떨까요? |
+| Jangha Lee | **Configure models by feature group** · 2026-10-26 21:42 KST · Original input text<br>같은 계열의 기능끼리 묶어서 모델 선택할 수 있게 하면 좋을 것 같아요.<br><br>1. daily digest, post 설명 생성, feed summary<br>2. STT 보정<br>3. 가족 기록 검색 답변, post QA<br>4. 질문 query 생성 (digest, STT 보정)<br>5. 그래피티 관계 추출, reranker |
+| Jangha Lee | **Generate and preview five voice samples** · 2026-10-26 22:41 KST · Original input text<br>지금 settings.py에 총 5개 voice options가 있는데 선택할때 각 voice의 sample을 들어볼 수 있게 하면 좋을 것 같아요. "가족의 일상을 잇는 따뜻한 공간, 토닥"이라는 문구로 sample 5개를 voice id 맞춰서 만들고 저장해둔 뒤, sample로 들을 수 있는 기능을 만들어줘요 |
+| Jangha Lee | **Fix account navigation and family-room identification** · 2026-11-01 21:44 KST · Original input text<br>현재 이 어플에 대해 다음과 같은 버그를 확인해 수정하려고 해요.<br><br>- 계정 전환 창에서 뒤로 가면 메인 화면이 아니라 개인 설정 창으로 감<br>- 개인 설정 창에 아래에 버튼이 너무 많음<br>- 메인 화면에서 어떤 가족 방인지 드러나는게 없음<br>- 테스트 연결 설정 관련 버튼 모두 지우기<br>- 가족방 바꾸기 창에 가족 추억 찾기 있는거 없애기<br><br>이거 모두 반영해주세요. 2번의 경우 아래에 버튼들이 모두 무엇이 있는지 먼저 확인하고, 어떻게 할지 정해보려고요 |
+| Jangha Lee | **Compare actual emulator screens** · 2026-11-01 21:48 KST · Original input text<br>바뀌기 전과 후의 화면을 보고 싶어서 직접 emulator에서 실행 후 비교한 이미지 보여줘요 |
+| Jangha Lee | **Add calendar navigation and reorganize header controls** · 2026-11-02 00:23 KST · Original input text<br>여기에 그 캘린더 모양의 아이콘을 누르면 원하는 날짜의 feed 모음 화면으로 넘어가는 버튼을 메인 화면에 구현하고 싶어요. 이 화면 오른쪽 위 버튼 참고해주세요. 그리고 그러면 이제 왼쪽 위 토닥 로고 옆으로 게시글 추가 (+) 버튼을 옮기고, 오른쪽에 캘린더, 개인 프로필 이렇게 가면 좋을 것 같아요 |
+| Jangha Lee | **Disable dates without a digest** · 2026-11-02 09:58 KST · Original input text<br>캘린더와 daily digest에서 과거 날짜 선택하는거, digest가 없는 날은 선택 못하도록 캘린더 화면 수정해줄래요? |
+| Jangha Lee | **Prepare realistic heuristic-evaluation data** · 2026-11-02 10:29 KST · Original input text<br>heuristic evaluation 용으로 일주일 정도 분량의 가족 3명 기준 피드 데이터를 만들어두려고 해. 실제 가족들이 올릴거 같은 피드와 비슷하게 하면 좋을 것 같은데, 혹시 어떤 post들로 올리면 좋을까? |
+| Jangha Lee | **Remove outdated palette components** · 2026-11-02 16:32 KST · Original input text<br>혹시 아직 화면, 아이콘, 버튼 등 UI components 중 옛날 색 pallete(분홍색 계열) 쓰고 있는게 있다면 수정해줄래요? |
+| Jangha Lee | **Tighten digest spacing and bold author labels** · 2026-11-02 20:52 KST · Original input text<br>추가로, 지금 daily digest 결과가 줄 간격이 두 줄씩 떨어져 있는거 같은데, 한번 확인해줄 수 있나요? 한 줄씩만 떨어지고, 대신 앞에 이름 태그( [] )에 볼드체를 적용하면 좋을 것 같아요. |
+| Jangha Lee | **Allow photo uploads and downsample for construction** · 2026-11-02 21:08 KST · Original input text<br>그리고 지금 올릴 수 있는 사진 용량이 제한되어 있는데, 올리는건 맘대로 할 수 있고, construction 처리 시에 들어갈 수 있는 사진의 최대 용량을 정해두고 그거 넘으면 downsampling 하는 방법으로 수정해줄 수 있어요? |
+| Jangha Lee | **Reuse datasets for feature evaluations** · 2026-11-04 19:59 KST · Original input text<br>그러면 context retrieval과 post QA 데이터는 현재 그대로만 이용하고, 각 테스트에서 필요한 데이터는 비슷하게 생성해서 사용하면 좋을 것 같아요. 우선 코드부터 testbed 폴더에 짜주세요 |
+| Jangha Lee | **Expand STT cases for a five-member family** · 2026-11-04 20:17 KST · Original input text<br>5명 가족 100개 event에 대해서도 STT 보정 관련 데이터를 많이 만들어줄 수 있나요? 추억 찾기는 memoryqa_scaling에서 진행하고 있어서 지금 안해도 될 것 같아요 |
+| Jangha Lee | **Include slang in evaluation posts** · 2026-11-04 22:07 KST · Original input text<br>혹시 construction 넘어가기 전에 post의 문구 중에 최신 유행어 (ex. 야르, 킹받네 등) 들이 있는지도 확인해줄래요? 없으면 좀 수정해서 넣읍시다. |
+| Jangha Lee | **Investigate Graphiti search errors** · 2026-11-05 00:37 KST · Original input text<br>&#124; TypeError: Graphiti.search_() got an unexpected keyword argument 'query_vector'<br>      +------------------------------------<br>  [post_qa] 85/100 laundry-probe@week_junho 오류: SearchUnavailable: <br><br>search에선 계속 오류 난거 같은ㄷ 한번 확인해줘 |
+| Jangha Lee | **Review overly strict evaluation criteria** · 2026-11-05 11:30 KST · Original input text<br>eval criteria를 좀 수정하긴 해야겠네요. 너무 strict하지 않도록 |
+| Jangha Lee | **Check the judge image evidence** · 2026-11-05 13:54 KST · Original input text<br>근데 faithful은 사진에만 있는 정보가 섞일수도 있는데 혹시 judg는 사진도 함께 보나요? |
+| Jangha Lee | **Evaluate query quality separately** · 2026-11-05 14:05 KST · Original input text<br>STT나 post_qa는 query의 성능도 따로 확인해볼래요? |
+| Jangha Lee | **Inspect evidence lost during selection** · 2026-11-05 15:08 KST · Original input text<br>그러면 5개의 episodes를 선택하는 과정에서 중요한 post가 걸러진건가요 |
+| Jangha Lee | **Broaden STT retrieval beyond names** · 2026-11-05 17:24 KST · Original input text<br>이름 뿐만 아니라 틀려보이는 단어가 있거나 생소한 단어가 있으면 참고하라 하는게 낫지 않을까요? |
+| Jangha Lee | **Leave threshold values to human judgment** · 2026-11-05 19:18 KST · Original input text<br>1. create threshold file. I will adjust the numbers |
+| Jangha Lee | **Compare PR 63 and inspect CI logs** · 2026-11-05 20:08 KST · Original input text<br>아 맞네 그러면 PR 63 push 해서 비교해보고, 거기서 test 문제 생길 수 있는지 확인해주세요. 추가로 CI test 로그를 직접 확인하세요 |
+| Jangha Lee | **Correct push to pull** · 2026-11-05 20:12 KST · Original input text<br>아 푸시가 아니라 pull해오라는 말이었는데, 혹시 지금 올라온 commit은 지울 수는 없나요? |
+| Jangha Lee | **Restrict changes and retain manual commits** · 2026-11-05 20:14 KST · Original input text<br>흠 그냥 android test 문제만 수정해주세요. 제가 그 이후 commit 직접 올릴게요 |
+| Jeongah Hong | **Simplify the older-user interface** · Contributor-supplied input text<br>하루나 추억 탭 없애고 소식 탭만 남겨줘 |
+| Jeongah Hong | **Support text and voice comments** · Contributor-supplied input text<br>마이크 말로 댓글을 → 댓글 달기로 바꾸고, 그걸 누르면 게시글 탭으로 들어가지고. 거기서 글 or 말로 댓글 달 수 있도록 하자. |
+| Jeongah Hong | **Reopen bot-assisted onboarding** · Contributor-supplied input text<br>도움말 추가해서 해당 튜토리얼을 다시 볼 수 있도록 구현해저 |
+| Junha Ham | **Align dataset references** · Contributor-supplied input text<br>질문·정답·근거 ID와 Fact Catalog도 함께 맞춰줘. |
+| Junha Ham | **Isolate the evidence-selection comparison** · Contributor-supplied input text<br>공유 앱 코드는 변경하지 말고, 별도 실험 환경에 기존 방식·번갈아 선택·reranker 비교 코드를 준비해줘. |
+| Junha Ham | **Freeze evaluation conditions** · Contributor-supplied input text<br>평가셋과 채점 기준은 그대로 유지하고, 기존 선택·번갈아 선택·reranker로 예비 60건 실험 진행해줘. |
+| Daehyeop Kim | **Preserve both facts and episode evidence** · Contributor-supplied input text<br>fact로 채워지면 episode가 안 채워지는 문제가 발생해. fact와 episode 각각 5개를 뽑아서 넣도록 총 10개로 수정해줘. |
+| Daehyeop Kim | **Group daily digests and use rule-based relationships** · Contributor-supplied input text<br>같은 사람이 올린 게시글을 한 문단으로 묶고, 읽는 사람에 따른 관계는 LLM이 아니라 룰베이스로 표시해줘. |
+| Daehyeop Kim | **Browse digest posts with horizontal swipes** · Contributor-supplied input text<br>digest하는 모든 게시글을 좌우로 슬라이드해서 볼 수 있도록 해줘. 각 게시글 크기는 지금처럼 세로로 자르는 거 유지하고. |
