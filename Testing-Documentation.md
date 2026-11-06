@@ -4,6 +4,7 @@
 | Version | Date | Key changes |
 | --- | --- | --- |
 | Rev 1.0 | 2026-10-23 | Initial version |
+| Rev 1.1 | 2026-11-06 | Add heuristic evaluation |
 
 ## 1. Test Responsibility & Schedule
 
@@ -214,3 +215,45 @@ These failures identify assertion mismatches; their underlying causes have not y
 The initial Gradle execution discovered zero tests because the external Kotlin test directory was not included correctly. The `androidTest` source configuration was corrected to use `kotlin.srcDir`, after which all 51 tests executed.
 
 The full Android suite did not meet the 100% pass-rate target. After investigating and fixing the four failures, rerun the affected tests and then the complete frontend suite.
+
+## 3. Heuristic evaluation
+### Method and Follow-up Plan
+We reviewed the peer feedback collected in the **Week 10 Heuristic Evaluation Sheet** using the ten usability heuristics provided in the worksheet.
+
+- **Coverage:** Navigation, feed browsing, daily summaries, audio, photo attachment, family-tree setup, error messages, and help.
+- **Evidence:** Three completed R1 worksheets and one completed R2 worksheet. The R2 evaluator’s name remains a placeholder. Unfilled worksheets and the template’s example column were excluded.
+- **Follow-up:** Reproduce each reported problem, implement the selected changes, and record the tested version, reviewer, date, and verification result. Major issues receive priority.
+
+### Results
+The four completed worksheets contain 40 heuristic ratings.
+| Recorded severity | Number of ratings
+| --- | --- |
+| 0 - No problem | 20 |
+| 1 - Cosmetic problem | 6 |
+| 2 - Minor problem | 12 |
+| 3 - Major problem | 2 |
+| Total | 40 |
+
+These are evaluator–heuristic ratings, not counts of unique defects or task pass/fail results. A single rating may describe multiple problems, and several evaluators may report related problems.
+
+### Findings and improvement actions
+Severity values below preserve the original ratings. Where findings are grouped, the highest associated rating is shown.
+| Heuristic | Reported findings | Severity | Improvement action / current status|
+| --- | --- | --- | --- |
+| Visibility of system status | Audio summaries did not clearly identify who performed each activity. Family-tree continuation and post creation controls were difficult to discover. | 2 | Make speaker/actor references explicit and improve action visibility. A labeled post-creation control is included in the HTML prototype; application verification is pending. |
+| Match between system and the real world | Settings were difficult to find, and the floating character could be mistaken for decoration. | 2 | The prototype places settings on the main screen and labels the bot as a helper. Guided onboarding introduces its functions. |
+| User control and freedom | Users wanted configurable summary times and the ability to combine camera and gallery photos. | 2 | Review scheduling requirements and verify mixed-source photo attachment in the application. These findings remain open. |
+| Consistency and standards | Voice input was reported as unavailable during post creation. Feed navigation felt awkward, and the calendar-opening arrow was misleading. | 2 | The prototype uses vertical feed scrolling and a visible calendar. Verify voice input availability and consistent control behavior in the application. |
+| Error prevention | No specific problems were reported. | 0 | Retain existing safeguards and continue checking attachment limits and invalid input. |
+| Recognition rather than recall | The “글로 전한 마음” section occupied excessive space. | 1 | Review the section’s size and hierarchy in the application. The redesign uses a simpler content layout. |
+| Flexibility and efficiency of use | Loading was slow; experienced family members found the interaction flow cumbersome. Returning from a daily photo also led to the feed instead of the day screen. | 3 | Measure application latency. Separate standard and elderly interfaces, and preserve the originating screen and reading position. These navigation behaviors were checked in the HTML prototype; application and server checks remain pending. |
+| Aesthetic and minimalist design | The header was crowded, summaries contained too much text, relationship labels were inconsistent, and the family tree contained excessive empty nodes. | 2 | The prototype simplifies the header and compares collapsed/full-text layouts. Relationship-label consistency and family-tree simplification require further application work. |
+| Help users recognize, diagnose, and recover from errors | Voice-recognition error headings did not clearly state the recovery action. | 2 | Use action-oriented headings, such as asking the user to record again, followed by supporting details. Application verification is pending. |
+| Help and documentation | Reviewers requested instructions that could be reopened after onboarding. | 2 | The prototype adds Bot → Help, a six-step interactive tutorial, and an isolated practice post. Completion or dismissal restores the original content and reading position. |
+
+### Verification and Limitations
+Automated browser checks confirmed the prototype’s guided scrolling, practice-comment flow, listening preview, calendar access, help replay, and restoration of the original post, comments, and reading position. Practice comments remain separate from ordinary comments.
+
+These checks verify prototype behavior. They do not establish that the reported issues are resolved in the deployed Android or web application. Backend latency, real speech recognition, and production AI/audio behavior were not evaluated through this prototype.
+
+The peer feedback is a heuristic review, not evidence of completed older-adult UAT. No post-change peer ratings or before/after usability measurements are available yet. Final closure requires application-level verification and a follow-up review.
