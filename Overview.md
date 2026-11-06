@@ -31,3 +31,4 @@ Talk Dock is a Korean family communication service for relatives living apart. M
 | 1.7 | 2026-11-06 | DaehyeopKim | Expanded Testing Documentation with Iteration 3 AI evaluation plans, thresholds, results, failure analysis, and the Post QA evidence-selection comparison. |
 | 1.8 | 2026-11-06 | DaehyeopKim | Updated Unit and Integration Testing against `ed296d4`: backend/web suites, Android tests, CI commands, and current versus historical verification evidence. |
 | 1.9 | 2026-11-06 | DaehyeopKim | Updated backend/web verification at `ed296d4`: 228 passed, 4 expected live-test skips, 94.52% line coverage, and 88.83% branch coverage. |
+| 1.10 | 2026-11-06 | DaehyeopKim | Added Family History Search evaluation to Testing Documentation: Full History versus Graphiti at 100/200/300 records, 540 scored cases, token/latency comparisons, and failure analysis. |

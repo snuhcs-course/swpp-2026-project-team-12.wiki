@@ -8,6 +8,7 @@
 | Rev 1.2 | 2026-11-06 | Add AI module testing for Iteration 3 and Post QA improvement results |
 | Rev 1.3 | 2026-11-06 | Refresh unit/integration test suites, CI commands, and current versus historical verification evidence |
 | Rev 1.4 | 2026-11-06 | Record completed backend/web pytest run, expected live-test skips, and fresh coverage results |
+| Rev 1.5 | 2026-11-06 | Add Family History Search comparison across history sizes, evaluation metrics, failure cases, and interpretation limits |
 
 ## 1. Test Responsibility & Schedule
 
@@ -268,7 +269,7 @@ The peer feedback is a heuristic review, not evidence of completed older-adult U
 - Daily digests (`digest`)
 - Answers to follow-up questions about posts (post QA)
 - Voice-comment correction (STT)
-- Family-history retrieval is evaluated separately in `testbed/memoryqa_scaling` and is excluded from this section.
+- Family-history retrieval is evaluated separately in `testbed/memoryqa_scaling`; results are reported in [Section 5](#5-family-history-search).
 
 ### Plan
 
@@ -455,3 +456,47 @@ The original `select_budget()` passed only 5 items in total across Facts and Epi
 - Label recall does not establish that all required content reached the model. Of the 93 cases containing all required labels, 25 still had incorrect answers; these cannot all be classified as QA prompt problems.
 - Token usage and latency cover **only the final answer call**. Retrieval decisions, embeddings, memory loading, and scoring costs are excluded. A/B/C ran at different times with different cache states, so these results do not establish overall application speed or equivalent latency.
 - Each reader variant of the 20 questions was evaluated once. Missing relationship or temporal context and condition-interpretation issues in the judge were not corrected; the existing reference answers and criteria were retained.
+
+## 5. Family History Search
+
+### Experiment Setup
+
+- Application version: `iteration-3-demo` at `ed296d4`. The evaluation covered the family-history path from **question to retrieval to answer and supporting source posts**.
+- Dataset: A **synthetic four-member family** based on MemoryQA photos, with **100/200/300 historical records** and **40/80/120 photos**. Existing photo descriptions and graphs were reused; the current evaluation posts and photos were excluded from the input.
+- Questions: 8 single-fact, 8 updates/corrections, 6 entity-disambiguation, 4 multi-record reasoning, and 4 unanswerable questions, for **30 questions** in total. The same questions, reference answers, and evidence were used at all three history sizes. Records later than the question timestamp were excluded.
+- Comparison: **Full History** received all historical descriptions; **Graphiti** received memories retrieved by the application. Both methods used the same family-history prompt and source-output format.
+- Model: **Luna Fast**, reasoning effort `none`, with a maximum of **1,200 output tokens**. A preliminary 20-case run was separate. The main experiment comprised **30 questions x 3 history sizes x 2 methods x 3 repetitions = 540 cases**, all completed and scored. Shared application code and graphs were unchanged.
+
+### Comparison Results
+
+| History Size | Method | Answer Accuracy | Evidence Recall | Citation Sufficiency | Tokens / Question | Mean Latency |
+| --- | --- | --- | --- | --- | --- | --- |
+| 100 | Full History | 97.8% (88/90) | 100.0% | 89.7% | 16,622 | 1.50 s |
+| 100 | Graphiti | 98.9% (89/90) | 100.0% | 100.0% | 2,733 | 1.59 s |
+| 200 | Full History | 100.0% (90/90) | 100.0% | 98.7% | 32,125 | 1.62 s |
+| 200 | Graphiti | 93.3% (84/90) | 92.3% | 88.5% | 2,763 | 1.59 s |
+| 300 | Full History | 97.8% (88/90) | 100.0% | 96.2% | 47,585 | 1.89 s |
+| 300 | Graphiti | 91.1% (82/90) | 94.2% | 92.3% | 2,826 | 1.72 s |
+
+Evidence Recall measures whether the retrieved post IDs include a sufficient combination of supporting evidence. Citation Sufficiency measures **whether the final displayed posts alone support the correct answer**. Both metrics were calculated for the 26 answerable questions.
+
+| History Size | Tokens: Graphiti / Full | Latency: Graphiti / Full | Accuracy Difference |
+| --- | --- | --- | --- |
+| 100 | 0.164x | 1.054x | +1.1 percentage points |
+| 200 | 0.086x | 0.977x | -6.7 percentage points |
+| 300 | 0.059x | 0.912x | -6.7 percentage points |
+
+**Graphiti reduced input-plus-output token usage by 83.6-94.1%, while answer accuracy was 6.7 percentage points lower at both 200 and 300 records.** Mean latency was similar between methods. Full History had a slightly lower median latency at every size, so the results do not establish a consistent speed advantage for Graphiti.
+
+### Main Failure Cases
+
+- **Retrieval omission - HQ09/HQ26:** The answer to "Which tool did Doyun pay for?" is an inverter. The payment record and Fact for `M04-4` existed in all three graphs, but at 200 and 300 records, retrieval returned other tool posts or an older shopping-cart post, leaving the question unanswered. These two questions accounted for **12 failures**, caused by retrieval rather than missing storage.
+- **Excessive uncertainty - HQ23:** For "Who was assigned to feed Momo breakfast, and at what time?", the model received both Jimin's assignment record and the 8 a.m. record but said it could not confirm whether the same time applied after the person responsible changed. This occurred with both methods.
+- **Incorrect citation - Full History, HQ17:** The answer correctly stated that Cheolsu bought a pressure washer, but cited `B033` ("Finished organizing the bag") instead of the supporting record `M04-5`. Answer accuracy and citation accuracy therefore require separate evaluation.
+- **Citations for unanswerable questions - HQ30:** The answer stated that the order number could not be confirmed but still attached a payment post. Both methods achieved **100% answer accuracy** on unanswerable questions, while **75%** of those responses returned an empty source list.
+
+### Interpretation Notes
+
+- Token counts cover input plus output for online generation, including cached input. Embedding, ingestion, and scoring costs are excluded. Latency includes context assembly, retrieval, and answer generation, but excludes HTTP, worker queueing, UI, and TTS.
+- The same Luna Fast judge was used for scoring; independent human review has not yet been performed. **Interpretation of Memory Update Error is deferred because false negatives were found in automated judgments.** Answers that deferred the applicability of time information remain borderline cases; the raw scores were not adjusted.
+- The evaluation uses one synthetic family and does not report scores on the original MemoryQA benchmark. The graphs for the three history sizes were constructed independently, so the comparison also includes variation in Fact extraction.
