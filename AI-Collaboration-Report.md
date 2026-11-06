@@ -138,3 +138,80 @@ Original wording and typos are preserved.
 
 - Record tool/model, original inputs, failure evidence, and manual-edit reasons alongside each adopted change.
 - Review the full relevant sessions before finalizing team findings; check resource lifetimes and UI transitions against the code.
+
+# Iteration 3
+
+**Written by:** Team 12 | **Contributors:** Jeongah Hong, Junha Ham, Jangha Lee, Daehyeop Kim  
+**Tools used:** ChatGPT Codex (Jeongah, Junha, Daehyeop); Claude Code (Jangha).
+
+## 1. Where AI Was Used
+
+- **UI prototypes — Jeongah Hong:** Built shareable HTML/CSS/JavaScript mockups to compare the standard and older-user interfaces, including scrolling, text and voice comments, and bot-assisted onboarding. Used automated browser tests to check the main interactions.
+- **Testbed and Post QA experiments — Junha Ham:** Reworked MemoryQA photos into family posts, aligned questions, answers, evidence post IDs, and the Fact Catalog, and built runners to compare evidence-selection methods. Collected accuracy, evidence coverage, token use, latency, and failure cases.
+- **TTS and prompt configuration — Jangha Lee:** Implemented account-level voice selection, a centrally managed voice catalog, and voice samples (PRs #38 and #40). Consolidated prompts in `backend/integrations/ai/prompts.py` and added model configuration by feature group (PR #39).
+- **UI and feature evaluation — Jangha Lee:** Updated family-room identification, calendar navigation, colors, memory-search layout, and photo downsampling. Refactored the feature testbed around a five-member family with 100 posts and LLM-judge evaluation, and investigated AndroidTest failures. Relevant commits include [`cd9ee31`](https://github.com/snuhcs-course/swpp-2026-project-team-12/commit/cd9ee31) and [`da8f0ac`](https://github.com/snuhcs-course/swpp-2026-project-team-12/commit/da8f0ac).
+- **Android UI and AI integration — Daehyeop Kim:** Refined layouts, fonts, colors, loading animations, and device-dependent post sizing. Used Codex to improve Graphiti evidence selection and daily digests, and to assist with tests, APK builds, PR descriptions, and wiki documentation.
+- **Work retained by humans:** Product and design choices, evaluation thresholds, final visual review, and Git decisions. Jangha normally performed commits, pushes, and PR creation himself; an unintended Git operation is recorded below.
+
+## 2. Prompt History
+
+Representative inputs are recorded in [Prompt Log – Iteration 3](Prompt-Log#iteration-3), preserving their original wording and typos. Jangha's entries were selected from five archived Claude Code sessions covering **October 26–November 5 KST**; the other contributors' entries come from the supplied team notes. Automated task notifications and IDE metadata are omitted.
+
+The selected requests cover UI simplification and onboarding, fixed-condition experiment comparisons, TTS selection, centralized prompts, feature evaluation, retrieval diagnosis, and author-grouped daily digests.
+
+## 3. What AI Did Well
+
+- **Interactive UI exploration — Jeongah:** Turned natural-language requirements into clickable prototypes and incorporated repeated layout and navigation changes. This made alternative screens easier to share and compare; time savings were not measured.
+- **Repeatable experiments — Junha:** Wrote repeated-call, result-saving, and metric-aggregation code. Comparing failed answers with their actual evidence helped distinguish missing search candidates from problems in the final evidence-selection step.
+- **Retrieval diagnosis — Jangha:** Traced Post QA failures to `select_budget` in `post_flow.py`. Facts appeared before direct episode hits and could fill the five-item budget, excluding newer posts before answer generation. The session analysis reported **97.5% raw evidence recall versus 64% after selection**. Jangha estimated that finding this manually could have taken more than half a day; this was an estimate, not a measured saving.
+- **Environment diagnosis — Jangha:** Identified that all 100 Post QA cases had failed with `SearchUnavailable` because the local environment had `graphiti-core` **0.30.2**, while requirements pinned **0.31.1**. The older version rejected the `query_vector` argument. The session records an environment update, a successful search check, and a request to rerun the affected cases.
+- **Asset and visual checks — Jangha:** Flagged the deletion of `td_art_grandmother.png` in [`fe37e14`](https://github.com/snuhcs-course/swpp-2026-project-team-12/commit/fe37e14), prompting restoration of an asset still used by the family-room screen. Emulator screenshots also helped compare changes and prepare PR figures.
+- **Changes across multiple components — Daehyeop:** Followed the search, digest, and family-relationship display flows across files, and combined implementation work with tests and documentation. Emulator output made UI changes easier to assess.
+
+## 4. Hallucinations / Errors
+
+- **Help did not match the intended interaction — Jeongah:** The initial help design emphasized reading explanations, while she wanted users to learn through actual operations. Visual review and concrete examples exposed the mismatch and led to another prototype revision; time was not recorded.
+- **Runtime Post QA hallucinations — Junha:** The evaluated model attributed a blue sweater to Sunhee despite a correction identifying Sujin as its owner. It also turned a plan that Sujin would read a borrowed book over the weekend into a claim that she was currently reading it. These were errors by the evaluated application model, rather than claims made by the coding assistant.
+- **Evaluation rules contradicted the application prompt — Jangha:** AI-generated summary checks imposed a sentence limit even though the prompt explicitly allowed unrestricted length. The judge also rejected cautious interpretations such as “~같아요” too strictly. An unusually low **3.5% summary pass rate** prompted review. The criteria were revised and existing outputs were rescored once using judge calls; that change alone does not demonstrate an improvement in the application model.
+- **Push/pull ambiguity caused an unintended Git operation — Jangha:** The request “PR 63 push 해서 비교” was intended to mean pulling the PR for comparison. The session instead produced an unintended merge commit, [`73fd5c6`](https://github.com/snuhcs-course/swpp-2026-project-team-12/commit/73fd5c6), and included an unwanted `client/build.gradle.kts` change. Follow-up requests clarified pull versus push and restricted further work to the Android test; cleanup was required.
+- **Color changes exceeded the intended scope — Daehyeop:** Codex interpreted a white-background request as permission to change the overall palette. Screenshot review showed the mismatch, and a narrower follow-up clarified that the current colors should be retained. This was a requirements interpretation error; its cost was another UI revision, with no measured duration.
+
+## 5. Prompt Revisions
+
+**Jeongah Hong — interactive onboarding and return navigation**
+
+- **Before (reported behavior):** Help mainly presented explanations, and closing the comment screen returned to the news list.
+- **After (revision summary):** Teach through guided operations, allow users to reopen the tutorial from Help, and return from comments to the same post and scroll position.
+- **Why it helped:** Specified how users learn the interface and continue reading without losing their place.
+
+**Junha Ham — isolate the experiment and freeze its conditions**
+
+- **Before (request summary):** Find the cause of missing evidence, modify the code, and test again.
+- **After (contributor-supplied input):** “공유 앱 코드는 변경하지 말고, 별도 실험 환경에 기존 방식·번갈아 선택·reranker 비교 코드를 준비해줘.” A follow-up kept the evaluation set and scoring rules unchanged for a preliminary 60-case comparison.
+- **Why it helped:** Protected shared work and made the evidence-selection method the intended comparison variable.
+
+**Jangha Lee — broaden STT retrieval beyond names**
+
+- **Before (reported instruction):** Search only when a name appeared inconsistent with the input.
+- **After (original input):** “이름 뿐만 아니라 틀려보이는 단어가 있거나 생소한 단어가 있으면 참고하라 하는게 낫지 않을까요?”
+- **Why it helped:** Addressed cases where STT never invoked search and extended correction to other possibly misheard words. Jangha also requested additional cases and another evaluation run.
+
+**Daehyeop Kim — limit the palette change**
+
+- **Before (contributor-supplied input):** “배경은 그냥 흰색인 게 예쁜듯? 나머지 부분들도 그거에 맞춰서 색 조합 맞춰봐.”
+- **After (contributor-supplied input):** “색감은 지금 유지하되, 배경만 하얀색으로. 그리고 나머지도 적당히 잘 어울리게 바꾸라는 말이었음.”
+- **Why it helped:** Made the preserved design and the requested change explicit.
+
+## 6. Manual Fixes and Why
+
+- **Jeongah:** Drew and supplied the intended main screen, then reviewed buttons, wording, navigation, and scroll restoration. These were human design inputs and review decisions; the supplied notes do not identify handwritten implementation fixes.
+- **Junha:** Reviewed captions that sounded like explanations and supplied examples such as “우리 고양이 모모~” to guide realistic post wording. He chose the comparison methods, repetition counts, and fixed evaluation conditions so results would remain comparable.
+- **Jangha:** Entered voice catalog values and adjusted evaluation thresholds directly. He also changed prompt strings to triple-quoted form and removed `.strip()` himself because that edit was faster than describing it. After several unsuccessful logo-spacing requests, he stopped the repeated adjustments; the notes do not establish a final manual layout fix. He also closed the outdated PR #38 and restarted from the updated branch after identifying a missing fetch.
+- **Daehyeop:** Marked target areas on reference images and screenshots, selected the final option from 12 font combinations, and decided the author-grouped digest format and rule-based relationship labels. These choices required human judgments about appearance and service behavior; AI applied the corresponding code changes.
+
+## 7. Takeaway for Iteration 4
+
+- State which visual elements and shared files must remain unchanged, and describe expected navigation and return states with concrete examples.
+- Review evaluation rules against the actual feature prompts, check what evidence the judge can see, and freeze criteria before the official run. Report rescoring separately from changes to model behavior.
+- Measure retrieval before and after evidence selection, and distinguish dependency failures, search failures, and answer hallucinations before revising prompts.
+- Use explicit Git verbs and reserve publication operations for human control. Continue pairing screenshots and failure examples with the prompt, reviewer decision, and validation result.

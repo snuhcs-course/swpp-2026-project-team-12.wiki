@@ -27,3 +27,4 @@ Talk Dock is a Korean family communication service for relatives living apart. M
 | 1.3 | 2026-11-06 | DaehyeopKim | Expanded Overview with Iteration 3 features, document roles, user flow, source/setup references and current boundaries. |
 | 1.4 | 2026-11-06 | DaehyeopKim | Updated Requirements and Specifications to v1.4: reconciled Stories 1-6, added post QA/memory/daily-question Stories 7-9, revised wireframes, acceptance inputs, NFR gaps and current-source traceability. |
 | 1.5 | 2026-11-06 | DaehyeopKim | Added Iteration 3 Prompt Log entries for TTS, UI, feature evaluation, retrieval diagnosis, and team-supplied prompts, preserving original inputs and KST timestamps. |
+| 1.6 | 2026-11-06 | DaehyeopKim | Added the Iteration 3 AI Collaboration Report covering team contributions, successes, errors, prompt revisions, manual decisions, and Iteration 4 takeaways. |
