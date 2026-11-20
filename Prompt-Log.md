@@ -95,3 +95,31 @@ Selected inputs from Jangha's five Claude Code sessions are retained below with 
 | Daehyeop Kim | **Preserve both facts and episode evidence** · Contributor-supplied input text<br>fact로 채워지면 episode가 안 채워지는 문제가 발생해. fact와 episode 각각 5개를 뽑아서 넣도록 총 10개로 수정해줘. |
 | Daehyeop Kim | **Group daily digests and use rule-based relationships** · Contributor-supplied input text<br>같은 사람이 올린 게시글을 한 문단으로 묶고, 읽는 사람에 따른 관계는 LLM이 아니라 룰베이스로 표시해줘. |
 | Daehyeop Kim | **Browse digest posts with horizontal swipes** · Contributor-supplied input text<br>digest하는 모든 게시글을 좌우로 슬라이드해서 볼 수 있도록 해줘. 각 게시글 크기는 지금처럼 세로로 자르는 거 유지하고. |
+
+---
+
+## Iteration 4
+
+These inputs come from the four contributors' Iteration 4 notes. The Korean wording and any ellipses are preserved as supplied.
+
+| Contributor | Prompt |
+| --- | --- |
+| Jeongah Hong | **Teach scrolling through an actual interaction** · Contributor-supplied input text<br>근데 이걸 저렇게 글로만 설명하는게 아니라, 해당 글과 관련된 행동도 하도록. 예를 들어, ‘가족의 소식을 읽어봐요’ 이 부분에서는 다음 누르면 실제로 첫 화면에서 위아래로 왓다갓다 해보도록 하게. |
+| Jeongah Hong | **Remove unrequested search controls from the standard screen** · Contributor-supplied input text<br>야 근데 왜 갑자기 기본화면에서 가족 화면에서 찾기 이런게 나타나 .. 그거 없애줘. |
+| Jeongah Hong | **Use icon-only actions and two-line post previews** · Contributor-supplied input text<br>기본 화면에서는 댓글, 말로 댓글, 소식 듣기 -> 이걸 아이콘만 남기고 글 자체는 없애줘! 더보기도 두줄 까지만 보여주고 그 이후로는 더보기 처리해줘. 지금은 너무 많이 보여. |
+| Jeongah Hong | **Match the Todak Helper appearance and show its name** · Contributor-supplied input text<br>그리고 어르신 화면에서도 토닥 도우미가 그 기본화면에 나타나는 애처럼 똑같이 생겻으면 좋겠어. 대신 어르신 화면에는 토닥 도우미 아래에 '토닥 도우미'라는 워딩이 있었으면 좋겠어. |
+| Jeongah Hong | **Place the helper on the right in older-adult mode** · Contributor-supplied input text<br>아 어르신도 오른쪽에 배치해줘. |
+| Jangha Lee | **Consolidate nine user stories around core features** · Contributor-supplied input text<br>현재 repo 위키에 있는 requirements & spefications 문서 내부에 user stories가 총 9개 있어요. … 좀 너무 많이 세분화되어 있다고 생각해서, 저희 어플의 주요 기능들을 먼저 추려보고 user story를 5~6개 정도로 merge할 방법이 있을까요? |
+| Jangha Lee | **Merge into FR-3 and keep realistic boundary cases** · Contributor-supplied input text<br>그냥 FR-3에 합치기로 했고, 현재 각 requirement당 given-when-then 케이스가 너무 많아서 좀 의미없이 형식적인 boundary는 filter out하는게 좋을거 같아요. 예를 들면 비밀번호 128자 이상 되는 케이스는 현실적이지 않은 케이스인거 같아서요. |
+| Jangha Lee | **Verify UAT button labels against the Android code** · Contributor-supplied input text<br>혹시 지금 action 들 중에 실제 화면에 보이는 버튼 이름과 다르게 되어있는 케이스가 일부 있는거 같은데, 직접 코드를 보면서 그런거 있으면 수정해줄래요? |
+| Jangha Lee | **Add useful recent posts and reduce repetitive scenarios** · Contributor-supplied input text<br>최근 게시물에 유행어 사용같은게 없어서 활용도가 좀 떨어지는 느낌이 있는 것 같아요. 그리고 직접 해보니까 반복적인 테스트들이 너무 많아요 |
+| Jangha Lee | **Replace the question that returned the wrong person** · Contributor-supplied input text<br>33번의 답변이 선희로 틀리게 나오는거 같아서, 다른 질문으로 바꿀 수 있을까요? |
+| Daehyeop Kim | **Report failure cases and causes in HTML** · Contributor-supplied input text<br>틀린 것들 뭔지, 그리고 그 원인이 뭔지 정리해서 html로 ㄱㄱ |
+| Daehyeop Kim | **Pass five facts and five episodes to the answer model** · Contributor-supplied input text<br>최종적으로 LLM에게 전달되는 것이 fact5개 + episode 5개 가 되도록 하란 거였어 |
+| Daehyeop Kim | **Consider time priority relative to the question** · Contributor-supplied input text<br>검색 우선순위에, 질문한 시점 … 기준으로 시간에 대해 우선순위를 둬야하나? |
+| Daehyeop Kim | **Rerank the top 20 with equal relevance and time weights** · Contributor-supplied input text<br>검색해서 나온 것의 상위 20개 중에 기존 검색 점수 50 : 시간 점수 50 으로 해서 재정렬하는거지 |
+| Junha Ham | **Guide older adults through the actual app screens** · Contributor-supplied input text<br>실제 화면에서 어르신이 클릭하면서 튜토리얼을 진행하도록 하고 싶은데, 어떻게 할까? |
+| Junha Ham | **Reduce visual clutter in the tutorial** · Contributor-supplied input text<br>손가락과 캐릭터, 줄글이 같이 나오니까 가독성이 떨어져. |
+| Junha Ham | **Use the voice selected at signup for spoken guidance** · Contributor-supplied input text<br>이거 elevenlabs 목소리: 초기 회원가입 시 설정하는 목소리로 나오게끔 할 수도 있나? |
+| Junha Ham | **Keep the family-tree behavior from PR 71** · Contributor-supplied input text<br>가계도는 PR 71 방식으로 유지하고, 우리가 수정한 나머지 항목들만 반영해서 PR 준비해줘. |
+| Junha Ham | **Start recording with a button press** · Contributor-supplied input text<br>좋아. 4번도 버튼을 눌러 녹음 시작하는 방식으로 바꾸고, 정리한 수정안대로 구현해줘. |

@@ -215,3 +215,67 @@ The selected requests cover UI simplification and onboarding, fixed-condition ex
 - Review evaluation rules against the actual feature prompts, check what evidence the judge can see, and freeze criteria before the official run. Report rescoring separately from changes to model behavior.
 - Measure retrieval before and after evidence selection, and distinguish dependency failures, search failures, and answer hallucinations before revising prompts.
 - Use explicit Git verbs and reserve publication operations for human control. Continue pairing screenshots and failure examples with the prompt, reviewer decision, and validation result.
+
+---
+
+# Iteration 4
+
+**Written by:** Team 12 | **Contributors:** Jeongah Hong, Jangha Lee, Daehyeop Kim, Junha Ham
+
+**Tools used (as reported by contributors):** OpenAI Codex (GPT-6.1 Sol for Jeongah, GPT-6 series for Daehyeop and Junha) and Claude Code (Claude Opus 5.5 for Jangha).
+
+## 1. Where AI Was Used
+
+- **Android interfaces and onboarding — Jeongah Hong:** Built clickable HTML prototypes for the standard and older-adult interfaces, then implemented the selected designs in Kotlin. Codex assisted with screen transitions, comment entry, scroll restoration, Todak Helper placement, and a tutorial with a sample post that users can reopen from Help.
+- **Requirements and UAT preparation — Jangha Lee:** Grouped nine wiki user stories into six functional requirements (FRs), drafted personas and precondition–action–expected-result scenarios, and built and reviewed the UAT workbook. Claude Code also helped seed a dedicated UAT database and Neo4j group from `family-week-100-five-members`, rehearse scenarios on an emulator, and package the setup for teammates.
+- **Graphiti Post QA — Daehyeop Kim:** Restored a Neo4j backup and reran retrieval for 80 previously failed cases to trace where supporting evidence was dropped. Codex helped split the answer model's evidence budget into up to five facts and five episodes, apply explicit date ranges and recency, compare ranking methods with and without BM25, and document the failure cases in an HTML report.
+- **Onboarding, UAT fixes, and acceptance reporting — Junha Ham:** Extended the tutorial into the actual feed, post composer, and reply screens with touch and typing cues and voice guidance (PR #68). Codex helped implement and verify improvements to signup errors, voice previews, feed restoration, comment entry and retry, summary playback, and voice replies (PRs #72 and #73). Junha also used it to summarize emulator and web checks, UAT results, and the related PRs in the wiki.
+
+## 2. Prompt History
+
+The log records 19 contributor-supplied inputs covering Android layout and onboarding, UAT scenario design and verification, Post QA evidence selection, and refinements to voice replies. [Iteration 4 Prompt Log](Prompt-Log#iteration-4)
+
+## 3. What AI Did Well
+
+- **Clickable design comparisons — Jeongah:** The prototypes made it possible to compare expandable and fully displayed posts before choosing the Android UI. The resulting older-adult feed showed full posts and comments with larger controls and returned users to the same post and scroll position after closing comments. The sample-post tutorial let users practice scrolling and commenting.
+- **Scenario review and rehearsal — Jangha:** Grouped redundant, unrealistic, and implementation-specific scenarios so the reviewer could reduce the draft from 90 to 64 scenarios. Checked labels against the Android code, corrected 57 workbook cells, and identified rows to update after PRs #71 and #72. An isolated emulator rehearsal covered 41 rows, with 38 passes and 3 marked N/A.
+- **Evidence delivery — Daehyeop:** In 73 of the 80 rerun failures, retrieval had found the required evidence but the final input budget had dropped it. Separate fact and episode limits recovered evidence for 73 cases, and the time adjustment brought that count to 74. In the 50:50 reranking experiment, combining BM25 and cosine relevance with the time score supplied the required evidence in 77 of 80 cases. These counts measure evidence delivered to the answer model.
+- **Regression checks and acceptance results — Junha:** Checked reply-tutorial behavior in an empty feed and verified the trigger after another family member's first post. Example typing stayed separate from the user's draft. Regression checks covered delayed summary responses after cancellation and draft preservation after failed comment sends. The formal UAT recorded 127 accepted and 5 rejected steps out of 132 executed, with 111 steps still untested. Photo uploads, tutorial discoverability, and Daily Digest were recorded for follow-up. [Acceptance Testing](Testing-Documentation#6-acceptance-testing)
+
+## 4. Hallucinations / Errors
+
+- **Extra controls and outdated test assumptions — Jeongah:** The standard interface gained unrequested search and family-filter controls, which she flagged for removal. Initial checks covered too little of the Android suite. CI exposed tests tied to the old horizontal feed and button layout, so navigation steps and fixtures were revised and the full local suite was rerun.
+- **Scenario order, labels, and feed interpretation — Jangha:** Some rejection scenarios followed success scenarios that changed the shared signup or room state. He identified the dependency and requested a scenario reorder and updates to row references. He also caught guessed English labels such as “Sign up” and “Create room” and had them checked against the app. When he asked about a post missing from the top of the feed, the assistant proposed a scroll fix. He clarified that he needed to verify the post's recency.
+- **Incomplete branch review and mixed experiment results — Daehyeop:** Codex initially checked only `iteration-4-demo` and missed the fact and episode budget change on a separate branch. Daehyeop asked it to compare the branches and incorporate the change into the demo. He also rechecked the rankings after the report attributed three watering-case misses from the cosine-plus-time run to the BM25-plus-cosine-plus-time run. The corrected summary records each configuration's results.
+- **Obstructive tutorial and incorrect test setup — Junha:** The first revision put a practice screen in a popup that obscured the app. The live-screen revision still showed a character, a hand cue, and long instructions together. Junha's visual review led to direct interaction with touch and typing cues and voice guidance. A voice test later assumed the wrong storage location for tutorial state in the demo app. The setup was corrected and the affected tests were rerun.
+
+## 5. Prompt Revisions
+
+| Contributor and case | Before | After | Why it helped |
+| --- | --- | --- | --- |
+| Jeongah — Tutorial | Step-by-step text explanations | Prompt users to scroll, highlight the relevant buttons, and let them enter a comment. | Users could practice each operation as it was introduced. |
+| Jeongah — Standard feed | Labeled action buttons and longer post previews | Use icons for feed actions and show a “더보기” control after two lines. | Readers could scan the feed more quickly. |
+| Jeongah — Older-adult comments | A voice-first comment action | Open “댓글 달기” with both text and voice input. | Users could choose their input method. |
+| Jeongah — Todak Helper | Different appearance and placement by mode | Match the standard mode's appearance, place the helper on the right, and show its name in older-adult mode. | Users could recognize the same helper across modes. |
+| Jangha — Boundary cases | Include cases such as a 129-character password and a 41-character name. | Keep realistic boundaries in the scenarios and collect numeric limits in one reference table. | The workbook focused on cases testers might encounter. |
+| Jangha — Test accounts | Alternate among three new accounts and Seonhui's account. | Use one new account (Hyunwoo) alongside Seonhui's account. | Testers could follow the scenario sequence with fewer account changes. |
+| Jangha — Test posts | Use older posts buried in the feed and a prominent post without slang. | Move target posts into the top 10 and add a slang caption to a prominent post. | Testers could find the posts and exercise the AI features with them. |
+| Daehyeop — Evidence budget | Pass up to five items from a combined list. | Pass up to five facts and five episodes to the final model. | Facts could fill the shared budget and crowd out episodes containing relevant posts. |
+| Daehyeop — Date and recency | Select primarily by relevance. | Apply explicit date ranges and use recency in ranking when no date is specified. | Questions could distinguish an earlier state from a later update. |
+| Daehyeop — Reranking | Add a recency bonus to relevance. | Rerank the top 20 candidates of each type with equal weights for relevance and time, comparing relevance with and without BM25. | The comparison exposed both evidence recovered and newly missed cases. |
+| Junha — Tutorial screen | Show a practice screen in a popup. | Guide users through the actual feed, composer, and reply screens. | Users could see and operate the real controls. |
+| Junha — Tutorial guidance | Show a character, hand cue, and long instructions together. | Use touch and typing animations with spoken guidance. | Fewer on-screen elements competed for attention. |
+| Junha — Voice replies | Start recording when the reply screen opens. | Start recording when the user presses the button. | The start of recording became explicit. |
+
+## 6. Manual Fixes and Why
+
+- **Jeongah** chose the final layouts, older-adult features, button labels, and tutorial interactions. She reviewed the prototypes and Android screens and requested removal of controls outside the agreed scope.
+- **Jangha** finalized the six FRs and the tutorial's placement, chose realistic boundary cases, decided which scenarios to delete or merge, and selected the dataset, accounts, posts, and questions for the final workbook. He checked the visible labels in the app and flagged sequence dependencies that affected test prerequisites.
+- **Daehyeop** specified the separate five-item limits, the priority of explicit dates, and the 50:50 reranking design for each type's top 20 candidates. He requested a branch comparison and checked the rankings against the reported misses.
+- **Junha** specified direct interaction on live screens, touch and typing cues, and the voice selected during signup. He chose to trigger reply guidance on the first post by another family member, keep the family-tree behavior from PR #71, and start recording with a button press.
+
+## 7. Iteration 4 Takeaways
+
+- Check tutorial triggers in both empty and populated feeds, and run the Android suite after changes to navigation or controls.
+- Rehearse UAT in execution order with the actual screens and test data. Record the initial run and the follow-up tests separately.
+- Check the relevant branches before integrating a fix. Report evidence delivery by ranking configuration and measure final-answer accuracy separately.
