@@ -10,6 +10,7 @@
 | Rev 1.4 | 2026-11-06 | Record completed backend/web pytest run, expected live-test skips, and fresh coverage results |
 | Rev 1.5 | 2026-11-06 | Add Family History Search comparison across history sizes, evaluation metrics, failure cases, and interpretation limits |
 | Rev 1.6 | 2026-11-20 | Add Iteration 4 acceptance testing results and UAT follow-up actions |
+| Rev 1.7 | 2026-11-20 | Record Iteration 4 regression coverage, CI changes and verification at `f7d6039`. |
 
 ## 1. Test Responsibility & Schedule
 
@@ -40,7 +41,7 @@
 | MemoryQA evaluation | At the end of an iteration or when retrieval, prompts, or evaluation data change | Evaluation metrics and failure analysis must be recorded. |
 | Full integration validation | Before merging interacting frontend and backend branches | Relevant backend tests, Android tests, and manual integration checks must be completed. |
 
-GitHub Actions runs backend/web Python tests, web JavaScript tests, Android unit tests/test-APK assembly, and emulator instrumentation through `.github/workflows/ci.yml`. The workflow has no nightly schedule or coverage pass threshold.
+GitHub Actions runs backend/web Python tests, web JavaScript tests, Android JVM tests, lint, APK builds and emulator instrumentation through `.github/workflows/ci.yml`. The workflow has no nightly schedule or coverage pass threshold.
 
 ### Iteration 2 Execution Record (historical)
 
@@ -57,24 +58,37 @@ GitHub Actions runs backend/web Python tests, web JavaScript tests, Android unit
 
 #### Source baseline and frameworks
 
-**Application version:** [`ed296d4`](https://github.com/snuhcs-course/swpp-2026-project-team-12/commit/ed296d4f6c86d4b2b6da48273d5e525e98bd641d). **Verification date:** 2026-11-06. The test suites and commands below cover the backend, web, and Android components.
+The current suite is pinned to [`iteration-4-demo` at `f7d6039`](https://github.com/snuhcs-course/swpp-2026-project-team-12/commit/f7d6039d80d7fbf91e67f7ae3d1a737d3dc24c46). The changes below are relative to the `iteration-3-demo` tip `7a8df58`.
 
 | Suite | Current location | Framework and scope |
 | --- | --- | --- |
-| Backend service, model, and API tests | `backend/developer/test_codes/` | Django test cases, collected by the root `pytest.ini`. Covers accounts, family trees and memberships, multi-room permissions, posts/photos, comments, digests, daily questions, search, speech, and voice replies. |
+| Backend service, model, and API tests | `backend/developer/test_codes/` | Django test cases collected by root `pytest.ini`. Covers accounts, rooms and trees, posts and comments, digests, questions, search, speech, and notification registration and delivery. |
 | AI request and input contracts | `backend/developer/test_ai_prompts/` | Mocked description and digest-input tests. Checks request construction and response handling without scoring live model quality. |
 | Web serving and API integration | `web/test_web.py` | Django tests for permitted static assets and a web/API user journey. Included in the root Python suite. |
-| Web JavaScript modules | Seven `web/test_*.mjs` files | Node's built-in `node --test` runner. Covers family-tree drafts/layout, authenticated images, signup and availability errors, assistant state, maintenance responses, memory evidence, and daily questions. |
-| Android JVM unit tests | `client/app/src/test/java/kr/talkdock/app/` | JUnit 4.13.2 and the real `org.json` implementation. Covers API availability, family-tree drafts/layout, memory-search results, assistant placement, and photo selection. |
+| Web JavaScript modules | Nine `web/test_*.mjs` files | Node's built-in test runner covers family-tree layout, images, accounts and voice previews, screen modes, assistant state, maintenance, memory evidence and questions. |
+| Web browser regressions | `web/developer/test-*-browser.mjs` | Four Playwright scripts cover screen modes, heuristic-evaluation fixes, account setup and post interactions with mocked API responses. |
+| Android JVM unit tests | `client/app/src/test/java/kr/talkdock/app/` | JUnit 4.13.2 and the real `org.json` implementation. Covers API availability and recovery messages, family-tree drafts/layout, memory-search results, assistant placement and photo selection. |
 | Android device/emulator tests | `client/app/src/androidTest/kotlin/kr/talkdock/app/` | AndroidJUnit4, AndroidX Test Runner 1.6.2, and AndroidX Test JUnit 1.2.1. Covers account screens, trees, feed refresh, post composition/photos, recording, comments/audio, assistant questions, digests, daily questions, family memories, server availability, and the Django API round trip. |
 
 `backend/requirements.txt` specifies Django `>=5.2,<5.3`, pytest `>=9,<10`, pytest-django `>=4.14,<5`, and pytest-cov `>=7,<8`. CI uses Python 3.12 and Node 22. Android uses Gradle 9.6.0, Android Gradle Plugin 9.4.1, and a JDK 21 daemon; Java source/target compatibility is 17.
 
+#### Iteration 4 regression coverage
+
+| Area | Added or updated checks |
+| --- | --- |
+| Screen modes and guided help | `ScreenModesTest`, `test_ui_modes.mjs` and `test-ui-modes-browser.mjs` cover per-account mode, vertical feeds, caption expansion, calendar and assistant navigation, and guide replay. Existing account, feed, assistant, Digest, daily-question and memory fixtures now exercise the new navigation. |
+| Android push | `test_notifications.py` covers authenticated registration, delivery recipients, transaction rollback, binding and membership changes, retries, and 20:00 KST reminder deduplication and cancellation after answering. `PushNotificationTest` and the updated `DailyQuestionTest` check notification display, duplicate/stale event guards and exact-question navigation. |
+| Family tree and labels | Django tests cover a ten-child cap for both parents, atomic rollback and viewer-relative labels across APIs. Android JVM and UI tests plus web module and browser tests cover contextual additions, stable layout, routed connectors and visible continuation controls. |
+| Composer and speech | `PostComposerTest` and `PhotoSelectionTest` check additive camera/gallery selection within the photo quota. `PostVoiceInputTest`, `test_voice_replies.py` and `test-he-browser.mjs` cover reviewed transcription insertion, room authorization, recoverable failures and stale response handling. The image migration test now restores the full migration state before testing later code. |
+| Account setup | `test_uat_account_feedback.py`, `UatAccountFeedbackTest`, `test_uat_account.mjs` and `test-uat-account-browser.mjs` cover field-specific password errors, invitation entry and voice-preview cache/cancellation. |
+| Post interactions | `UatPostInteractionsTest`, updated Android regressions and `test-uat-post-browser.mjs` cover cached feed restoration on Android, keyboard-safe comments and retained drafts, cancel/stop audio, and explicit recording and rerecording. `ErrorRecoveryTest` covers actionable failure and retry controls. |
+
 #### Isolation, assertions, and exclusions
 
-- Backend tests assert service results, database constraints, HTTP status/payload contracts, authentication and room isolation, upload cleanup, migration compatibility, cache/retry behavior, and worker lifecycle/concurrency. OpenAI, Graphiti, STT, and TTS boundaries are mocked in offline tests. Set `MOCK_AI_TESTS=1`, `LIVE_GRAPHITI_TESTS=0`, and empty provider API keys to avoid live calls.
+- Backend tests assert service results, database constraints, HTTP status/payload contracts, authentication and room isolation, upload cleanup, migration compatibility, cache/retry behavior, and worker lifecycle/concurrency. Offline tests mock OpenAI, Graphiti, STT, TTS and FCM boundaries. Set `MOCK_AI_TESTS=1`, `LIVE_GRAPHITI_TESTS=0`, and empty speech/AI provider API keys.
 - Django tests use a test database, temporary media, and generated or bundled fixtures. `conftest.py` clears `DJANGO_DB_PATH` and `DJANGO_MEDIA_ROOT` before root pytest setup so a manually seeded testbed database is not selected.
 - Most Android UI tests use a mock HTTP server and generated/bundled media. `ApiRoundTripTest` needs a running Django server and leaves test accounts, a room, and a post in that server's database; use an isolated test database/media directory. `MemoryDemoLiveTest` is an explicitly enabled demo test and is skipped in the normal CI suite. The posting-animation test also skips when system animators are disabled.
+- `PhoneNotificationPreviewTest` requires `phonePreview=true` on a selected device. `PushNotificationTest` can save examples with `pushScreenshots=true`. These verify Android display and navigation. Live FCM delivery requires a configured Firebase project and device.
 - `.coveragerc` enables branch coverage for `backend/apps` and `backend/integrations` and excludes migrations. Web Python tests execute in the same suite, but `web` and `backend/configs` are outside that coverage denominator. Test databases, generated media, caches, and test/coverage reports are excluded from Git.
 - `testbed/tests/` tests the evaluation harness separately with `python -m pytest testbed`; its configuration disables pytest-django. Live AI quality and family-memory retrieval are evaluated separately in Section 4 and the MemoryQA testbed.
 
@@ -86,19 +100,21 @@ The existing project targets remain planning goals. The current workflow collect
 | --- | --- | --- |
 | Backend application code (`backend/apps`) | >=70% | Check application packages and report integration-package coverage alongside them. |
 | Family/Post core services and core API views | >=80% | Check the relevant files in the coverage report. |
-| Android code coverage | >=60% | Debug unit/device coverage is enabled in `client/app/build.gradle.kts`; a coverage result for `ed296d4` has not yet been recorded. |
+| Android code coverage | >=60% | Debug unit/device coverage is enabled in `client/app/build.gradle.kts`. The Iteration 4 record below contains test and build status. |
 | Required offline and Android regression tests | 100% pass | Record optional live-test skips separately; source counts and partial runs do not establish a full-suite pass. |
 
 #### Continuous integration
 
-[`.github/workflows/ci.yml`](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/ed296d4f6c86d4b2b6da48273d5e525e98bd641d/.github/workflows/ci.yml) runs on pull requests, pushes to `main` and `iteration-*-demo`, and manual dispatch.
+[`.github/workflows/ci.yml`](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/f7d6039d80d7fbf91e67f7ae3d1a737d3dc24c46/.github/workflows/ci.yml) runs on pull requests, pushes to `main` and `iteration-*-demo`, and manual dispatch.
 
 | Job | Checks | Evidence produced |
 | --- | --- | --- |
-| Backend and web integration | Missing-migration check; offline root pytest with coverage. | `coverage.xml`, uploaded as `backend-coverage`. |
-| Web modules | All seven Node test files. | Test output in the job log. |
-| Android unit tests and test build | `:app:testDebugUnitTest` and `:app:assembleDebugAndroidTest`. | Unit-test reports uploaded on failure. Building the test APK does not execute device tests. |
-| Android instrumented tests | Starts an isolated Django server, then runs `:app:connectedDebugAndroidTest` on an API 34 Google APIs x86_64 emulator with animations enabled. | Android HTML/XML reports and `runserver.log`, uploaded even on failure. |
+| Backend and web integration | Missing-migration check and offline root pytest with coverage and JUnit XML. | `backend-coverage` and `backend-test-results` artifacts. |
+| Web modules | Eight Node files, including the new account tests. The full local Node command also includes `test_ui_modes.mjs`. | Test output in the job log. |
+| Android lint, unit tests and APK builds | `:app:testDebugUnitTest`, `:app:lintDebug`, `:app:assembleDebugAndroidTest` and `:app:assembleApks`. | `android-distribution-apks` on success. Unit-test and lint reports on failure. |
+| Android instrumented tests | Isolated Django server and `:app:connectedDebugAndroidTest` on an API 34 Google APIs x86_64 emulator with animations and the software keyboard enabled. | Android HTML/XML reports and `runserver.log`, uploaded even on failure. |
+
+The four Playwright scripts run separately from this workflow.
 
 The workflow has no scheduled trigger. Coverage targets are checked separately from test pass/fail results.
 
@@ -114,7 +130,7 @@ $env:LIVE_GRAPHITI_TESTS = "0"
 $env:OPENAI_API_KEY = ""
 $env:ELEVENLABS_API_KEY = ""
 python backend/manage.py makemigrations --check --dry-run
-python -m pytest --cov --cov-report=term-missing --cov-report=xml:coverage.xml --cov-report=html:htmlcov
+python -m pytest --cov --cov-report=term-missing --cov-report=xml:coverage.xml --cov-report=html:htmlcov --junitxml=backend-test-results.xml
 ```
 
 The root configuration selects `backend/developer/test_codes`, `backend/developer/test_ai_prompts`, and `web/test_web.py`. The equivalent Django-runner entry point for these test modules is:
@@ -128,13 +144,23 @@ The Django command does not generate the pytest coverage report. Live Graphiti, 
 **Web JavaScript tests**
 
 ```powershell
-node --test web/test_family_tree.mjs web/test_images.mjs web/test_usability.mjs web/test_assistant.mjs web/test_maintenance.mjs web/test_memory_search.mjs web/test_daily_questions.mjs
+$webTests = Get-ChildItem web/test_*.mjs | ForEach-Object FullName
+node --test $webTests
 ```
 
-**Android JVM tests and test-APK build (from `client/`, JDK 21 and Android SDK installed)**
+**Web browser regressions (Playwright and Chromium installed)**
 
 ```powershell
-.\gradlew.bat :app:testDebugUnitTest :app:assembleDebugAndroidTest --console=plain
+node web/developer/test-ui-modes-browser.mjs
+node web/developer/test-he-browser.mjs
+node web/developer/test-uat-account-browser.mjs
+node web/developer/test-uat-post-browser.mjs
+```
+
+**Android JVM tests, lint and test-APK build (from `client/`, JDK 21 and Android SDK installed)**
+
+```powershell
+.\gradlew.bat :app:testDebugUnitTest :app:lintDebug :app:assembleDebugAndroidTest --console=plain
 ```
 
 **Android device/emulator tests (from `client/`)**
@@ -143,6 +169,7 @@ Start a dedicated Django test server on port 8000 first, using a separate `DJANG
 
 ```powershell
 adb reverse tcp:8000 tcp:8000
+adb shell settings put secure show_ime_with_hard_keyboard 1
 adb shell settings put global window_animation_scale 1
 adb shell settings put global transition_animation_scale 1
 adb shell settings put global animator_duration_scale 1
@@ -153,7 +180,7 @@ The CI emulator uses the default `http://10.0.2.2:8000/api/` instead. Coverage t
 
 Report locations:
 
-- Backend: `coverage.xml` and `htmlcov/index.html`.
+- Backend: `coverage.xml`, `htmlcov/index.html` and `backend-test-results.xml`.
 - Android JVM: `client/app/build/reports/tests/testDebugUnitTest/index.html` and `client/app/build/test-results/testDebugUnitTest/`.
 - Android device/emulator: `client/app/build/reports/androidTests/connected/debug/index.html` and `client/app/build/outputs/androidTest-results/connected/`.
 
