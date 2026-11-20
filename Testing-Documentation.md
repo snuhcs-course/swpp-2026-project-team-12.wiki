@@ -9,6 +9,7 @@
 | Rev 1.3 | 2026-11-06 | Refresh unit/integration test suites, CI commands, and current versus historical verification evidence |
 | Rev 1.4 | 2026-11-06 | Record completed backend/web pytest run, expected live-test skips, and fresh coverage results |
 | Rev 1.5 | 2026-11-06 | Add Family History Search comparison across history sizes, evaluation metrics, failure cases, and interpretation limits |
+| Rev 1.6 | 2026-11-20 | Add Iteration 4 acceptance testing results and UAT follow-up actions |
 
 ## 1. Test Responsibility & Schedule
 
@@ -500,3 +501,42 @@ Evidence Recall measures whether the retrieved post IDs include a sufficient com
 - Token counts cover input plus output for online generation, including cached input. Embedding, ingestion, and scoring costs are excluded. Latency includes context assembly, retrieval, and answer generation, but excludes HTTP, worker queueing, UI, and TTS.
 - The same Luna Fast judge was used for scoring; independent human review has not yet been performed. **Interpretation of Memory Update Error is deferred because false negatives were found in automated judgments.** Answers that deferred the applicability of time information remain borderline cases; the raw scores were not adjusted.
 - The evaluation uses one synthetic family and does not report scores on the original MemoryQA benchmark. The graphs for the three history sizes were constructed independently, so the comparison also includes variation in Fact extraction.
+
+## 6. Acceptance Testing
+
+### Plan
+
+UAT covered six user stories and 81 test steps. Three testers recorded each step as **Accepted**, **Rejected**, or **Not Tested**, with comments on usability and failures. User stories, acceptance criteria, procedures, and tester/date records are documented in the [UAT worksheet](https://docs.google.com/spreadsheets/d/1SlSloTqU0w13SzuzLH4O_bRzMFwz0yGLuNq7IoscpOM/edit).
+
+### Results
+
+| User story | Accepted | Rejected | Not Tested |
+| --- | ---: | ---: | ---: |
+| Create account and join a family room | 40 | 0 | 2 |
+| Publish an update | 17 | 3 | 10 |
+| Browse, understand, and learn to use family posts | 31 | 0 | 32 |
+| Converse with family | 20 | 1 | 33 |
+| Daily Digest | 10 | 1 | 16 |
+| Family memory search | 9 | 0 | 18 |
+| **Total** | **127** | **5** | **111** |
+
+- **Executed-step acceptance rate:** 127/132 = **96.2%**
+- **Execution coverage:** 132/243 = **54.3%**
+
+Counts represent test steps across three testers.
+
+### Findings and Changes
+
+| Finding | Change | Evidence / status |
+| --- | --- | --- |
+| Voice previews were slow; invitation-code and password feedback were unclear. | Cached voice samples, cancelled stale playback, normalized invitation codes, and added specific inline errors. | [#72](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/72), merged |
+| Family-tree controls overlapped or were difficult to use. | Kept continuation controls visible, introduced contextual family additions, and preserved the viewport. | [#71](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/71), merged |
+| Feed restoration was slow and comment inputs were obscured. | Restored cached feed position, kept inputs above the keyboard, and preserved failed-send drafts. | [#73](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/73), merged |
+| Audio stopping and rerecording were unclear. | Added visible cancel/stop controls and explicit recording start. | [#73](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/73), merged |
+| Tutorial controls were difficult to find or test. | Verified close/reopen behavior; fresh tutorial state is required for retesting. | Retesting is required. |
+| Photo uploads failed intermittently. | Requires reproduction under the reported device and network conditions. | Under Examination |
+| Digest settings and scheduled execution could not be fully tested. | Clarify room-owner prerequisites and prepare a Digest within the test session. | Retesting is required. |
+
+### Follow-up
+
+Retest rejected and untested steps on the updated build, prioritizing photo uploads, tutorial discoverability, recording controls, and Digest access. Verify keyboard layout, microphone input, and speech playback on physical devices. Record retest outcomes separately while retaining the initial UAT results.
