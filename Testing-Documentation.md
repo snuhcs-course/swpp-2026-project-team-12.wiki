@@ -79,7 +79,7 @@ The current suite is pinned to [`iteration-4-demo` at `f7d6039`](https://github.
 | Screen modes and guided help | `ScreenModesTest`, `test_ui_modes.mjs` and `test-ui-modes-browser.mjs` cover per-account mode, vertical feeds, caption expansion, calendar and assistant navigation, and guide replay. Existing account, feed, assistant, Digest, daily-question and memory fixtures now exercise the new navigation. |
 | Android push | `test_notifications.py` covers authenticated registration, delivery recipients, transaction rollback, binding and membership changes, retries, and 20:00 KST reminder deduplication and cancellation after answering. `PushNotificationTest` and the updated `DailyQuestionTest` check notification display, duplicate/stale event guards and exact-question navigation. |
 | Family tree and labels | Django tests cover a ten-child cap for both parents, atomic rollback and viewer-relative labels across APIs. Android JVM and UI tests plus web module and browser tests cover contextual additions, stable layout, routed connectors and visible continuation controls. |
-| Composer and speech | `PostComposerTest` and `PhotoSelectionTest` check additive camera/gallery selection within the photo quota. `PostVoiceInputTest`, `test_voice_replies.py` and `test-he-browser.mjs` cover reviewed transcription insertion, room authorization, recoverable failures and stale response handling. The image migration test now restores the full migration state before testing later code. |
+| Composer and speech | `PostComposerTest` and `PhotoSelectionTest` check additive camera/gallery selection within the photo quota. `PostVoiceInputTest`, `test_voice_replies.py` and `test-he-browser.mjs` cover reviewed transcription insertion, room authorization, recoverable failures and stale response handling. The image migration test now derives its historical model registry from the migrations actually applied. |
 | Account setup | `test_uat_account_feedback.py`, `UatAccountFeedbackTest`, `test_uat_account.mjs` and `test-uat-account-browser.mjs` cover field-specific password errors, invitation entry and voice-preview cache/cancellation. |
 | Post interactions | `UatPostInteractionsTest`, updated Android regressions and `test-uat-post-browser.mjs` cover cached feed restoration on Android, keyboard-safe comments and retained drafts, cancel/stop audio, and explicit recording and rerecording. `ErrorRecoveryTest` covers actionable failure and retry controls. |
 
@@ -88,7 +88,7 @@ The current suite is pinned to [`iteration-4-demo` at `f7d6039`](https://github.
 - Backend tests assert service results, database constraints, HTTP status/payload contracts, authentication and room isolation, upload cleanup, migration compatibility, cache/retry behavior, and worker lifecycle/concurrency. Offline tests mock OpenAI, Graphiti, STT, TTS and FCM boundaries. Set `MOCK_AI_TESTS=1`, `LIVE_GRAPHITI_TESTS=0`, and empty speech/AI provider API keys.
 - Django tests use a test database, temporary media, and generated or bundled fixtures. `conftest.py` clears `DJANGO_DB_PATH` and `DJANGO_MEDIA_ROOT` before root pytest setup so a manually seeded testbed database is not selected.
 - Most Android UI tests use a mock HTTP server and generated/bundled media. `ApiRoundTripTest` needs a running Django server and leaves test accounts, a room, and a post in that server's database; use an isolated test database/media directory. `MemoryDemoLiveTest` is an explicitly enabled demo test and is skipped in the normal CI suite. The posting-animation test also skips when system animators are disabled.
-- `PhoneNotificationPreviewTest` requires `phonePreview=true` on a selected device. `PushNotificationTest` can save examples with `pushScreenshots=true`. These verify Android display and navigation. Live FCM delivery requires a configured Firebase project and device.
+- `PhoneNotificationPreviewTest` requires `phonePreview=true` on a selected device. `PushNotificationTest` can save examples with `pushScreenshots=true`. These previews exercise Android notification display. Live FCM delivery requires a configured Firebase project and device.
 - `.coveragerc` enables branch coverage for `backend/apps` and `backend/integrations` and excludes migrations. Web Python tests execute in the same suite, but `web` and `backend/configs` are outside that coverage denominator. Test databases, generated media, caches, and test/coverage reports are excluded from Git.
 - `testbed/tests/` tests the evaluation harness separately with `python -m pytest testbed`; its configuration disables pytest-django. Live AI quality and family-memory retrieval are evaluated separately in Section 4 and the MemoryQA testbed.
 
@@ -100,7 +100,7 @@ The existing project targets remain planning goals. The current workflow collect
 | --- | --- | --- |
 | Backend application code (`backend/apps`) | >=70% | Check application packages and report integration-package coverage alongside them. |
 | Family/Post core services and core API views | >=80% | Check the relevant files in the coverage report. |
-| Android code coverage | >=60% | Debug unit/device coverage is enabled in `client/app/build.gradle.kts`. The Iteration 4 record below contains test and build status. |
+| Android code coverage | >=60% | Use the debug unit and device coverage tasks below to assess this target. The Iteration 4 record contains test and build status. |
 | Required offline and Android regression tests | 100% pass | Record optional live-test skips separately; source counts and partial runs do not establish a full-suite pass. |
 
 #### Continuous integration
@@ -186,7 +186,20 @@ Report locations:
 
 ### Results
 
-#### Current inventory and verification (2026-11-06)
+#### Iteration 4 verification
+
+Root pytest collected 263 cases. The local missing-migration check reported **No changes detected**.
+
+| Scope | Observed result | Evidence |
+| --- | --- | --- |
+| Changed backend test modules | **53 passed, 0 failed, 1 skipped** across seven modules. The skip requires live voice-reply credentials. | Local offline run at `f7d6039` on 2026-11-20 with Python 3.12.14 and Django 5.2.18. |
+| Web JavaScript modules | **63 passed, 0 failed, 0 skipped** across nine files. The eight CI-listed files contributed 58 cases. | Local run at `f7d6039` on 2026-11-20 with Node 24.22.3. |
+| Backend, web modules and Android CI | **All four jobs succeeded**, including the API 34 emulator job. | The PR run tested `130de06`, whose Git tree matches `f7d6039`. [GitHub Actions run 44115384606](https://github.com/snuhcs-course/swpp-2026-project-team-12/actions/runs/44115384606) |
+| Screen-mode browser scenarios | **27 checks passed** in the assistant appearance follow-up. | Earlier Iteration 4 development run. [Screen mode verification notes](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/f7d6039d80d7fbf91e67f7ae3d1a737d3dc24c46/client/developer/frontend-screen-modes.md#assistant-appearance-follow-up) |
+
+The CI status covers its configured jobs. Live FCM delivery, physical-device checks, and the human UAT retests remain separate.
+
+#### Iteration 3 inventory and verification (historical, 2026-11-06)
 
 The suites at `ed296d4` contain **232 Python test methods** (217 backend, 11 AI-input tests, 4 web tests), **39 Android JVM tests**, and **115 Android instrumentation tests**, including optional tests. Execution results are reported separately below. The seven Node module files contain 54 tests.
 
@@ -198,7 +211,7 @@ The suites at `ed296d4` contain **232 Python test methods** (217 backend, 11 AI-
 | Android instrumentation | 2026-11-02 | **13 passed, 0 failed, 0 skipped** | Recorded run covers `DailyQuestionTest` only. Validation of all 115 tests at `ed296d4` remains pending. |
 | Backend coverage | 2026-11-06 | **94.52% line coverage; 88.83% branch coverage** | Fresh report from the completed pytest run: 1,830/1,936 lines and 485/546 branches across application/integration packages. The combined line/branch coverage score is 93.27%. |
 
-#### Backend execution and coverage details
+#### Iteration 3 backend execution and coverage details
 
 **Test configuration:** Python **3.11.17**, Django **5.2.17**, pytest **9.2.0**, pytest-django **4.14.0**, pytest-cov **7.1.0**, and coverage.py **7.17.2**. The missing-migration check (`makemigrations --check --dry-run`) passed with **No changes detected**.
 
@@ -227,11 +240,10 @@ The following component results use line coverage for the existing targets; bran
 
 The overall report includes both `backend/apps` and `backend/integrations`, with migrations excluded. Line coverage, branch coverage, and their combined score use different denominators. In particular, the terminal report's rounded **93%** is the combined score, not the line-coverage percentage.
 
-#### Coverage gaps and follow-up
+#### Iteration 3 coverage observations
 
-- **Android posting feedback:** Commit `da8f0ac` updates the animation regression test to poll and capture frames on the main thread instead of relying on a fixed delay. CI explicitly enables animations. This source change requires execution evidence before it can be reported as a passing regression.
-- **Coverage gaps:** The application and listed core service/API line targets passed. Lower-coverage files still include `backend/integrations/ai_workers/graphiti_client.py` (60.87% lines) and `backend/apps/searching/services.py` (66.67% lines); their uncovered paths remain follow-up work.
-- **Android validation:** Record complete JVM and instrumentation results for `ed296d4`, including device/API level and expected opt-in skips. The targeted 13-test result does not close the earlier full-suite failures.
+- **Android posting feedback:** Commit `da8f0ac` updated the regression to poll and capture animation frames on the main thread. The Iteration 3 record above covers only the listed targeted runs. Iteration 4 CI enables animations for the emulator suite.
+- **Coverage gaps:** The Iteration 3 application and listed core service/API line targets passed. Lower-coverage files in that run included `backend/integrations/ai_workers/graphiti_client.py` (60.87% lines) and `backend/apps/searching/services.py` (66.67% lines).
 
 #### Iteration 2 baseline (historical)
 
@@ -267,7 +279,7 @@ The four completed worksheets contain 40 heuristic ratings.
 These are evaluator–heuristic ratings, not counts of unique defects or task pass/fail results. A single rating may describe multiple problems, and several evaluators may report related problems.
 
 ### Findings and improvement actions
-Severity values below preserve the original ratings. Where findings are grouped, the highest associated rating is shown.
+The table preserves the original ratings and follow-up plan. Where findings are grouped, the highest associated rating is shown. See Verification and Limitations for the Iteration 4 regressions.
 | Heuristic | Reported findings | Severity | Improvement action / current status|
 | --- | --- | --- | --- |
 | Visibility of system status | Audio summaries did not clearly identify who performed each activity. Family-tree continuation and post creation controls were difficult to discover. | 2 | Make speaker/actor references explicit and improve action visibility. A labeled post-creation control is included in the HTML prototype; application verification is pending. |
@@ -282,9 +294,7 @@ Severity values below preserve the original ratings. Where findings are grouped,
 | Help and documentation | Reviewers requested instructions that could be reopened after onboarding. | 2 | The prototype adds Bot → Help, a six-step interactive tutorial, and an isolated practice post. Completion or dismissal restores the original content and reading position. |
 
 ### Verification and Limitations
-Automated browser checks confirmed the prototype’s guided scrolling, practice-comment flow, listening preview, calendar access, help replay, and restoration of the original post, comments, and reading position. Practice comments remain separate from ordinary comments.
-
-These checks verify prototype behavior. They do not establish that the reported issues are resolved in the deployed Android or web application. Backend latency, real speech recognition, and production AI/audio behavior were not evaluated through this prototype.
+Prototype checks confirmed guided scrolling, practice comments, listening, calendar access, help replay and restoration of the original reading position. Iteration 4 adds application regressions for screen modes, mixed camera/gallery attachments, reviewed voice captions, family-tree controls and error recovery. Section 2 records the automated coverage and execution evidence.
 
 The peer feedback is a heuristic review, not evidence of completed older-adult UAT. No post-change peer ratings or before/after usability measurements are available yet. Final closure requires application-level verification and a follow-up review.
 

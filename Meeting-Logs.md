@@ -517,3 +517,149 @@ That is, Junha should fix the starting point of our project.
 
 - Aim to collect the updated AI module testing results by **November 5**.
 - Carry the remaining UI improvements, prompt evaluation, and retrieval investigation into **Iteration 4** planning.
+
+### November 6, 2026 — Iteration 3 Closeout and UAT Planning
+
+**Meeting slot:** 21:00–22:00 KST\
+**Team:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
+
+#### Key discussion
+
+- Reviewed separate feed mockups for standard and older-adult use. The older-adult design emphasized reading and listening to posts, replying, and sharing updates. The team also discussed making dates easier to scan and reconsidering how much space the assistant should occupy.
+- Investigated why Post Q&A dropped relevant evidence even when retrieval found it. The shared five-item limit favored extracted facts over post descriptions stored as episodes. The team compared separate limits for facts and episodes, and found that an additional relevance-ranking call improved results at the cost of extra latency.
+- Planned to start user acceptance testing (UAT) with interviews about older adults' app habits, how they learn unfamiliar apps, and when they need help. Use that feedback to refine the interface before testing the main tasks in a family setting.
+- Consolidated the heuristic evaluation, unit and integration testing, and AI module results for the Iteration 3 submission.
+
+#### Action items
+
+- **Jeongah:** Record heuristic evaluation feedback and share the two feed mockups for review.
+- **Jangha:** Update unit and integration test results and run the AI module evaluations.
+- **Junha:** Complete the Post Q&A and family-memory comparisons and draft the interview guide.
+- **Daehyeop:** Compare evidence-selection settings and assemble the Iteration 3 submission.
+- **Junha, Jangha, Jeongah:** Collect initial interview feedback for Iteration 4.
+
+## Iteration 4
+
+### November 9, 2026 — Older-Adult Mode and Onboarding
+
+**Meeting slot:** 17:00–17:30 KST\
+**Team:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
+
+#### Key decisions
+
+- Use the interviews to guide a simpler older-adult mode with large, visible controls for reading, posting, and replying. Make writing an update the primary feed action and keep Daily Digest and memory search available through the assistant.
+- Design onboarding around family-assisted account setup and room entry. Introduce the main actions on first entry to a family room and show users where they can reopen guided help.
+- Break help into short, task-specific guides so users can learn additional features when they need them.
+
+#### Implementation notes
+
+- The standard and older-adult screen modes were merged into the new Iteration 4 branch. Guided help was available through the assistant, and the team identified gaps in coverage for writing posts and answering the Daily Question.
+
+#### Action items
+
+- **Jeongah:** Finalize the first screen-mode changes for the Iteration 4 branch.
+- **Junha:** Extend guided help to cover writing a post and answering the Daily Question.
+- **Team:** Try the older-adult mode and review whether first-time users can find the main actions and reopen help.
+
+### November 11, 2026 — Guided Posting and Reply Practice
+
+**Meeting slot:** 17:00–17:30 KST\
+**Team:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
+
+#### Key discussion
+
+- Compared broad screen highlights with smaller cues placed beside the active control. Keep instructions short and make the current action clear on a small screen.
+- Prioritize guided practice for opening a family post, replying, and writing an update. Use the actual app screens so users can practice the controls they will encounter again.
+
+#### Implementation notes
+
+- Merged the guided posting and reply changes. The Android guide can narrate steps using the user's selected voice and offer reply practice on the first family post.
+
+#### Action items
+
+- **Jangha:** Draft the revised user stories and acceptance criteria for review.
+- **Team:** Check that the tutorial cues are easy to follow and that the UAT instructions match the updated posting and reply flows.
+
+### November 13, 2026 — Acceptance Criteria and UAT Preparation
+
+**Meeting slot:** 21:00–22:00 KST\
+**Team:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
+
+#### Key decisions
+
+- Keep six UAT user stories. Include guided help in the story about browsing and understanding family posts.
+- Organize the 81 test steps by requirement, with dependent steps in execution order. Match the wording to the actual button labels and use standard mode for the classroom walkthrough.
+- Keep the main walkthrough practical for a single device. Reuse the heuristic evaluation data where it fits and add fixtures for cases such as text-only posts, posts with several photos, and posts around the Digest cutoff.
+- Check offline posting feedback and verify that the camera-permission instructions match what the app does.
+
+#### Action items
+
+- **Jangha:** Finalize the acceptance criteria, test steps, and fixture requirements.
+- **Junha:** Review the guided-help and camera steps against the current app.
+- **Daehyeop:** Submit the UAT worksheet after the team review.
+
+### November 16, 2026 — Initial UAT and Android Notifications
+
+**Meeting slot:** 17:00–17:30 KST\
+**Team:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
+
+#### Key discussion
+
+- Reviewed the initial classroom UAT findings, including how invitation codes handle letter case and how users add relatives from the family tree. The walkthrough reused the earlier heuristic evaluation setup.
+- Early use by older adults showed that participants needed time to learn the app and that some rarely returned to it. The team prioritized notifications for family activity and unanswered Daily Questions, with follow-up needed to see whether they encouraged return visits.
+
+#### Implementation notes
+
+- The team verified access after moving the deployment to the course-provided server.
+- Shared an updated Android build with push notifications. Physical-device checks were needed because emulator notification behavior differed.
+
+#### Action items
+
+- **Daehyeop:** Check notification delivery on a physical Android device and keep the test deployment available.
+- **Junha, Jeongah:** Consolidate observations from the classroom walkthrough and follow up with older-adult participants.
+- **Jangha:** Check the UAT worksheet against the build and identify steps that need clearer instructions or preloaded data.
+
+### November 18, 2026 — UAT Follow-up and TA Review
+
+**Meeting slot:** 17:00–17:30 KST\
+**Team:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
+
+#### Key discussion
+
+- Turn heuristic evaluation and UAT feedback into fixes for family-tree navigation and relationship labels, invitation-code and password feedback, and post interaction. Keep follow-up test outcomes separate from the initial results.
+- Revise a copy of the UAT worksheet, verify the packet and fixtures, and check whether running the tutorial first would make the setup easier. Flag cases that need two devices and prepare for the next classroom session on **November 23**.
+- Prepare the Iteration 4 TA review around the interface changes, server migration, UAT findings, and remaining work. Review Android alpha distribution and response-time checks.
+
+#### Implementation notes
+
+- Merged the heuristic evaluation and UAT changes in PRs **#71–#73**, including visible family-tree controls, clearer account feedback, comment inputs that remain accessible above the keyboard, and explicit voice recording and playback controls.
+- Testers reported intermittent photo upload failures. The team still needed a consistent reproduction before identifying the cause.
+
+#### Action items
+
+- **Jeongah:** Consolidate UAT feedback and record the TA review notes.
+- **Junha:** Address the app issues raised in UAT and follow up on older-adult feedback.
+- **Jangha:** Update the UAT procedures and fixtures and prepare the TA review slides.
+- **Daehyeop:** Integrate the usability fixes, resolve CI failures, and check the test deployment.
+
+### November 20, 2026 — Iteration 4 Submission and Alpha Release Preparation
+
+**Meeting slot:** 21:00–22:00 KST\
+**Team:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
+
+#### Key discussion
+
+- Consolidate the Iteration 4 submission, including heuristic evaluation follow-up, initial UAT results, pending retests, and recent regression coverage. Collect each member's AI collaboration notes and update the project schedule.
+- Continue investigating temporal errors in family-memory search. Compare the date a post was shared with the date its event occurred, using cases where the two dates differ.
+- Prepare the Android alpha build for ONE store review by **November 22**. The team discussed comparing the current older-adult mode with a simpler version that gives the main actions more prominence.
+
+#### Action items
+
+- **Junha, Jangha:** Check the UAT and testing write-up and supply the latest evaluation results.
+- **Daehyeop:** Add the Iteration 4 regression coverage, assemble the submission, and continue investigating the remaining memory-search failures.
+- **Team:** Complete the AI collaboration and schedule entries, review the Android alpha build, and plan the older-adult interface comparison.
+
+#### Next check-ins
+
+- Prepare the Android review submission over the weekend.
+- Rerun pending acceptance checks for photo uploads, tutorial access, recording controls, and Daily Digest access on the updated build.
