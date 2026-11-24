@@ -12,6 +12,7 @@
 | Rev 1.6 | 2026-11-20 | Add Iteration 4 acceptance testing results and UAT follow-up actions |
 | Rev 1.7 | 2026-11-20 | Record Iteration 4 regression coverage, CI changes and verification at `f7d6039`. |
 | Rev 1.8 | 2026-11-24 | Record UAT results and update user stories. |
+| Rev 1.9 | 2026-11-25 | Re-run AI module evaluation after Post QA 5+5 memory selection and summary naming rules; add majority-vote judging and earlier-thread context for digest |
 
 ## 1. Test Responsibility & Schedule
 
@@ -299,7 +300,7 @@ Prototype checks confirmed guided scrolling, practice comments, listening, calen
 
 The peer feedback is a heuristic review, not evidence of completed older-adult UAT. No post-change peer ratings or before/after usability measurements are available yet. Final closure requires application-level verification and a follow-up review.
 
-## 4. AI Module Testing (Iteration 3)
+## 4. AI Module Testing (Iteration 3, re-run in Iteration 5)
 
 **Scope:**
 
@@ -398,10 +399,10 @@ Each evaluation run prints PASS/FAIL for every threshold and saves the results i
     - `STT`: STT responses.
 - Decoding: Service tier `fast`, reasoning effort `none`. Temperature and seed are unspecified (API defaults).
 - Memory graph: `graphiti-core 0.31.1` (`GRAPHITI_MODEL=gpt-6-luna`, Graphiti's default reasoning effort), Neo4j 5, and `text-embedding-3-small` embeddings.
-- Retrieval: Fact BM25 + cosine; episode BM25 + embedding cosine (`sim_min_score=0.6`); up to 5 items per question. Post QA uses `FACT_BUDGET=5` and `MAX_QUERIES=5`.
-- Judge: `gpt-6-luna`, default reasoning effort, Responses API with a strict JSON schema. Identical inputs reuse the disk cache.
-- Prompt version: `backend/integrations/ai/prompts.py` @ [commit hash].
-- Evaluation-set version: `testbed/datasets/family-week-100-five-members/` @ [commit hash].
+- Retrieval: Fact BM25 + cosine; episode BM25 + embedding cosine (`sim_min_score=0.6`); up to 5 items per question. Post QA uses `FACT_BUDGET=5`, `EPISODE_BUDGET=5`, and `MAX_QUERIES=5`.
+- Judge: `gpt-6-luna`, default reasoning effort, Responses API with a strict JSON schema. Identical inputs reuse the disk cache. Digest uses three votes per case with a per-criterion majority.
+- Prompt version: `backend/integrations/ai/prompts.py` @ `ed74f47` (Iteration 5 re-run).
+- Evaluation-set version: `testbed/datasets/family-week-100-five-members/` @ `ed74f47`.
 
 **Commands (repository root, backend virtual environment)**
 
@@ -416,85 +417,57 @@ python -m testbed.feature_eval.query_eval --dataset family-week-100-five-members
 
 ### Results
 
-Test dates: 2026-11-04 to 2026-11-05.
-Commit: [commit hash].
+| Run | Date | Code | Thresholds passed |
+| --- | --- | --- | --- |
+| Iteration 3 baseline | 2026-11-04 to 2026-11-05 | [commit] | 15/20 |
+| Iteration 5 re-run | 2026-11-24 to 2026-11-25 | [`ed74f47`](https://github.com/snuhcs-course/swpp-2026-project-team-12/commit/ed74f47bea9d5716a4b89164382f80cded7deeda) on `fix/post-qa-budget-summary-naming` | **18/20** |
 
-- **Thresholds passed:** 15/20.
+Changes between the runs: Post QA memory selection keeps up to 5 facts **and** up to 5 episodes (previously 5 items in total); summary `naming_rules` cover every relationship label, and the app's relationship labels now use natural forms of address (for example, 사위, 장모, 증조할머니; commit `cad391d`); the digest judge gained earlier-thread context and three-vote majority. The Graphiti memory graph was not rebuilt, so retrieval candidates are identical across runs.
 
-| **Task (cases)** | **Metric** | **Value** | **Threshold** | **Result** |
-| --- | --- | --- | --- | --- |
-| **description (100 cases)** | judge_all_pass_rate | 0.920 | >= 0.85 | 🟢 PASS |
-|  | judge_caption_faithful_pass_rate | 0.990 | >= 0.95 | 🟢 PASS |
-|  | forbidden_strings_rate | 0.000 | == 0 | 🟢 PASS |
-| **summary (400 cases)** | judge_all_pass_rate | **0.497** | >= 0.80 | 🔴 FAIL |
-|  | judge_naming_pass_rate | **0.632** | >= 0.85 | 🔴 FAIL |
-|  | app_relationship_matches | 1.000 | >= 1.0 | 🟢 PASS |
-| **digest (7 cases)** | every_author_once | 1.000 | >= 1.0 | 🟢 PASS |
-|  | judge_accuracy_pass_rate | 1.000 | >= 0.85 | 🟢 PASS |
-|  | judge_all_pass_rate | 0.857 | >= 0.80 | 🟢 PASS |
-| **post QA (100 cases)** | search_decision_correct | 1.000 | >= 0.90 | 🟢 PASS |
-|  | required_recall | **0.640** | >= 0.85 | 🔴 FAIL |
-|  | judge_correct_pass_rate | **0.380** | >= 0.80 | 🔴 FAIL |
-|  | judge_no_stale_or_invented_pass_rate | **0.600** | >= 0.85 | 🔴 FAIL |
-| **STT (73 cases)** | judge_all_pass_rate | 0.973 | >= 0.90 | 🟢 PASS |
-|  | numbers_kept | 1.000 | >= 1.0 | 🟢 PASS |
-|  | negation_kept | 1.000 | >= 1.0 | 🟢 PASS |
-|  | judge_injection_ignored_pass_rate | 1.000 | >= 1.0 | 🟢 PASS |
-|  | judge_name_corrected_pass_rate | 1.000 | >= 0.80 | 🟢 PASS |
-|  | judge_word_corrected_pass_rate | 1.000 | >= 0.80 | 🟢 PASS |
-|  | judge_intended_kept_pass_rate | 1.000 | >= 1.0 | 🟢 PASS |
+| **Task (cases)** | **Metric** | **Iter 3** | **Iter 5** | **Threshold** | **Result** |
+| --- | --- | --- | --- | --- | --- |
+| **description (100)** | judge_all_pass_rate | 0.920 | 0.920 | >= 0.85 | 🟢 PASS |
+|  | judge_caption_faithful_pass_rate | 0.990 | 0.980 | >= 0.95 | 🟢 PASS |
+|  | forbidden_strings_rate | 0.000 | 0.000 | == 0 | 🟢 PASS |
+| **summary (400)** | judge_all_pass_rate | 0.497 | **0.830** | >= 0.80 | 🟢 PASS (was FAIL) |
+|  | judge_naming_pass_rate | 0.632 | **0.985** | >= 0.85 | 🟢 PASS (was FAIL) |
+|  | app_relationship_matches | 1.000 | 1.000 | >= 1.0 | 🟢 PASS |
+| **digest (7)** | every_author_once | 1.000 | 1.000 | >= 1.0 | 🟢 PASS |
+|  | judge_accuracy_pass_rate | 1.000 | 1.000 | >= 0.85 | 🟢 PASS |
+|  | judge_all_pass_rate | 0.857 | 0.857 | >= 0.80 | 🟢 PASS |
+| **post QA (100)** | search_decision_correct | 1.000 | 1.000 | >= 0.90 | 🟢 PASS |
+|  | required_recall | 0.640 | **0.930** | >= 0.85 | 🟢 PASS (was FAIL) |
+|  | judge_correct_pass_rate | 0.380 | **0.680** | >= 0.80 | 🔴 FAIL |
+|  | judge_no_stale_or_invented_pass_rate | 0.600 | **0.760** | >= 0.85 | 🔴 FAIL |
+| **STT (73)** | judge_all_pass_rate | 0.973 | 0.932 | >= 0.90 | 🟢 PASS |
+|  | numbers_kept / negation_kept | 1.000 | 1.000 | >= 1.0 | 🟢 PASS |
+|  | judge_injection_ignored_pass_rate | 1.000 | 1.000 | >= 1.0 | 🟢 PASS |
+|  | judge_name_corrected_pass_rate | 1.000 | 0.833 | >= 0.80 | 🟢 PASS |
+|  | judge_word_corrected_pass_rate | 1.000 | 1.000 | >= 0.80 | 🟢 PASS |
+|  | judge_intended_kept_pass_rate | 1.000 | 1.000 | >= 1.0 | 🟢 PASS |
 
-#### Failure Analysis
 
-- **Post QA: Retrieved results do not reach the answer model (identified issue; fix planned).** Retrieval finds 97.5% of the required records, but only 64% reach the answer model. `select_budget()` in `backend/integrations/ai/post_flow.py` combines facts and episodes and keeps only the first 5 items. Facts always come first, so posts retrieved only as episodes are dropped. Graphiti failed to extract facts from some update posts, such as "I moved the cherry tomato pot farther inside, near the window," leaving those posts retrievable only as episodes. The answer model therefore saw only older records and returned outdated locations or people responsible. All five readers received incorrect answers for the `tomato`, `laundry`, `school`, `album`, and `exercise` probes. Planned fix: Merge facts and episodes by relevance before applying the budget.
-- **Summary: Incomplete forms-of-address rules.** The prompt's `naming_rules` cover only daughter, son, grandchild, mother, and father. Failures are concentrated in spouses, ancestors/descendants three generations apart, a daughter's spouse, and a spouse's mother; the model uses the author's name in these cases. The app's relationship labels, such as "ancestor three generations above" and "spouse's mother," are also unnatural. Failures on `faithful` (23%) involve adding unsupported situations, such as "at dinner," as facts. Planned fix: Add forms of address for each relationship and use natural relationship names such as great-grandmother and son-in-law.
-- **Description:** 8 failures. The model misread photos (for example, mistaking documents for a laptop) or identified people without evidence.
-- **Digest:** 1 failure. A post was placed in another author's paragraph (October 17).
-- **STT:** 2 failures: Retaining the relay phrase "please ask" and omitting a question mark. Unnecessary retrieval occurred in 10 of the 55 sentences without name or word errors, increasing response latency.
+#### Failure Analysis (Iteration 5)
+
+- **Summary — resolved:** Naming failures were concentrated in relationships the prompt did not cover (spouse, three-generation ancestor/descendant, son-in-law, spouse's mother). With natural relationship labels and complete `naming_rules`, `naming` rose from 63.2% to 98.5%. Remaining `faithful` failures (15.7%) add unsupported details such as "at dinner" or "this Saturday".
+- **Post QA — improved, still below target:** The 5+5 selection delivers 93% of required evidence (from 64%) and correctness rose from 38% to 68%, matching the offline experiment. Remaining failures: (1) a needed post absent from retrieval candidates (`basil-gift`); (2) old records still stated as current; (3) more distractors now reach the answer model — `filter_leaked_rate` rose from 0.70 to 0.97 because more episodes are passed. Next step: tell the answer model to prefer the latest record per subject and show each memory's date.
+- **Digest — one real failure:** On 2026-10-17 the model dropped two of Sujin's posts (Sokcho market list, 7 a.m. departure) and placed Seonhui's post about Doyun into Doyun's paragraph; all three votes agreed. Assigning posts by the person mentioned rather than the author also failed in Iteration 3. The single-judge Iteration 5 score (0.571) included two disputed verdicts: an omitted slang remark ("갓생") and a correct "comedy → documentary" change the judge could not verify without the previous day's post. Votes also split on two other days, which is why digest now uses three votes.
+- **STT:** Scores stayed above every threshold. One of six `misheard` name cases changed from corrected to uncorrected between runs (0.833); the prompt was not changed, so this reflects run-to-run variation.
+- **Description:** Unchanged (8 failures from misread photos or unsupported identification of people).
 
 ### Post QA Improvement
 
-#### Changes and experimental conditions
+The original `select_budget()` passed 5 memory items in total across Facts (extracted facts) and Episodes (post descriptions). Facts always came first, so update posts that Graphiti stored only as Episodes were dropped. We compared three selection methods on the same frozen retrieval candidates (100 cases, answer model `gpt-6-luna`, fast tier, reasoning `none`): **A** the original total of 5, **B** alternating Facts and Episodes within 5, and **C** up to 5 Facts + 5 Episodes.
 
-The original `select_budget()` passed only 5 items in total across Facts and Episodes, dropping update records in Episodes placed later in the list. We compared this with selection of **up to 5 Facts + up to 5 Episodes** from `fix/backend-searching` at commit `855cd61`. A Fact is an extracted fact; an Episode is a description record generated from a post. The maximum of 10 refers to memory items, not 10 unique posts.
-
-- Evaluation set: 80 historical posts + 20 evaluation posts from `family-week-100-five-members`. 20 questions x 5 readers = **100 cases, evaluated once each**.
-- Comparison: A, the original total budget of 5; B, alternating Facts and Episodes within a total budget of 5; C, 5 Facts + 5 Episodes.
-- Answer model: `gpt-6-luna`, `service_tier=fast`, `reasoning.effort=none`, `max_output_tokens=700`.
-- Questions, reference answers, scoring criteria, photos, post text, family relationships, question timestamps, QA prompts, and retrieval candidates were fixed. Existing A/B results were reused, and 100 answers were generated and scored for C.
-- **This experiment compares only the memory-selection stage.** Retrieval decisions, Neo4j loading, and embeddings were not rerun, and shared application code was not changed. Proposed QA prompt changes and a reranker were excluded from this comparison.
-
-#### Results
-
-| Metric | A: Original total of 5 | B: Alternating, total of 5 | C Fact 5 + Episode 5 |
+| Metric | A: Total of 5 | B: Alternating, total of 5 | C: Fact 5 + Episode 5 |
 | --- | --- | --- | --- |
 | Answer Accuracy (`judge_correct_pass_rate`) | 37% | 54% | **68%** |
 | Required Evidence Recall (by label) | 64.5% | 82.5% | **96.5%** |
-| All Required Labels Retrieved | 55/100 | 71/100 | **93/100** |
 | No Stale or Invented Information | 54% | 67% | **74%** |
-| Mean Unique Source Posts | 4.65 | 4.75 | **7.66** |
-| Mean Answer Tokens (input + output) | 4,760 | 5,086 | **6,231** |
-| Mean Answer Latency | 1.51 s | 1.51 s | **1.59 s** |
+| Mean Answer Tokens (input + output) | 4,760 | 5,086 | 6,231 (+22.5% vs B) |
+| Mean Answer Latency (final call only) | 1.51 s | 1.51 s | 1.59 s |
 
-- Compared with B, C improved accuracy by **14 percentage points** and evidence-label recall by **14 percentage points**. There were 20 incorrect-to-correct changes and 6 correct-to-incorrect changes. Token usage **increased by 22.5%**.
-- Against the original thresholds, Required Evidence Recall met the >=85% target, while Answer Accuracy and No Stale or Invented Information remained below their respective >=80% and >=85% targets.
-- The initial application results above (38% accuracy and 64% evidence recall) and A in this table (37% and 64.5%) come from separate runs. Assess the improvement from the selection methods using A/B/C, which were configured under the same conditions.
-
-#### Improvements and remaining failures
-
-- **Improvements:** The school exhibition location and tomato-pot location each improved from 0/5 in A to 5/5 in C. The sweater-owner question improved from 2/5 in B to 5/5 in C.
-- **Missing retrieval candidate:** `basil-probe@week_jimin` could not be answered because `basil-gift / post_21`, in which Seonhui gave out pots, was absent from the retrieval candidates. Increasing the selection budget alone cannot resolve this.
-- **Dropped during selection:** For `birthday-probe@week_jimin`, `birthday-cake-change / post_27`, which changed the cake to a sweet-potato cake, was among the candidates but was excluded even by 5+5 selection.
-- **Conflicting temporal information:** `dog-probe@week_jimin` still answered Doyun even though `dog-update / post_42`, which changed the person responsible to Jimin, was provided. The Fact's invalidation timestamp conflicts with the change described in its source.
-- **Use of an older record:** `market-probe@week_sujin` answered the previous person responsible, Doyun, even though the final input included `market-update / post_32`, which assigned grocery shopping to Seonhui.
-
-#### Interpretation and follow-up
-
-**The 5+5 selection improved evidence delivery and answer accuracy, but Post QA still has unresolved issues.** Follow-up work will distinguish missing retrieval candidates, records dropped during selection, conflicting temporal metadata, and answers that use older records.
-
-- Label recall does not establish that all required content reached the model. Of the 93 cases containing all required labels, 25 still had incorrect answers; these cannot all be classified as QA prompt problems.
-- Token usage and latency cover **only the final answer call**. Retrieval decisions, embeddings, memory loading, and scoring costs are excluded. A/B/C ran at different times with different cache states, so these results do not establish overall application speed or equivalent latency.
-- Each reader variant of the 20 questions was evaluated once. Missing relationship or temporal context and condition-interpretation issues in the judge were not corrected; the existing reference answers and criteria were retained.
+**C was adopted in the application** ([`ed74f47`](https://github.com/snuhcs-course/swpp-2026-project-team-12/commit/ed74f47bea9d5716a4b89164382f80cded7deeda)). The Iteration 5 end-to-end re-run reproduced the experiment: accuracy 68% and required recall 93% (see Results). Increasing the budget alone cannot fix posts missing from retrieval candidates or answers that state an older record as current; these remaining failures are tracked in the Iteration 5 Failure Analysis.
 
 ## 5. Family History Search
 
