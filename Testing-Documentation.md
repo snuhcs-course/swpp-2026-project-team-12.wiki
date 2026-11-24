@@ -647,8 +647,7 @@ UAT covered six user stories and 81 (updated to 71 in UAT-2) test steps. Three t
   3. Switch rooms and check that the previous result is gone.
   4. On the elderly screen, ask by voice.
 
-### Results (UAT-1)
-
+### Results - Cycle 1
 | Tester | Device | Test date |
 |---|---|---|
 | Tester 1 | Galaxy S25 | 2026-11-16 |
@@ -726,3 +725,43 @@ A story passes only if no tester rejected any of its steps.
 | Tutorial controls were difficult to find or test. | Added a header **도움말** that replays the current tab's guide; the next cue appears only after narration ends; cycle 2 runs the tutorial from a fresh state. | [#75](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/75), [#78](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/78); retesting is required |
 | Photo uploads failed intermittently. | Moved posting to the background with upload progress and restored rejected drafts; the root cause still needs reproduction on the reported device and network. | [#74](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/74), merged; under examination |
 | Digest settings and scheduled execution could not be fully tested. | Run the time setting as the room owner; ship a test-day script and data so a digest is ready during the session; drop steps that need the 21:00 cutoff. | Retesting is required |
+
+### Results — Cycle 2
+
+| Tester | Device | Test date |
+|---|---|---|
+| Tester 1 | Galaxy S22 | 2026-11-23 |
+| Tester 2 | Galaxy S22 | — (overall comment only; no steps recorded) |
+
+Counts are Accepted / Rejected / Not Tested for the 71 cycle 2 steps, from Tester 1.
+
+| User story | Steps | Accepted | Rejected | Not Tested | Result |
+|---|---|---|---|---|---|
+| US1. Create account & join family room | 10 | 1 | 0 | 9 | **Pass** (partially tested) |
+| US2. Publish an update | 10 | 10 | 0 | 0 | **Pass** |
+| US3. Browse, understand and learn to use family posts | 17 | 8 | 0 | 9 | **Pass** (partially tested) |
+| US4. Converse with family | 18 | 9 | 0 | 9 | **Pass** (partially tested) |
+| US5. Daily Digest | 5 | 4 | 0 | 1 | **Pass** |
+| US6. Family memory search | 11 | 4 | 0 | 7 | **Pass** (partially tested) |
+| **Total** | **71** | **36** | **0** | **35** | |
+
+No step was rejected in cycle 2.
+
+All cycle 1 failures passed on retest:
+- **US2:** photo upload, 3 photos and camera, all accepted.
+- **US4:** the '다시 말하기' / voice reply review step was accepted.
+- **US5:** the digest time setting and the day story were accepted.
+
+Coverage gaps:
+- The 14 steps for the elderly screen (US3 tutorial and listening, US4 in-card reply, US6 voice and example questions) were not run in this session.
+- Most US1 account steps were skipped because the accounts from cycle 1 already existed.
+
+#### Deviations and comments (all on accepted steps)
+
+| Story | Comment | Follow-up |
+|---|---|---|
+| US2 | Leaving the composer should offer to save a draft, not only discard it. | Drafts are kept on the device; the leave dialog offers **임시 저장** ([#76](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/76)). |
+| US3 | Leaving or closing a question sheet loses the question and answer (satisfaction 3/5). | Earlier questions to Todak are saved per post on the device and shown behind one toggle ([#76](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/76)). |
+| US4 | The recognized speech and the prepared comment should be more clearly distinguished. | Open. |
+| US5 | Back from a photo's post returns to the calendar instead of the day story (4/5). | Back now returns to the day story ([#76](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/76)). |
+| US6 | Past memory questions should be kept; voice questions would help. | Past searches are saved on the device behind a toggle ([#76](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/76)). Voice questions exist on the elderly screen (**말로 물어보기**, [#75](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/75)) but were not tested. |
