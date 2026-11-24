@@ -20,7 +20,6 @@
 | --- | --- | --- |
 | Rev 1.0 | 2026-10-06 | Initial Iteration 1 design. |
 | Rev 1.1 | 2026-10-22 | Reconciled the Iteration 2 architecture and code: personal accounts and profile changes, canonical family membership, text-only/multi-photo posts, gallery selection and bounded image loading, sequential publication feedback, feed refresh, updated UI, direct post summaries, family-scoped memory construction/retrieval, and current API/data models. Added diagrams, runtime dependencies, explicit limitations and two current pattern examples. |
-
 | Rev 1.2 | 2026-11-06 | Reconciled Iteration 3: Android photo-letter UI/assistant, desktop web, multiple family rooms, versioned family trees, JSON images, post QA, cited memories, daily questions, account TTS voices, author-grouped Digests, persistent search workers, episode retrieval and Nginx deployment. |
 | Rev 1.3 | 2026-11-20 | Updated for Iteration 4: screen modes and guided help, Android push delivery, voice post composition, additive photo selection, family-tree layout and kinship, and account and post interaction fixes. |
 
