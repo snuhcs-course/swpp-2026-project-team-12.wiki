@@ -11,6 +11,7 @@
 | Rev 1.5 | 2026-11-06 | Add Family History Search comparison across history sizes, evaluation metrics, failure cases, and interpretation limits |
 | Rev 1.6 | 2026-11-20 | Add Iteration 4 acceptance testing results and UAT follow-up actions |
 | Rev 1.7 | 2026-11-20 | Record Iteration 4 regression coverage, CI changes and verification at `f7d6039`. |
+| Rev 1.8 | 2026-11-24 | Record UAT results and update user stories. |
 
 ## 1. Test Responsibility & Schedule
 
@@ -543,37 +544,185 @@ Evidence Recall measures whether the retrieved post IDs include a sufficient com
 
 ### Plan
 
-UAT covered six user stories and 81 test steps. Three testers recorded each step as **Accepted**, **Rejected**, or **Not Tested**, with comments on usability and failures. User stories, acceptance criteria, procedures, and tester/date records are documented in the [UAT worksheet](https://docs.google.com/spreadsheets/d/1SlSloTqU0w13SzuzLH4O_bRzMFwz0yGLuNq7IoscpOM/edit).
+UAT covered six user stories and 81 (updated to 71 in UAT-2) test steps. Three testers recorded each step as **Accepted**, **Rejected**, or **Not Tested**, with comments on usability and failures. User stories, acceptance criteria, procedures, and tester/date records are documented in the [UAT worksheet](https://docs.google.com/spreadsheets/d/1SlSloTqU0w13SzuzLH4O_bRzMFwz0yGLuNq7IoscpOM/edit).
 
-### Results
+**Persona.** Sunhee, a 74-year-old senior living alone. She wants to follow her family's daily lives and reply by voice instead of typing, without struggling with small text or calling at a bad time.
 
-| User story | Accepted | Rejected | Not Tested |
-| --- | ---: | ---: | ---: |
-| Create account and join a family room | 40 | 0 | 2 |
-| Publish an update | 17 | 3 | 10 |
-| Browse, understand, and learn to use family posts | 31 | 0 | 32 |
-| Converse with family | 20 | 1 | 33 |
-| Daily Digest | 10 | 1 | 16 |
-| Family memory search | 9 | 0 | 18 |
-| **Total** | **127** | **5** | **111** |
+#### US1. Create account & join family room
+> As a grandmother whose son helped her set up the app, I want to sign in with my own account and join our family room as "grandmother" in the family tree, so that I always come back to the same family as myself without having to set anything up again.
 
-- **Executed-step acceptance rate:** 127/132 = **96.2%**
-- **Execution coverage:** 132/243 = **54.3%**
+- **Acceptance criteria**
+  - A valid sign-up opens family setup.
+  - A numbers-only password is rejected with an explanation.
+  - The correct invite code and room password open the family tree. A wrong one shows an error and no family data.
+  - The user's place in the tree and the membership are saved together.
+  - A wrong login or an expired session shows a message and no room content.
+  - Switching rooms clears the previous room's post and assistant context.
+- **Procedure:**
+  1. Register.
+  2. Join with a wrong room password, then the correct one.
+  3. Claim a place in the tree.
+  4. Switch rooms.
+  5. Log in with a wrong password.
 
-Counts represent test steps across three testers.
+#### US2. Publish an update
+> As a grandmother, who finds typing slow, I want to share a photo of my garden with or without a few words, so that my family can see my day even when I don't have much to write.
+
+- **Acceptance criteria**
+  - Text-only posts and posts with up to 5 photos (gallery or camera) are published. Photos keep the order they were picked in.
+  - Dictated text is shown for review before it is added.
+  - An empty post and a 6th photo are rejected.
+  - A network failure keeps the text and photos in the composer.
+  - Leaving with '그만하기' discards the draft.
+- **Procedure:**
+  1. Post text only.
+  2. Post with 3 gallery photos.
+  3. Add a camera photo.
+  4. Dictate text.
+  5. Try an empty post, a 6th photo, and offline publishing.
+
+#### US3. Browse, understand and learn to use family posts
+> As a grandmother, who has trouble reading small text, doesn't know young people's slang and is new to the app, I want to be shown out loud how to use the app, and to listen to an explanation of each family post and privately ask what it means, so that I can understand my granddaughter's news on my own without giving discomfort to the family.
+
+- **Acceptance criteria**
+  - The feed shows the newest posts first. The detail view shows the full text, comments, and photos in order.
+  - The AI summary matches the post and can be played and stopped as speech.
+  - A private question, such as what '럭키비키' means, gets an answer in the post's context and creates no comment.
+  - The first-run tutorial narrates each step in order, and '도움말' replays it.
+  - Closing the tutorial keeps a half-written comment.
+  - If no summary is available, the family's caption is read aloud instead of showing an error.
+- **Procedure:**
+  1. Open the feed and a 3-photo post.
+  2. Listen to the summaries of posts #97 and #96.
+  3. Ask about the slang in #100.
+  4. On the elderly screen, follow the tutorial and replay it with '도움말'.
+  5. Listen to a post that has no summary.
+
+#### US4. Converse with family
+> As a grandmother, who prefers speaking to typing, I want to reply to posts and answer the daily question by voice, and check the text before it is shared, so that I can join family conversations in my own words without sending something by mistake.
+
+- **Acceptance criteria**
+  - A typed or spoken comment is published once, under the right post, and other members can see it.
+  - A spoken reply becomes a draft that keeps the meaning (conditions, negations). Nothing is sent before '가족에게 보내기'.
+  - The daily question can be answered with a choice and a typed or spoken reason. Editing it creates no duplicate.
+  - These cases publish nothing:
+    - mic permission denied
+    - silence
+    - '다시 말하기'
+    - more than 60 s of speech
+    - an empty '기타' answer
+  - A double tap on send publishes only one comment.
+- **Procedure:**
+  1. Type a comment on #95.
+  2. Reply by voice on #92, review the draft, and send.
+  3. Answer the daily question, then edit the answer.
+  4. Repeat the negative cases.
+  5. On the elderly screen, reply inside the feed card.
+
+#### US5. Daily Digest
+> As grandmother, who can't keep up with every post during the day, I want to listen to one summary of the family's news each preset time, so that I know what everyone did today without scrolling through every post.
+
+- **Acceptance criteria**
+  - The room owner can change the digest time.
+  - A past day's story covers that day's posts, with one paragraph per author and relationship labels from the viewer's point of view.
+  - Touching a photo opens its source post.
+  - Before the cutoff time, today shows a not-ready state.
+- **Procedure:**
+  1. Change the digest time.
+  2. Open 2026-10-12 in the '하루' tab and touch a photo.
+  3. Compare the labels as two different users.
+  4. Open today's story before 21:00.
+
+#### US6. Family memory search
+> As a grandmother, who sometimes forgets when things happened, I want to ask about past family events in my own words and see the original posts behind the answer, so that I can recall our memories and trust that the answer isn't made up.
+
+- **Acceptance criteria**
+  - The answer is grounded in family posts. Its source cards open the original posts.
+  - A question with no matching records gets a "no records" answer, distinct from a service error. A service error offers a retry.
+  - Posts from other rooms and daily-question answers are never cited.
+  - A spoken question is searched the same way as a typed one.
+- **Procedure:**
+  1. Ask who owns the small camera and open a source card.
+  2. Ask about a trip that never happened.
+  3. Switch rooms and check that the previous result is gone.
+  4. On the elderly screen, ask by voice.
+
+### Results (UAT-1)
+
+| Tester | Device | Test date |
+|---|---|---|
+| Tester 1 | Galaxy S25 | 2026-11-16 |
+| Tester 2 | Galaxy Tab / Galaxy S22 | 2026-11-16 |
+| Tester 3 | Galaxy Fold 8 | 2026-11-16 |
+
+Counts are Accepted / Rejected / Not Tested, summed over the three testers.
+
+| User story | Steps | Accepted | Rejected | Not Tested | Result |
+|---|---|---|---|---|---|
+| US1. Create account & join family room | 14 | 40 | 0 | 2 | **Pass** |
+| US2. Publish an update | 10 | 17 | 3 | 10 | **Fail** |
+| US3. Browse, understand and learn to use family posts | 21 | 31 | 0 | 32 | **Pass** (partially tested) |
+| US4. Converse with family | 18 | 20 | 1 | 33 | **Fail** |
+| US5. Daily Digest | 9 | 10 | 1 | 16 | **Fail** |
+| US6. Family memory search | 9 | 9 | 0 | 18 | **Pass** (partially tested) |
+| **Total** | **81** | **127** | **5** | **111** | |
+
+A story passes only if no tester rejected any of its steps.
+
+#### Deviations from the acceptance criteria
+
+**US1. Create account & join family room — Pass**
+- All tested steps met the criteria.
+- Usability notes:
+  - The password error icon is too small, so a rejected sign-up looks like no response (Testers 2 and 3).
+  - Adding or cancelling a place in the family tree is unclear (Testers 2 and 3).
+  - The tree drawing overlaps its buttons (Tester 1).
+  - Invite codes are generated in upper case but accepted in lower case (Tester 1).
+  - The voice preview is sometimes slow (Testers 1 and 3).
+
+**US2. Publish an update — Fail**
+- Tester 1 rejected the 3-photo upload and the two camera-photo steps (Severe): publishing worked only intermittently. Testers 2 and 3 accepted the same steps.
+- Two negative steps were left untested because the procedure was unclear (offline publishing and the 6th-photo limit) or judged unnecessary (the empty-post check).
+- Usability notes: photo loading and the feed reload after publishing are slow.
+
+**US3. Browse, understand and learn to use family posts — Pass (partially tested)**
+- Every tested step was accepted.
+- The first-run tutorial steps could not be run in order: the account had already seen the tutorial, and it could not be reset during the session.
+- Usability notes:
+  - The tutorial close button and '듣기 중지' are hard to find (Tester 2).
+  - The comment box overlaps earlier comments (Tester 2, satisfaction 2/5).
+  - One step named the wrong button ('질문 보내기' instead of '이 소식 물어보기').
+
+**US4. Converse with family — Fail**
+- Tester 2 rejected the '다시 말하기' step: the button did not exist on the review screen.
+- Tester 2 also reported that recognized speech could not be corrected before sending (accepted, satisfaction 2/5).
+- Testers 1 and 3 covered only part of the steps.
+
+**US5. Daily Digest — Fail**
+- Tester 2 rejected changing the digest time: the '하루 요약 시간' setting could not be found.
+- Time-dependent steps (a digest generated at the preset time) could not run within the UAT session; Tester 1 asked for them to be made testable within the session.
+- Tester 3 did not reach this story.
+
+**US6. Family memory search — Pass (partially tested)**
+- All tested steps were accepted (Tester 2: 8 of 9; Tester 1: 1).
+- Tester 3 did not reach this story.
+
+**Overall tester comments**
+- The structure and UI are good overall (Tester 2). Most features worked as described in the scenarios (Tester 3).
+- Button order should be more intuitive for elderly users (Tester 2).
+- The layout breaks on some devices, so test on more screen sizes (Tester 2).
+- Test data should be prepared in advance so the session runs faster (Tester 2).
+- Users need more freedom to go back or undo (Tester 3).
 
 ### Findings and Changes
 
 | Finding | Change | Evidence / status |
 | --- | --- | --- |
-| Voice previews were slow; invitation-code and password feedback were unclear. | Cached voice samples, cancelled stale playback, normalized invitation codes, and added specific inline errors. | [#72](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/72), merged |
+| Voice previews were slow; invitation-code and password feedback were unclear. | Cached voice samples, cancelled stale playback, normalized invitation codes to upper case, and added specific inline password errors. | [#72](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/72), merged |
 | Family-tree controls overlapped or were difficult to use. | Kept continuation controls visible, introduced contextual family additions, and preserved the viewport. | [#71](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/71), merged |
-| Feed restoration was slow and comment inputs were obscured. | Restored cached feed position, kept inputs above the keyboard, and preserved failed-send drafts. | [#73](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/73), merged |
-| Audio stopping and rerecording were unclear. | Added visible cancel/stop controls and explicit recording start. | [#73](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/73), merged |
-| Tutorial controls were difficult to find or test. | Verified close/reopen behavior; fresh tutorial state is required for retesting. | Retesting is required. |
-| Photo uploads failed intermittently. | Requires reproduction under the reported device and network conditions. | Under Examination |
-| Digest settings and scheduled execution could not be fully tested. | Clarify room-owner prerequisites and prepare a Digest within the test session. | Retesting is required. |
-
-### Follow-up
-
-Retest rejected and untested steps on the updated build, prioritizing photo uploads, tutorial discoverability, recording controls, and Digest access. Verify keyboard layout, microphone input, and speech playback on physical devices. Record retest outcomes separately while retaining the initial UAT results.
+| Feed restoration was slow and comment inputs were obscured. | Restored the cached feed position, kept inputs above the keyboard, and preserved failed-send drafts. | [#73](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/73), merged |
+| Audio stopping and rerecording were unclear. | Added visible cancel/stop controls and an explicit recording start. | [#73](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/73), merged |
+| Button order was not intuitive for elderly users; users lacked ways to go back or recover unfinished work. | Simplified the elderly screen (no assistant bot; listen, reply and ask on each card), kept post/comment drafts on the device, and returned to the day story after opening a post. | [#75](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/75), [#76](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/76), merged |
+| Tutorial controls were difficult to find or test. | Added a header **도움말** that replays the current tab's guide; the next cue appears only after narration ends; cycle 2 runs the tutorial from a fresh state. | [#75](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/75), [#78](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/78); retesting is required |
+| Photo uploads failed intermittently. | Moved posting to the background with upload progress and restored rejected drafts; the root cause still needs reproduction on the reported device and network. | [#74](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/74), merged; under examination |
+| Digest settings and scheduled execution could not be fully tested. | Run the time setting as the room owner; ship a test-day script and data so a digest is ready during the session; drop steps that need the 21:00 cutoff. | Retesting is required |
