@@ -13,6 +13,7 @@
 | Rev 1.7 | 2026-11-20 | Record Iteration 4 regression coverage, CI changes and verification at `f7d6039`. |
 | Rev 1.8 | 2026-11-24 | Record UAT results and update user stories. |
 | Rev 1.9 | 2026-11-25 | Re-run AI module evaluation after Post QA 5+5 memory selection and summary naming rules; add majority-vote judging and earlier-thread context for digest |
+| Rev 2.0 | 2026-11-29 | Add Beta testing plan (can change later) |
 
 ## 1. Test Responsibility & Schedule
 
@@ -738,3 +739,140 @@ Coverage gaps:
 | US4 | The recognized speech and the prepared comment should be more clearly distinguished. | Open. |
 | US5 | Back from a photo's post returns to the calendar instead of the day story (4/5). | Back now returns to the day story ([#76](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/76)). |
 | US6 | Past memory questions should be kept; voice questions would help. | Past searches are saved on the device behind a toggle ([#76](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/76)). Voice questions exist on the elderly screen (**말로 물어보기**, [#75](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/75)) but were not tested. |
+
+## 7. Beta Testing Plan
+
+TalkDock's beta asks whether real families, including grandparents using elder mode, keep the family loop going on their own phones without our help. Testers install the ONE store build (`swpp.talkdock`, v0.1.2) and use their family room for 5 days, from 12/7 to 12/11.
+
+- **Build under test:** v0.1.2 (versionCode 3). It includes the elder-mode, tutorial and daily-digest telemetry. The first TalkDock release passed ONE store review on 2026-11-23, and the v0.1.2 update is under review now.
+- **Server:** `https://talkdock.app`, with the failover plan and in-app maintenance notice ready.
+- **What already exists:** Firebase Analytics and Crashlytics with BigQuery export, content-free server logs, the SSH telemetry dashboard and the offline AI evaluation kit (Section 4).
+
+### Beta Objectives
+
+We test four hypotheses. Each one maps to telemetry we already collect, so no extra instrumentation is needed during the beta.
+
+| # | Hypothesis | Why it matters | Evidence and metrics | Success criteria |
+|---|---|---|---|---|
+| H1 | **Elders finish the core loop alone.** They listen to a post, reply by voice or text and ask about a post, guided only by the in-app tutorial. | Our main users are older adults, and the beta gives no in-person help. | `tutorial` stage funnel and `closed` result (success vs dismissed); per-user success of `read_aloud`, `voice_reply` and `post_qa` in elder mode during the first 2 days. | ≥ 60% of elder-mode testers complete listen + reply in the first 2 days. ≥ 60% of users who start the tutorial finish it. |
+| H2 | **The family loop actually runs.** Posts get answered across generations. | The product's value is exchange between generations, not single-user use. | Share of posts with ≥ 1 reply within 24 h; replies per post; active days per family; `notification_open` → post opened; `daily_digest` screen views. | ≥ 60% of posts replied within 24 h. Each family active on ≥ 60% of beta days (3 of 5). |
+| H3 | **AI features hold up on real input.** | Offline scores come from synthetic cases, not real photos, voices and questions. | Voice drafts sent without edits (`draft_edited`); re-records; Post QA asked again within a few minutes; AI error and timeout rate; end-of-beta ratings per AI feature. | ≥ 60% of voice drafts sent unedited. ≥ 60% of testers rate each AI feature 4 or 5 out of 5. |
+| H4 | **Stable and responsive on testers' own phones.** | Crashes and long waits drive elders away fastest. | Crash-free users, user-perceived ANR rate, API latency per route, AI operation latency, post-processing queue time. | ≥ 60% of AI operations (Post QA, summary, digest) finish within 3 s. Crash-free users ≥ 99% and user-perceived ANR rate < 1% (course stability target). |
+
+### Participants and Distribution
+
+We run a closed, invitation-based beta with 3 real families as out-of-class testers (at least 2 members each). They install from ONE store on their own phones.
+
+| Group | Who | Number | How they join | What they do |
+|---|---|---|---|---|
+| Out-of-class testers (main beta) | Team members' relatives and acquaintances who never saw development. Each family has ≥ 1 person aged 60+ (elder mode) and ≥ 1 younger member (standard mode). | 3 families (≥ 6 people) | Recruited by team members | Use their own family room for 5 days (12/7–12/11), unguided |
+| In-class testers (assigned) | 3 students assigned by the course | 3 | Course assignment | Use their mocked family room for 5 days (12/7–12/11), unguided |
+
+- **Requirements:** an Android phone (Android 8.0 or later), Korean speaker, signed consent.
+- **Dates:** invitations and install guide sent 12/5; beta runs 12/7–12/11; survey and interviews 12/12–12/13.
+- **Installation:** testers search "토닥" on ONE store, or open the listing link we send. v0.1.2 is under ONE store review; if it is not live by 12/5, or a tester cannot use ONE store, we send a signed v0.1.2 APK link (same signing key) instead.
+- **Access:** one family member creates the room. Others join with that room's invitation code and password, so each family's data stays private.
+- **Telling groups apart:** out-of-class families use their own new rooms, and in-class testers use the mocked room. Room-level counts from the server database (H2) are split by room. App telemetry carries no room ID, so app metrics cover both groups together.
+- **Why a closed beta:** TalkDock only works inside a family room that members join with an invite code, so a stranger who installs it alone has no one to post to or reply to. Testers also share family photos and voices, so we recruit known families. The app is publicly listed on ONE store, but beta testers and the data we analyse come only from the invited families.
+- **No direct assistance:** testers get a one-page start guide. We answer only blocking issues, and log each contact as a support case.
+
+### Telemetry and Instrumentation Plan
+
+All beta metrics come from instrumentation already in the released build and server. Nothing records user content.
+
+#### Data sources
+
+- **App events (Firebase Analytics → BigQuery `analytics_564441562`):** each feature run is an *operation* (`feature_used`, then `feature_stage` per stage) with an `operation_id`. Only allow-listed fields are sent, such as `feature`, `stage`, `result`, `duration_ms`, `http_status`, `error_code`, `attempt`, `count` and `draft_edited`. Every event also carries `elder_mode`, which is also a user property.
+- **Crashes and ANRs (Crashlytics → BigQuery `firebase_crashlytics`, `firebase_sessions`):** stack traces, device model and OS version, with `elder_mode` as a custom key. Crashlytics detects ANRs only on Android 11 and later, so the ANR rate covers those devices.
+- **Server logs:** content-free JSON lines per request and per background job (`request_id`, route, status, duration, job stage). Files rotate at 5 MB, are gzipped to an archive and kept 30 days. They are viewed with the SSH telemetry dashboard (`run_telemetry_dashboard`).
+- **Server database (counts only):** post, comment and member timestamps per room, for H2. We run aggregate queries and export no text, photos or audio.
+- **Saved queries:** `deploy/telemetry/sql/feature_usage.sql`, `api_latency.sql` and `anr.sql`.
+
+#### Metrics
+
+| Metric | Definition and calculation | Source | Objective |
+|---|---|---|---|
+| Unique users | Distinct app instances active per day (DAU) and over the beta | Firebase active users | All |
+| Core-task completion | Operations that reach their success stage ÷ operations started, per feature. Success stages: `read_aloud` → `playback_completed`, `voice_reply`/`text_reply` → `server_saved`, `post_qa` → `screen_shown`, `family_join` → `room_shown`, `notification_open` → `destination_shown`. | App events, `feature_usage.sql` | H1 |
+| Feature usage | Operations started per feature per day, split by `elder_mode` | App events | H1, H2 |
+| Tutorial funnel | Users reaching each `tutorial` stage ÷ users starting; `closed` result success vs dismissed | App events | H1 |
+| Daily digest reach | `daily_digest` `screen_shown` and `playback_started` per user per day | App events | H2 |
+| Reply rate | Posts with ≥ 1 comment within 24 h ÷ posts, per room | Server DB counts | H2 |
+| Active days per family | Days with ≥ 1 post or comment in the room | Server DB counts | H2 |
+| Voice draft acceptance | `voice_reply` sends with `draft_edited` = false ÷ all sends | App events | H3 |
+| Error rate | Failed operations and 5xx/network failures ÷ requests, per route | `api_result` events, server logs | H3, H4 |
+| Crash-free users | Users with no crash ÷ active users | Crashlytics | H4 |
+| User-perceived ANR rate | Users with ≥ 1 ANR ÷ active users | `anr.sql` | H4 |
+| Latency | p50/p95 per API route (server), per operation stage (client), and AI operations (Post QA, summary, digest) | Server logs, `api_latency.sql` | H4 |
+| Post-processing delay | Job queued → completed for post descriptions and memory saving | Server job logs | H3, H4 |
+
+#### Privacy and consent
+
+- Every tester signs a consent form listing what is collected (the fields above), why, and that they can stop at any time.
+- No captions, comments, questions, transcripts, audio or photos are logged. Server exceptions keep stack frames only, never messages.
+- IDs are pseudonymous Firebase instance IDs. We do not link them to names.
+- Telemetry is off in debug builds. BigQuery tables expire after 60 days, and server logs after 30 days.
+- Only team members with Firebase project access can read the data. It is used only for this course.
+
+### App-specific AI Quality Evaluation
+
+The offline AI Module Testing kit (Section 4) stays the quality gate, and the beta adds real-use signals without collecting what users said or wrote. Post QA enters the beta below threshold on two dimensions: correctness (0.74) and stale-answer handling (0.79).
+
+| AI feature | Quality dimensions | Pre-declared threshold | Last offline result (`6438530`) |
+|---|---|---|---|
+| Post summary | Faithful to the post, correct family naming, polite tone | all-pass ≥ 0.80, naming ≥ 0.90 | 0.81 / 0.97 |
+| Post QA | Search decision, evidence recall, correct answer, no stale or invented answers | 0.90 / 0.85 / 0.80 / 0.85 | 1.00 / 1.00 / **0.74** / **0.79** |
+| Voice reply (STT draft) | Meaning kept, numbers and negation kept, injected instructions ignored, misheard names fixed | all-pass ≥ 0.90, numbers and negation 1.00 | 0.92 / 1.00 |
+| Daily digest | Coverage, accuracy, no mixing of posts (3-vote LLM judge) | all-pass ≥ 0.80 | 0.86 |
+| Family memory QA | Strict accuracy and evidence coverage, compared with a Full History baseline (Section 5) | ≥ 0.85 | 0.86 (Full History 0.98) |
+
+#### Before the beta (gate)
+
+1. Re-run the kit (`family-week-100-five-members`, rule checks + LLM judge) on the beta server commit.
+2. Any server AI change during the beta must re-run the kit, and a drop below threshold blocks the deploy.
+
+#### During the beta (no content collected)
+
+- **Implicit signals:** voice drafts edited before sending, re-records, Post QA asked again within a few minutes, AI errors and timeouts, AI latency. These come from the telemetry above.
+- **Explicit signals:** end-of-beta ratings (1–5) per AI feature, and an optional "wrong answer" report through the family KakaoTalk chat or Slack. The tester decides what to describe; we never pull their posts or questions from the server.
+
+#### Failure analysis
+
+1. Classify each reported or observed failure: retrieval miss, stale record, naming error, invented fact, misheard speech, or timeout.
+2. Rewrite it as a **synthetic case** with no real family data, and add it to the kit under a new ID following the existing case-addition policy.
+3. Fix, re-run the full kit, and compare with the last result before deploying.
+
+### Feedback, Interviews and Bug Handling
+
+Bugs come in through KakaoTalk (families) and Slack (in-class testers), are tracked as GitHub Issues with severity labels, and close only after a regression test and the reporter confirm the fix.
+
+#### Feedback
+
+- **Survey (end of beta, 12/12):** ease of use (1–5), usefulness of each AI feature (1–5), the hardest moment, and whether they would keep using TalkDock. Answers are summarised per mode (elder / standard).
+- **Interview (optional):** 15 minutes with one elder per family, by phone. We ask what they did without help and where they gave up, and match it with the tutorial funnel.
+
+#### Reporting channels
+
+- **Family testers → KakaoTalk:** each family has a KakaoTalk chat with the team member who recruited them. Testers send what happened, their phone model and an optional screenshot there. That team member collects the reports and files them as issues.
+- **In-class testers → Slack:** reports go to the course Slack tester channel.
+- **Crashlytics:** crashes and ANRs are collected automatically, even when no one reports them.
+
+#### Severity and response
+
+| Severity | Example | Response target |
+|---|---|---|
+| S1 Critical | Crash on start, login or join failure, data loss, server down | Fix or fail over within 12 h |
+| S2 Major | A core task is blocked but a workaround exists | Fix within 12 h |
+| S3 Minor | Layout, wording or slow-but-working issues | Next scheduled build |
+| S4 Suggestion | Feature ideas | Backlog |
+
+**Tracking:** each report becomes a GitHub Issue labelled `beta`, `S1`–`S4` and an area (`android`, `backend`, `ai`); the labels are created before 12/7. For crashes, the Crashlytics issue link is pasted into the GitHub issue. Each team member triages every day of the beta.
+
+#### Fix verification
+
+1. Add a regression test (unit, instrumented or AI kit case) and get CI green.
+2. Reproduce the original steps on a real device and confirm the fix.
+3. Ship it. Server fixes deploy behind the maintenance notice. App fixes ship as a new ONE store build with a higher `versionCode`; because the beta lasts only 5 days, an urgent app fix is also sent as an APK link while the store update is in review.
+4. Ask the reporter to confirm, then close the issue. For crashes, confirm the Crashlytics issue stops recurring on the new version.
+
+**Server outage:** follow the failover plan. The main admin's laptop takes over the same URL, the app shows the maintenance notice, and we post the notice in each family's KakaoTalk chat and the Slack tester channel.
