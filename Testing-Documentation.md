@@ -799,21 +799,17 @@ SUS is a scale score, not a percentage of tasks completed. No alpha SUS pass thr
 
 ### Feedback triage and implementation traceability
 
-The tables cover the team's 15 consolidated feedback entries. They are not 15 independent defects: P1 and U1 overlap. Priorities below are retrospective triage judgement for this report, not severity ratings supplied by testers.
+The tables cover the team's 15 consolidated feedback entries. Priorities below are retrospective triage judgement for this report, not severity ratings supplied by testers.
 
 - **High**: blocks a core task or undermines trust in retrieved/date-associated records.
 - **Medium**: makes a task difficult, unclear, or unnecessarily error-prone.
 - **Enhancement**: requested capability beyond correction of the existing flow
 
-#### Feedback and follow-up changes
+#### Changes Made After Alpha Testing and Before Beta Testing
 
-The table combines feedback triage, implementation status and related PR. Priorities are retrospective triage judgments for this report, not ratings supplied by testers.
+Following the alpha test on November 30, we implemented changes addressing eight UI feedback items through PRs #92–#97, merged between December 1 and 3, ahead of the beta test scheduled to begin on December 7. Family memory search was also reported restored through a server configuration correction. The table below links each feedback item to the action taken and related PR, while distinguishing completed changes, partial mitigations, and remaining open items.
 
-- **High:** blocks a core task or undermines trust in retrieved/date-associated records.
-- **Medium:** makes a task difficult, unclear, or unnecessarily error-prone.
-- **Enhancement:** requested capability beyond correction of the existing flow.
-
-ID | Feedback / priority | Follow-up | Related PR |
+ID | Feedback / priority | Action taken / status of Dec. 3 | Related PR |
 | --- | --- | --- | --- |
 | P1 | Short speech sometimes fails to produce a usable reply draft. **High** | **Partially mitigated.** #92 enables correction of an existing draft; recognition/conversion failures that prevent draft creation still require investigation. | [#92](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/92) |
 | P2 | Family memory search fails. **High** | **Reported restored; retest pending.** A teammate attributed the failure to a Neo4j password that was not updated in server environment variables after a Neo4j change, and reported restoration. Repeat S5 to verify recovery. | Server configuration correction; no corresponding PR identified. |
