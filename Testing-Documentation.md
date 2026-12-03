@@ -14,6 +14,7 @@
 | Rev 1.8 | 2026-11-24 | Record UAT results and update user stories. |
 | Rev 1.9 | 2026-11-25 | Re-run AI module evaluation after Post QA 5+5 memory selection and summary naming rules; add majority-vote judging and earlier-thread context for digest |
 | Rev 2.0 | 2026-11-29 | Add Beta testing plan (can change later) |
+| Rev 2.1 | 2026-12-03 | Add Alpha testing results and feedbacks |
 
 ## 1. Test Responsibility & Schedule
 
@@ -740,7 +741,104 @@ Coverage gaps:
 | US5 | Back from a photo's post returns to the calendar instead of the day story (4/5). | Back now returns to the day story ([#76](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/76)). |
 | US6 | Past memory questions should be kept; voice questions would help. | Past searches are saved on the device behind a toggle ([#76](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/76)). Voice questions exist on the elderly screen (**말로 물어보기**, [#75](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/75)) but were not tested. |
 
-## 7. Beta Testing Plan
+## 7. Alpha testing
+
+### Purpose and evidence
+
+The alpha test evaluated whether people outside the development team could complete TalkDock's core family-sharing tasks and identify usability and functional problems before beta testing. 
+Testers are identified as T01, T02, and T03. Names and student identifiers are omitted. Cell references refer to each tester's worksheet unless otherwise specified.
+
+### Test setup and procedure
+
+Item | Recorded information |
+| --- | --- |
+| Test date | November 30, 2026, recorded in all three tester worksheets. |
+| Participants | Three external testers who completed the alpha feedback sheets. |
+| Setting | Testers used their own devices in the same physical space. Team members did not directly observe their actions. |
+| Tested artifact | `talkdock-v0.1.2-code3.apk`, supplied by the team as the APK used for this session. |
+| APK metadata | Package `swpp.talkdock`; versionName `0.1.2`; versionCode `3`; minimum Android API 26; target API 36. |
+| Prior experience | T01 and T02: “A little”; T03: “None” |
+| Target-user fit | All three rated their fit as 2/5. This sample does not establish usability for older adults. |
+| Setup | All three marked setup complete. |
+| Collection | Scenario outcomes and comments, ten SUS responses, AI/usability questions, and open-ended feedback. |
+
+### Scenarios and measurement plan
+
+Scenario | Task and completion criterion | Target time | Related acceptance stories |
+| --- | --- | --- | --- |
+| S1 | Join the family room and read a sample family update. | 2 min | US1, US3 |
+| S2 | Publish a family update with a photo. | 3 min | US2 |
+| S3 | Understand a post using AI assistance and review/send a spoken reply. | 4 min | US3, US4 |
+| S4 | Answer Today's Question and reopen it to confirm that the answer was saved. | 2 min | US4 |
+| S5 | Search family memories and check the answer against the source record. | 3 min | US6
+
+### Results
+
+#### Scenario completion
+
+Scenario | T01 | T02 | T03 | Unaided successes |
+| --- | --- | --- | --- | --- |
+| S1 — Join and browse | Success — unaided | Success — unaided | Success — unaided | 3/3 |
+| S2 — Publish a photo update | Success — unaided | Success — unaided | Success — unaided | 3/3 |
+| S3 — Understand and reply by voice | Success — unaided | Success — unaided | Success — unaided | 3/3 |
+| S4 — Answer Today's Question | Success — unaided | Success — unaided | Success — unaided | 3/3 |
+| S5 — Search family memories | Failed — gave up | Failed — gave up | Failed — gave up | 0/3
+
+There were 12 unaided successes out of 15 scenario attempts (80%), zero assisted successes, and three failures. No participant completed all five scenarios since all three reported a memory search failure. The recorded S3 successes are preserved even though testers reported short-utterance failures and difficulties correcting voice replies.
+
+#### System Usability Scale
+
+Tester | SUS score |
+| --- | --- |
+| T01 | 80.0 |
+| T02 | 75.0 |
+| T03 | 87.5 |
+| **Mean** | **80.83/100**
+
+SUS is a scale score, not a percentage of tasks completed. No alpha SUS pass threshold documented in advance. 
+
+### Feedback triage and implementation traceability
+
+The tables cover the team's 15 consolidated feedback entries. They are not 15 independent defects: P1 and U1 overlap. Priorities below are retrospective triage judgement for this report, not severity ratings supplied by testers.
+
+- **High**: blocks a core task or undermines trust in retrieved/date-associated records.
+- **Medium**: makes a task difficult, unclear, or unnecessarily error-prone.
+- **Enhancement**: requested capability beyond correction of the existing flow
+
+#### Feedback and follow-up changes
+
+The table combines feedback triage, implementation status and related PR. Priorities are retrospective triage judgments for this report, not ratings supplied by testers.
+
+- **High:** blocks a core task or undermines trust in retrieved/date-associated records.
+- **Medium:** makes a task difficult, unclear, or unnecessarily error-prone.
+- **Enhancement:** requested capability beyond correction of the existing flow.
+
+ID | Feedback / priority | Follow-up | Related PR |
+| --- | --- | --- | --- |
+| P1 | Short speech sometimes fails to produce a usable reply draft. **High** | **Partially mitigated.** #92 enables correction of an existing draft; recognition/conversion failures that prevent draft creation still require investigation. | [#92](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/92) |
+| P2 | Family memory search fails. **High** | **Reported restored; retest pending.** A teammate attributed the failure to a Neo4j password that was not updated in server environment variables after a Neo4j change, and reported restoration. Repeat S5 to verify recovery. | Server configuration correction; no corresponding PR identified. |
+| P3 | Post explanations/summaries are too long. **Medium** | **Open.** No summary-prompt revision is established in the reviewed PRs. Compare shorter summaries while preserving facts; opinions about length differed between testers. | No corresponding PR identified. |
+| P4 | Audio playback should be slower. **Medium** | **Open.** No TTS-rate change is established. Evaluate a slower default or speed control with intended users. | No corresponding PR identified. |
+| P5 | The selected day, displayed photos, and available story do not always agree. **High** | **Open.** #94 changes navigation/layout and #97 changes presentation; neither establishes a date-membership or photo/story consistency fix. Investigate cutoff boundaries, date labels, and response/cache consistency. | [#94](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/94) · [#97](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/97)|
+| P6 | Offer direct keyword-based post search. **Enhancement** | **Open enhancement.** Separate from restoring the existing memory-search task. | No corresponding PR identified. |
+| P7 | Offer a chronological photo list/album in addition to calendar browsing. **Enhancement** | **Open enhancement.** Retain for prioritization. | No corresponding PR identified. |
+| P8 | Edit recognized voice replies and add emoji before sending. **Medium** | **Implemented.** Editable drafts, edited-text preview/submission, and preservation of edits on retry. The server send path accepts the edited text. | [#92](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/92) |
+| P9 | Clearly confirm a saved Today's Question answer instead of remaining in the editor. **Medium** | **Implemented.** Successful save closes the editor and displays a saved-answer confirmation with an edit option. Failed saves retain the draft. Confirmation is in-place, not a separate full-screen page. | [#93](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/93) |
+| P10 | Clearly confirm a successfully posted comment. **Medium** | **Implemented.** A comment-saved notice appears after server success for post and Today's Question replies. | [#92](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/92) |
+| P11 | Use consistent previous/next-day navigation in elder Day and story views. **Medium** | **Implemented.** Both views provide day-step navigation. The calendar shortcut remains available; selecting a date from the story keeps the user in the story view. | [#94](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/94) |
+| P12 | Place elder Day photos above story actions. **Medium** | **Implemented.** #94 moves photo previews above read/listen actions; #97 improves related spacing and text-only tiles. | [#94](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/94) · [#97](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/97) |
+| P13 | Return from settings to the originating Day/Memories tab. **Medium** | **Implemented.** Restores the originating tab and associated digest/memory state, with history scoped to the current account/family. | [#95](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/95) |
+| P14 | Add an explicit keyboard-dismiss action in Memories. **Medium** | **Implemented.** Both modes can dismiss the IME without clearing the input or starting a search. | [#95](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/95) |
+| P15 | Separate and align Day read/listen buttons. **Medium** | **Implemented.** #94 adds equal-height standard actions with a 12 dp gap and consistent elder text sizing; #97 further separates headings, notes, and actions. | [#94](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/94) · [#97](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/97) |
+| A1 | Support reporting of problems during subsequent testing. **Additional follow-up** | **Implemented.** In-app reports are stored on the server, with optional screenshots off by default and limited diagnostic context. Deployment requires the backend database migration. This does not itself fix an existing search or date issue. | [#96](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/96) |
+| A2 | Improve consistency of supporting UI elements. **Additional follow-up** | **Implemented.** Additional signup/dropdown, error-message, spacing, and day-tile polish. The PR also includes developer-reported Galaxy S22 checks. | [#97](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/97)
+
+#### Additional qualitative feedback
+
+Testers appreciated smooth posting, the family-oriented concept, and elder-focused assistance. Further suggestions included more engaging daily questions, clearer gallery wording, support for installation and initial learning, more accurate AI-loading messages during date selection, and clearer benefits compared with KakaoTalk and phone calls. 
+
+
+## 8. Beta Testing Plan
 
 TalkDock's beta asks whether real families, including grandparents using elder mode, keep the family loop going on their own phones without our help. Testers install the ONE store build (`swpp.talkdock`, v0.1.2) and use their family room for 5 days, from 12/7 to 12/11.
 
