@@ -279,3 +279,113 @@ The log records 19 contributor-supplied inputs covering Android layout and onboa
 - Check tutorial triggers in both empty and populated feeds, and run the Android suite after changes to navigation or controls.
 - Rehearse UAT in execution order with the actual screens and test data. Record the initial run and the follow-up tests separately.
 - Check the relevant branches before integrating a fix. Report evidence delivery by ranking configuration and measure final-answer accuracy separately.
+
+
+Read 
+Completed with input: {
+  "path": "C:\\Users\\jangh\\AppData\\Roaming\\Code\\agentSessionData\\4d0024ce-411d-4894-8a95-8899b99601ca\\attachments\\c8592425-e138-4871-9646-d8b5c489740f\\Pasted text #1.txt"
+}
+
+# Iteration 5
+
+**Written by:** Team 12  
+**Contributors:** Jeongah Hong, Junha Ham, Daehyeop Kim, Jangha Lee
+
+**Tools used (as reported by contributors):** OpenAI Codex (GPT-6.1 Sol for Jeongah, Daehyeop, and Jangha; GPT-6.2 Astra for Junha).
+
+## 1. Where AI Was Used
+
+- **Android UI and navigation — Jeongah Hong:** Used AI to analyze alpha-testing feedback and improve the comment composer, Today’s Stories screens in standard and older-adult modes, navigation state restoration, and keyboard dismissal in Family Memories. AI also helped write and revise regression tests and investigate CI failures.
+- **Voice replies and daily answers — Junha Ham:** Used AI to implement transcript editing and emoji support for voice comments, comment-save confirmation, and save/edit behavior for Today’s Question ([PR #92](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/92), [PR #93](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/93)). Also used it to review teammate PRs and update the Iteration 5 requirements wiki.
+- **Memory workers, telemetry, and alpha operations — Daehyeop Kim:** Used AI to analyze the existing Django, nginx, and Firebase setup; automate family-room memory workers; connect request and background-job logs; build a server dashboard and standby-data replication; and analyze alpha-test traffic and response times.
+- **UAT planning and iteration coordination — Jangha Lee:** Used AI to review Android screens and alpha feedback, refine navigation and date-selection behavior, and investigate keyboard and test issues. Session records also show follow-up requests about Today’s Stories button spacing and thumbnail layout.
+
+## 2. Prompt History
+
+The Iteration 5 prompts covered Android UI and navigation, editable voice comments and save feedback, server worker and telemetry operations, and requirements updates. Contributors refined requests when the first result did not specify enough about scope, visual details, test conditions, or acceptance criteria. Representative revisions are listed in Section 5.
+
+## 3. What AI Did Well
+
+- **UI feedback into concrete changes — Jeongah and Jangha:** AI helped translate screenshot feedback into clearer comment-panel boundaries and keyboard behavior. It also helped align date navigation across standard and older-adult screens, adjust button spacing and sizing, and preserve the selected tab, date, and search state when returning from Settings.
+- **Editable voice replies and save confirmation — Junha:** AI helped make recognized speech editable, including adding text or emoji before sending. The team checked that the edited text was used consistently for preview and submission. It also helped implement save confirmation and preserve the draft when saving failed.
+- **PR review and regression checks — Junha:** AI supported review of [PR #94](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/94) and [PR #95](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/95), including date selection, voice preview, tab restoration, and keyboard dismissal. Review also surfaced cases where reselecting a family room or recreating the room-selection screen could send the user back to Home.
+- **Requirements and test traceability — Junha:** AI helped compare the latest implementation with the requirements wiki, while the team kept the existing UAT User Stories and Acceptance Criteria unchanged. Updated UI behavior was recorded separately and covered by regression tests.
+- **Worker operations and telemetry — Daehyeop:** AI helped automate workers for existing and newly created family rooms, avoid duplicate workers, and test recovery behavior. It also helped build a dashboard for job and replication status and analyze server logs.
+- **Alpha-test analysis — Daehyeop:** In the November 30, 15:30–17:00 analysis window, the team reviewed 662 API requests. The reported p95 response time was about 1.45 seconds; all 19 Memory Search requests returned 503. This helped distinguish general response-time findings from a specific service-availability failure.
+- **Operational documentation — Daehyeop:** AI helped document how to run services, replicate SQLite and media data, and rebuild Neo4j during recovery.
+
+## 4. Hallucinations / Errors
+
+- **Keyboard and UI-test behavior — Jeongah and Jangha:** Adding an in-app keyboard-dismiss button was not sufficient on every Android configuration. Differences in keyboard visibility, animation, and screen resizing required further layout changes. Repeated CI failures also required checking which thread and timing the UI tests used to read screen state, and revising test helpers.
+- **Frozen UAT criteria — Junha:** An initial requirements-and-specification draft suggested changing existing Acceptance Criteria to match the latest UI. The team checked the course’s UAT freeze requirement and instead recorded the changes in UI documentation and separate regression tests.
+- **Stale local test build — Junha:** A local recheck of PR #95 initially used a test build that could not load the required test classes. The team rebuilt and reinstalled from the latest source, then ran seven checks, including two that reproduced tab-restoration edge cases.
+- **Runbook location and execution steps — Daehyeop:** The first documentation approach put replication commands in a separate document. The team redirected the instructions to the existing `CHEETSHEET.md` and clarified that services should be started individually in separate terminals.
+- **Neo4j environment mismatch — Daehyeop:** Search continued to fail after a Neo4j change because an existing tmux shell retained an old environment variable that took precedence over the new `.env` value. The team identified the stale variable and added the steps to clear it and restart the API.
+
+## 5. Prompt Revisions
+
+**Jeongah — Today’s Stories layout**  
+- **Before:** Adjust the photo and button layout and date-navigation behavior.  
+- **After:** Also specify consistent button wording (“오늘 이야기 보기”) and matching text size.  
+- **Why it helped:** The initial layout change did not fully address visual and wording consistency.
+
+**Jeongah — Navigation state**  
+- **Before:** Return from Settings to the News tab.  
+- **After:** Return to the Today’s Stories or Family Memories tab that was open before entering Settings.  
+- **Why it helped:** Users could continue their previous task.
+
+**Jeongah — Keyboard dismissal**  
+- **Before:** Rely on the device’s keyboard controls.  
+- **After:** Add an explicit in-app “키보드 닫기” button.  
+- **Why it helped:** The interaction no longer depended solely on device-specific controls.
+
+**Jeongah — Change scope**  
+- **Before:** Android and web could both be included in the changes.  
+- **After:** Specify that the follow-up changes should apply to Android only.  
+- **Why it helped:** It made the target platform and change boundaries explicit.
+
+**Junha — Comment-save feedback**  
+- **Before:** Add an indication that the comment was posted.  
+- **After:** Make the confirmation fade after three seconds.  
+- **Why it helped:** Users had time to notice the save confirmation without leaving it on screen.
+
+**Junha — PR separation**  
+- **Before:** Implement the selected feedback items.  
+- **After:** Verify the screens first, then submit comment changes and Today’s Question changes as separate PRs.  
+- **Why it helped:** Reviewers could assess and merge each feature independently.
+
+**Junha — Requirements update**  
+- **Before:** Update requirements to match the current implementation.  
+- **After:** Preserve the existing UAT User Stories and Acceptance Criteria; document UI changes separately and add regression tests.  
+- **Why it helped:** It maintained the frozen UAT baseline and comparability with earlier results.
+
+**Daehyeop — Server deployment assumptions**  
+- **Before:** Consider introducing Gunicorn and revise the specification.  
+- **After:** Keep Waitress and revise the telemetry plan around the existing deployment.  
+- **Why it helped:** The implementation matched the deployed environment.
+
+**Daehyeop — Standby data replication**  
+- **Before:** Replicate data to the standby server periodically.  
+- **After:** Replicate SQLite and media every minute; rebuild Neo4j during recovery.  
+- **Why it helped:** It clarified the recovery scope for source data versus derived data.
+
+**Daehyeop — ANR target**  
+- **Before:** Document a beta ANR target below 1%.  
+- **After:** Define the denominator as Crashlytics sessions collected on Android 11 and above, with the share of sessions recording an ANR below 1%.  
+- **Why it helped:** The target could be interpreted consistently with the intended measurement.
+
+## 6. Manual Fixes and Why
+
+- **Jeongah** chose which alpha feedback to prioritize and made the final decisions about photo and button placement, older-adult date selection, button wording, text size, and UI. She also checked Android-specific keyboard behavior and test results.
+- **Junha** selected the feedback to implement, the three-second comment confirmation, the order and separation of PRs, and the decision to preserve the UAT baseline. He also chose the Crashlytics session basis for the beta ANR target.
+- **Daehyeop** chose to keep Waitress, limited scheduled replication to SQLite and media, and selected Neo4j rebuild as the recovery approach. He also determined the alpha-test data and analysis window, and checked operational instructions against the team’s actual workflow.
+- **Jangha** prioritized UI feedback and determined the final placement, wording, and sizing of controls, as well as the older-adult date-selection behavior. The final UI and navigation behavior were reviewed by a person.
+
+## 7. Iteration 5 Takeaways
+
+- Specify platform, interaction details, and visual expectations explicitly; screenshots and follow-up prompts helped clarify UI changes.
+- Test keyboard behavior on Android configurations as well as in automated UI tests.
+- Rebuild and install from the latest source before drawing conclusions from local test failures.
+- Preserve frozen UAT criteria; record later UI changes separately and verify them with regression tests.
+- Confirm runtime configuration in the actual shell and environment, especially after changing Neo4j settings.
+- Define performance and reliability targets with an explicit data source, time window, and denominator.
