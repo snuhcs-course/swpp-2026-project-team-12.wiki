@@ -25,6 +25,7 @@
 | v1.4 | 2026-11-06 | Reconciled Iteration 3 at `ed296d4`: multiple rooms and versioned family trees, Android photo-letter/assistant UI, desktop web, post questions and cited family memories, daily questions/answers, TTS voice choice, updated media limits and viewer-labelled author Digests. Preserved story IDs 1-6; added stories 7-9 and revised flows, acceptance inputs and remaining gaps. |
 | v1.5 | 2026-11-20 | Updated for Iteration 4 at `f7d6039`: standard and elderly modes, guided help, additive photo attachments, reviewed voice captions, tree/account/post usability fixes and Android notifications. |
 | v1.6 | 2026-12-04 | Updated for Iteration 5 at `3062f6e`. Documented Android and web changes after UAT and alpha testing, added Android problem reporting, and defined the beta ANR target. Preserved the existing UAT stories and acceptance criteria. |
+| v1.7 | 2026-12-04 | Aligned the user stories and acceptance criteria with Iteration 5 at `3062f6e`. Linked the prior specification and historical UAT record. |
 
 ## 2. Project Abstract
 
@@ -79,7 +80,7 @@ Talk Dock addresses family communication and older adults' access to everyday up
 
 The native platform is Android 8.0 or later; a desktop browser is also supported through the same service. Browser recording requires HTTPS or localhost and microphone support. The interface, explanations, transcription, and speech playback are initially in Korean. This document is in English. Sharing, generation, and speech processing require a connection to the configured service and, where applicable, available external speech/AI services. Scheduled Digests also require the scheduling service to be running. Installing an APK alone does not supply these services. Newly supplied photos, text, and recordings must be processed; prepared sample responses do not replace the real workflow.
 
-These requirements describe user-visible behavior. Implementation details belong in Design Documentation. Numerical limits describe the current baseline or explicitly labeled acceptance targets. Stories 1–10 below preserve the previous specification text, including the selected UAT stories and their acceptance criteria. Section 7 describes the current Iteration 5 screens. Story 11 covers Android problem reporting as an additional requirement outside the frozen UAT set. See [Testing Documentation](Testing-Documentation#6-acceptance-testing) for the UAT record and retests.
+These requirements describe user-visible behavior. Implementation details belong in Design Documentation. Numerical limits describe the current baseline or explicitly labeled acceptance targets. The following stories and criteria describe the current Iteration 5 behavior. For earlier UAT runs, see the [prior specification](https://github.com/snuhcs-course/swpp-2026-project-team-12/wiki/Requirements-and-Specifications/e9414af1238b036c1e10e7a5f13609538d270275#52-user-stories) and [Testing Documentation](Testing-Documentation#6-acceptance-testing) for the scenarios, criteria, and results recorded at the time.
 
 ### 5.2 User Stories
 
@@ -119,7 +120,7 @@ These requirements describe user-visible behavior. Implementation details belong
     - **Then** a still-valid saved room is verified before use, a sole membership can open directly, and multiple memberships without a saved choice show selection. No membership offers Create/Join.
 - **Scenario 8: Switch rooms safely**
     - **Given** I belong to rooms A and B
-    - **When** I choose B from the room header/selection screen
+    - **When** I open family-room selection and choose B. On Android, this is **Settings → Change family room**
     - **Then** B's feed, publication destination, Digest, questions and memory searches use B. A's open post/photo/answer/memory context is cleared rather than carried into B; joining B does not create another account.
 - **Scenario 9: Failed membership check**
     - **Given** the service cannot validate a saved/selected room
@@ -175,11 +176,15 @@ The tree supports up to 200 append-only additions per join and at most two paren
 - **Scenario 10: Abandon an unpublished draft**
     - **Given** I have an unpublished draft
     - **When** I use Back and confirm that I want to stop composing
-    - **Then** the local draft is discarded without creating a post. Android restores the previous feed and reading position while refreshing in the background. Web returns to the underlying feed.
+    - **Then** the composer closes without creating a post. Android discards the draft and restores the previous feed and reading position. Web returns to the underlying feed and can retain the text as a local draft.
 - **Scenario 11: Write a caption by voice**
     - **Given** my post composer is open and I allow microphone access
     - **When** I record using **말로 쓰기** and transcription succeeds
     - **Then** I can correct the recognized text and explicitly add it to the caption with **글에 넣기**, within the 2,000-character total. The draft is shared only after I choose to publish.
+- **Scenario 12: Resume a web text draft**
+    - **Given** I entered unpublished text in a desktop browser with local storage available
+    - **When** I reopen the composer in the same browser, account, and family room
+    - **Then** the text is restored. Photo attachments must be selected again. Successful publication clears the draft for that room, and logout clears the account’s local drafts on that browser.
 
 **Notes:**
 
@@ -203,10 +208,10 @@ The first selected photo is the representative photo, while every accepted photo
     - **Given** the room has no posts or loading fails
     - **When** I open the feed
     - **Then** an empty state provides a writing action, while a failed request reports a problem without implying that loading succeeded.
-- **Scenario 4: Read an explanation**
+- **Scenario 4: Read or listen to an explanation**
     - **Given** a text-only or photo-containing post exists
-    - **When** I choose the assistant's summary or listening action for the current post, or use the detail controls
-    - **Then** the detail view retains the original text/photos/author and shows a generated explanation or preparation state. Summary alone does not request audio; Listen uses that explanation. A text-only post does not require a photo before it can be explained.
+    - **When** I choose a post’s summary or listening control, or use the standard-mode assistant
+    - **Then** the explanation or preparation state appears alongside the original post. The summary action displays text, and the listening action can play the explanation. A text-only post can be explained.
 - **Scenario 5: Listen, stop, and listen again**
     - **Given** audio is being prepared or played
     - **When** I choose Cancel during preparation or Stop during playback
@@ -228,19 +233,19 @@ The first selected photo is the representative photo, while every accepted photo
     - **When** I swipe, choose a thumbnail, use Previous/Next, or open a photo for a larger view
     - **Then** I can navigate in publication order and identify the current photo number. The detail/full-view image keeps its original proportions; feed covers are separate cropped previews. Thumbnail crops are previews and do not change the stored photo.
 - **Scenario 10: Get guided help**
-    - **Given** I open the elderly feed for the first time or select Help in the assistant
+    - **Given** I first open the elderly feed or select **도움말**
     - **When** I follow or dismiss the guide
-    - **Then** Android highlights real reading, writing and reply controls without inserting its sample hints into the draft. Spoken hints can be muted and use the selected reading voice when available. Web offers local practice, with a reply lesson when another member's news is available.
+    - **Then** Android highlights actual reading, writing, reply, and question controls as they become available. Sample hints stay out of the draft fields. Spoken hints can be muted and use the selected reading voice when available. First visits to **오늘 하루** and **가족 추억** also guide the user through relevant controls. Web offers local practice, with a reply lesson when another member’s post is available.
 
 **Notes:**
 
-Relationship labels derive from the confirmed person graph. The assistant captures the current post when its question sheet opens. Scrolling or moving the mascot does not redirect a pending answer to another post.
+Relationship labels derive from the confirmed person graph. The question sheet stays tied to the post it opened from.
 
 A presentation photo captioned “오늘 발표 끝 ㅋㅋ” supports saying the author finished a presentation. It does not establish that they won an award or received a good evaluation. These are meaning-based criteria, not exact required sentences. Generated-output correctness still requires evaluation.
 
 #### User Story 4: Write and read family comments
 
-**As a** family member, **I want** to write a comment or draft one by speaking, review voice comments before publication, and read comments from relatives, **so that** I can participate in family conversations using the input method I prefer.
+**As a** family member, **I want** to write a comment or draft one by speaking, review and correct a prepared voice comment before sending it, and read comments from relatives, **so that** I can participate in family conversations using the input method I prefer.
 
 **Acceptance Criteria:**
 
@@ -253,10 +258,10 @@ A presentation photo captioned “오늘 발표 끝 ㅋㅋ” supports saying th
     - **When** I choose **말하기 시작** and grant microphone access if needed
     - **Then** recording starts with a 60-second limit. The same control finishes capture and prepares a draft. Reaching the limit stops capture and leaves a separate action to check the recording. Denied permission leaves a recoverable state.
 
-- **Scenario 3: Review before publication**
-    - **Given** speech processing succeeds
-    - **When** the review screen opens
-    - **Then** I see the recognized speech, prepared comment, original post and author, and a notice that the comment will be visible to the family. I can also listen to the prepared comment. Nothing has been published yet.
+- **Scenario 3: Review and edit before publication**
+    - **Given** speech processing succeeds on Android
+    - **When** the review screen or inline reply opens
+    - **Then** I can edit the prepared comment and add emoji before sending. The dedicated review screen also shows my recognized speech and the source post. Where a preview is offered, it plays the text currently in the field. The reply stays unpublished until I send it.
 - **Scenario 4: Preserve intent**
     - **Given** the recording expresses a particular intention
     - **When** the comment is prepared
@@ -264,11 +269,11 @@ A presentation photo captioned “오늘 발표 끝 ㅋㅋ” supports saying th
 - **Scenario 5: Publish the reviewed draft**
     - **Given** I have reviewed the prepared comment
     - **When** I choose “가족에게 보내기”
-    - **Then** that reviewed text is published under the original post with my identity and a successful result is shown. Sending the same voice draft again produces one published comment, not an additional copy.
+    - **Then** the comment is published under the original post with my identity and exactly the reviewed text, including any emoji I added. A successful result is shown. Repeated submission of the same voice draft returns the same published comment.
 - **Scenario 6: Speak again or cancel**
     - **Given** a voice draft is ready
     - **When** I choose Speak again or leave without sending
-    - **Then** that draft is not published. **다시 말하기** returns to idle and waits for an explicit start. Back leaves without publication.
+    - **Then** the draft stays unpublished. **다시 말하기** lets me replace the recording. Leaving the review without sending exits without posting it.
 - **Scenario 7: No usable speech or failed recording**
     - **Given** microphone access is denied, recording fails, or speech cannot be recognized within the supported input limit
     - **When** I attempt to prepare a reply
@@ -276,7 +281,7 @@ A presentation photo captioned “오늘 발표 끝 ㅋㅋ” supports saying th
 - **Scenario 8: Processing or publication failure**
     - **Given** transcription, comment preparation, or publication fails
     - **When** the result is shown
-    - **Then** the app reports failure rather than success. A failed publication keeps the reviewed draft available in the open review screen so I can send it again.
+    - **Then** the app shows an error and lets me recover. If publication fails after submission, the retry uses the same reviewed text, including my edits.
 - **Scenario 9: Shared visibility and ordering**
     - **Given** comments have been published
     - **When** any member of the room opens or revisits the post
@@ -288,11 +293,11 @@ A presentation photo captioned “오늘 발표 끝 ㅋㅋ” supports saying th
 - **Scenario 11: Confirmed comment feedback**
     - **Given** I have sent a typed comment or confirmed a reviewed voice comment
     - **When** the service confirms publication
-    - **Then** the Android standard comment sheet confirms a typed send in place and reloads the comments. Detail and reviewed reply flows show "댓글을 달았어요!" with the completion animation after waiting ends, then return to the post and comments. A failed send shows an error and keeps the draft.
+    - **Then** Android shows confirmation after the server acknowledges the send. The standard comment sheet confirms in place. The inline **댓글을 남겼어요** notice fades after about three seconds. A failed send keeps the entered text available and shows an error.
 
 **Notes:**
 
-“대협이 고생했다고 전해줘” may become “대협아 수고 많았다”; “올 수 있으면 와” must not become “꼭 와”. Exact phrasing may vary while meaning stays intact. The current flow publishes text, not the original recording. Android ordinary replies do not directly edit recognized/prepared text; the user can speak again. Web ordinary replies permit correction of the transcription before requesting a rewrite, then require review/confirmation of the final draft. Browser recording has a two-minute/5 MiB boundary; the 60-second criteria above describe Android. Recognized speech used for preparation is limited to 2,000 characters. Typed comments and text/photo uploads do not yet have the same confirmed duplicate-prevention behavior as a repeated send of one voice draft.
+“대협이 고생했다고 전해줘” may become “대협아 수고 많았다”; “올 수 있으면 와” must not become “꼭 와”. Exact phrasing may vary while meaning stays intact. The current flow publishes text, not the original recording. Android allows the prepared reply to be edited before sending. The dedicated review shows the original transcription separately. Web ordinary replies permit correction of the transcription before requesting a rewrite, then require review/confirmation of the final draft. Browser recording has a two-minute/5 MiB boundary; the 60-second criteria above describe Android. Recognized speech used for preparation is limited to 2,000 characters. Typed comments and text/photo uploads do not yet have the same confirmed duplicate-prevention behavior as a repeated send of one voice draft.
 
 #### User Story 5: Read or listen to the nightly Daily Digest
 
@@ -340,12 +345,16 @@ A presentation photo captioned “오늘 발표 끝 ㅋㅋ” supports saying th
     - **Given** a Digest finishes after I opened the screen or the current date changes
     - **When** I reopen the view or select the relevant date
     - **Then** I can retrieve its current state. Digest refresh and date selection are explicit. An overdue result can also be prepared when its date is requested, and an early request cannot generate it before the cutoff.
+- **Scenario 11: Change dates in elderly mode**
+    - **Given** I am viewing Day or its written story on elderly Android
+    - **When** I choose Previous or Next, or select a date from the written story’s calendar
+    - **Then** day-step controls change the date in the current view. Next cannot go beyond today. Selecting a date in the story calendar keeps me in the written story for that date.
 
 **Notes:**
 
 The daily time can be set outside evening hours for testing or family preference. “Nightly” describes the default use case, not a restriction on valid times. Daily is the only committed period. Skipped-date coverage, automatic refresh, and broader schedule-change behavior remain review items rather than guarantees of gap-free historical backfill.
 
-The Day screen pairs a month calendar and selected-day thumbnails with separate story and audio actions. The Day preview can show recent news from the selected Korean calendar day while the Digest is being prepared. The completed story's sources follow the configured cutoff interval.
+In elderly Android mode, the Day preview shows the selected date’s photos or text-only tiles above the read and listen actions. The preview can show news from the selected Korean calendar day while the Digest is being prepared. The completed story’s sources follow the configured cutoff interval.
 
 #### User Story 6: Manage my account and return to my family
 
@@ -400,7 +409,11 @@ The Day screen pairs a month calendar and selected-day thumbnails with separate 
 - **Scenario 12: Choose a screen mode**
     - **Given** I am registering or using settings
     - **When** I choose the standard or elderly screen
-    - **Then** the client remembers my choice for this account locally and uses the corresponding feed and navigation.
+    - **Then** the client remembers my choice for this account locally and uses the corresponding feed and navigation. Elderly Android shows **소식**, **오늘 하루**, and **가족 추억** tabs and a dedicated **도움말** button.
+- **Scenario 13: Return to the tab that opened Settings**
+    - **Given** I opened Settings from News, Day, or Family Memories on Android
+    - **When** I go back without changing account or family room
+    - **Then** the app returns to the originating tab. It keeps the selected Day date or the Family Memories search state where available. Room selection exceptions are listed in Appendix A.
 
 **Notes:**
 
@@ -408,14 +421,14 @@ A personal password is different from the shared family invitation password. Reg
 
 #### User Story 7: Ask about the current family post
 
-**As a** family member, **I want** to ask the assistant about a selected post, **so that** I can understand expressions, photos or family context without publishing my question as a comment.
+**As a** family member, **I want** to ask a private question about a selected post, **so that** I can understand expressions, photos, or family context.
 
 **Acceptance Criteria:**
 
 - **Scenario 1: Open a contextual question**
-    - **Given** the assistant has a current news post
-    - **When** I choose “이 소식 물어보기”
-    - **Then** a conversation shows that post's author/preview and a question field. Opening/moving the assistant does not submit a request. The family voice-reply action remains separate.
+    - **Given** I am viewing a family post
+    - **When** I open its question control or choose the contextual question from the standard-mode assistant
+    - **Then** I can ask about that specific post. Elderly mode offers the question action from the post. Web detail offers a question field for the post. The app waits for explicit submission and keeps family replies separate.
 - **Scenario 2: Submit and follow up**
     - **Given** a non-blank question of at most 1,000 characters
     - **When** I submit it
@@ -428,10 +441,14 @@ A personal password is different from the shared family invitation password. Reg
     - **Given** a question draft, a failed request or an open conversation
     - **When** failure is reported or I close/navigate away
     - **Then** errors retain the correctable draft while open, closing dismisses pending presentation and stale results do not repaint another screen. No family post/comment is created.
-- **Scenario 5: Current-post controls**
-    - **Given** the assistant offers question, listen/stop, summary and memory actions
+- **Scenario 5: Current-post controls in standard mode**
+    - **Given** the standard-mode assistant is showing contextual actions
     - **When** I scroll to another post or move the mascot
-    - **Then** paging updates the current-post target and closes its menu; movement changes only the mascot position. Listening/summary operates on the selected post, and memory search is a separate room-wide action.
+    - **Then** scrolling updates the contextual target and closes the menu. Moving the mascot alone keeps the post target. Family Memories searches the selected room.
+- **Scenario 6: Revisit web questions**
+    - **Given** I previously asked about a post in a desktop browser with local storage available
+    - **When** I revisit that post in the same browser, account, and family room
+    - **Then** recent questions and answers for that post are available from its local history. Logout clears the account’s local history.
 
 #### User Story 8: Find family memories and open their sources
 
@@ -440,7 +457,7 @@ A personal password is different from the shared family invitation password. Reg
 **Acceptance Criteria:**
 
 - **Scenario 1: Search the selected family**
-    - **Given** I have selected a room and open **추억**, its assistant shortcut or web memories
+    - **Given** I have selected a room and open **추억** in standard Android, **가족 추억** in elderly Android, or Family Memories on the web
     - **When** I submit a non-blank question of at most 1,000 characters
     - **Then** a visible pending state leads to an answer grounded in that family's organized records.
 - **Scenario 2: Inspect supporting posts**
@@ -463,6 +480,14 @@ A personal password is different from the shared family invitation password. Reg
     - **Given** search fails, my session expires or I navigate away
     - **When** the result is handled
     - **Then** a failed open search keeps its question and allows retry/re-login, navigation discards stale callbacks, and no unauthorized original text/photos are disclosed. A multi-room account's search in A cannot display B evidence simply because it also belongs to B.
+- **Scenario 7: Dismiss the Android keyboard**
+    - **Given** my question is in the input field and the keyboard is open
+    - **When** I choose **키보드 닫기**
+    - **Then** the keyboard closes and the question remains in the input. Closing the keyboard does not submit a search.
+- **Scenario 8: Reopen a recent web search**
+    - **Given** I previously ran a search in a desktop browser with local storage available
+    - **When** I choose a recent question in the same browser, account, and family room
+    - **Then** the browser shows the saved answer and locally retained source cards without repeating the search. Logout clears this account’s recent searches on that browser.
 
 #### User Story 9: Participate in daily family conversation
 
@@ -493,7 +518,7 @@ A personal password is different from the shared family invitation password. Reg
 - **Scenario 6: Edit my answer**
     - **Given** I already answered
     - **When** I choose Edit and save a new valid response
-    - **Then** that answer is updated, not duplicated, and others' answers remain unchanged. Choice/weather options remain visible after saving with my selection marked; shared discussion is not duplicated under each answer.
+    - **Then** the existing answer is updated and others’ answers stay unchanged. Choice and weather options keep my selection marked. Shared discussion stays with the question.
 - **Scenario 7: Preserve unsent Android work**
     - **Given** I have unsent choices/custom text/reason/tiers/comment
     - **When** I close/reopen the same question or return from another feature
@@ -510,6 +535,14 @@ A personal password is different from the shared family invitation password. Reg
     - **Given** simultaneous first access or members from other rooms
     - **When** they load or modify questions
     - **Then** the room/day still has one question and each member one answer; a conflict can report retry without an orphan publication. Only room members can read/discuss/answer, and one member cannot overwrite another's answer.
+- **Scenario 11: Confirm a saved answer on Android**
+    - **Given** I submit an answer from the editor
+    - **When** the service confirms the save
+    - **Then** the editor closes and shows **답변을 남겼어요** with the saved answer. **수정** reopens the editor with the saved content. If saving fails, the editor keeps the draft and shows an error.
+- **Scenario 12: Confirm a posted question comment on Android**
+    - **Given** I submit a comment on a question
+    - **When** the service confirms the send
+    - **Then** the comment appears in the discussion and **댓글을 남겼어요** fades after about three seconds. If sending fails, the composer keeps the draft and shows an error.
 
 **Notes:**
 
@@ -884,7 +917,7 @@ This revision records implemented behavior without treating code integration as 
 | OD-01 / Digest | Default 21:00 KST, cutoff-based stories, calendar selection, and elderly day-step controls. | Alpha testers reported mismatches between the selected day, photos, and available story. Investigate date, cutoff, and cache behavior. Backfill, automatic rollover, attribution, and latency checks remain open. |
 | OD-02 / tree | Stable tree positions, contextual additions, up to ten children per parent on new additions, expanded kinship and versioned atomic joins. | Correcting existing links/claims, unsupported kinship and retained slot-database conversion. |
 | OD-03 / accounts | Personal re-login, saved Android identities, expiry/logout, name/password/reading-voice changes. | Password/room-password reset, account recovery and cross-device drafts/preferences. |
-| OD-04 / accessibility | Standard and elderly modes, guided help, visible keyboard-safe comment actions, desktop browser. | Physical-phone/older-adult tasks, tutorial discoverability, contrast/touch/type measurements. |
+| OD-04 / accessibility | Standard and elderly modes, guided help, visible keyboard-safe comment actions, desktop browser. | Physical-phone tests with older adults, tutorial discoverability, and contrast/touch/type measurements. The Android Settings description still points elderly users to the assistant for Day and Memories and needs to match the tabs. |
 | OD-05 / media | Text or up to five ordered photos, additive camera/gallery selection and 100-million-pixel guard. | Reproduce intermittent upload failures reported in UAT, measure large-input latency/memory and address uncertain-result duplicates. |
 | OD-06 / recording | Android replies wait for explicit Start, stop at 60 seconds and require final review. Both composers allow reviewed voice captions. | Physical-device microphone and playback, platform-specific latency, and broader interruption/draft recovery. |
 | OD-07 / periods | Daily Digest with calendar/check/retry. Android question reminders at 20:00 KST. | Digest scheduling and owner-control retests, other Digest periods and sustained worker operation. |
@@ -905,7 +938,7 @@ See [Testing Documentation](Testing-Documentation) for measured results and targ
 
 ## Appendix B Acceptance Test Data
 
-Use one consistent family scenario across interface review, generated-output evaluation, and integration testing. The acceptance inputs below retain the previous baseline. The Iteration 5 regression checks that follow cover the updated controls and flows.
+Use one consistent family scenario across interface review, generated-output evaluation, and integration testing. The scenarios below cover the current product. For the acceptance criteria and results of earlier UAT runs, use the records linked in Section 5.
 
 | Material / scenario | Required checks |
 | --- | --- |
@@ -925,7 +958,7 @@ Use one consistent family scenario across interface review, generated-output eva
 | Two family members on separate devices, another room's member and a non-member | Shared confirmed content after reload; private room boundary; actual playback; no unconfirmed draft disclosure. |
 | Text-only and multi-photo posts before, exactly at and after a known cutoff | Correct Digest interval, author attribution, inclusion of eligible text, available source photos, and no outside-interval source photos. |
 | 00:00 cutoff, completed/empty/failed Digest, time moved later after today's empty result | Correct date label, no early generation, preserve completed summary, extend eligible empty window, retry original failed interval. |
-| Header, profiles and account/voice views in both screen modes | Standard News/Day/Memories, elderly Write/assistant navigation, owner-only time, saved mode and voice, and no stale preview after changing selection. |
+| Header, profiles and account/voice views in both screen modes | Standard News/Day/Memories and labelled elderly tabs/Help, owner-only time, saved mode and voice, and no stale preview after changing selection. |
 | Selected post, scrolling, moving assistant, follow-up question, insufficient evidence and API failure | Captured post context, bounded dialogue, draft/error/close behavior and no family comment publication. |
 | Memory answer with cited, empty, unknown, duplicate, missing and older provenance; member joined to two rooms | Exact room-only original cards in citation order; explicit-empty behavior; partial-error notice; Android answer/draft/scroll restoration; no guessed links. |
 | Choice/Other, short text, mood weather, all tier grades, text/voice discussion and history | Read-before-answer, valid custom text/reasons, one editable answer, voice remains an editable draft, past editing and no news/Digest/memory contamination. |
@@ -971,7 +1004,7 @@ Revision v1.5 was prepared on **2026-11-20** by comparing the local `iteration-3
 | Voice captions and notifications | [Android voice input](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/f7d6039d80d7fbf91e67f7ae3d1a737d3dc24c46/client/app/src/main/java/kr/talkdock/app/ui/PostVoiceInput.kt), [Push behavior](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/f7d6039d80d7fbf91e67f7ae3d1a737d3dc24c46/README.md#android-push-notifications) |
 | Desktop and maintenance | [Web client](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/f7d6039d80d7fbf91e67f7ae3d1a737d3dc24c46/web/assets/app.js), [web API adapter](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/f7d6039d80d7fbf91e67f7ae3d1a737d3dc24c46/web/assets/api.js), [Nginx](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/f7d6039d80d7fbf91e67f7ae3d1a737d3dc24c46/deploy/nginx/nginx.conf) |
 
-Revision v1.6 uses [`iteration-5-demo` at `3062f6e`](https://github.com/snuhcs-course/swpp-2026-project-team-12/commit/3062f6e03a7f2c7c13a62b074e2b24137ab05094). The core UAT stories selected by the end of Iteration 3 and their acceptance criteria remain the reference for UAT. The UI updates and additional regression checks above reflect the Iteration 5 implementation.
+Revision v1.6 uses [`iteration-5-demo` at `3062f6e`](https://github.com/snuhcs-course/swpp-2026-project-team-12/commit/3062f6e03a7f2c7c13a62b074e2b24137ab05094). Revision v1.7 also aligns the product stories and acceptance criteria with that commit. The course freezes the core UAT stories selected by the end of Iteration 3. The [prior specification](https://github.com/snuhcs-course/swpp-2026-project-team-12/wiki/Requirements-and-Specifications/e9414af1238b036c1e10e7a5f13609538d270275#52-user-stories) and the [UAT record](Testing-Documentation#6-acceptance-testing) retain the earlier reference for interpreting completed UAT runs.
 
 | Iteration 5 change | Evidence |
 | --- | --- |
