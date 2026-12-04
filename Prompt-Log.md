@@ -123,3 +123,26 @@ These inputs come from the four contributors' Iteration 4 notes. The Korean word
 | Junha Ham | **Use the voice selected at signup for spoken guidance** · Contributor-supplied input text<br>이거 elevenlabs 목소리: 초기 회원가입 시 설정하는 목소리로 나오게끔 할 수도 있나? |
 | Junha Ham | **Keep the family-tree behavior from PR 71** · Contributor-supplied input text<br>가계도는 PR 71 방식으로 유지하고, 우리가 수정한 나머지 항목들만 반영해서 PR 준비해줘. |
 | Junha Ham | **Start recording with a button press** · Contributor-supplied input text<br>좋아. 4번도 버튼을 눌러 녹음 시작하는 방식으로 바꾸고, 정리한 수정안대로 구현해줘. |
+
+## Iteration 5
+
+These inputs come from the four contributors' Iteration 5 notes. The Korean wording and any ellipses are preserved as supplied.
+
+| Contributor | Prompt |
+|---|---|
+| Hong, Jeongah | **Improve comment and story screen layout** · Contributor-supplied input text<br>이야기 읽기에서도 밖에서처럼 전날/다음날 넘기는 식으로 선택할 수 있도록 통일하자 |
+| Hong, Jeongah | **Place photos above the story actions** · Contributor-supplied input text<br>사진이 위에 보이고 그 아래에 이야기 읽기/듣기가 나오도록 해줘 |
+| Hong, Jeongah | **Separate and align story buttons** · Contributor-supplied input text<br>이야기 듣기와 이야기 보기 버튼 사이에 틈이 있도록 하고, 두 버튼의 크기가 동일했으면 좋겠어 |
+| Hong, Jeongah | **Unify older-adult story button wording** · Contributor-supplied input text<br>어르신 하루에서도 ‘글로 읽기’를 ‘오늘 이야기 보기’로 바꿔줘 |
+| Ham, Junha | **Fade the comment completion notice** · Contributor-supplied input text<br>댓글을 남겼어요가 표시되면 몇 초 뒤에 사라져? 사라지는 기능 없으면 3초 뒤에 스르륵 사라지게 해줘. |
+| Ham, Junha | **Separate comment editing and completion feedback PRs** · Contributor-supplied input text<br>댓글 수정 및 이모지 추가와 댓글 작성 완료 먼저 PR 올려줄래? |
+| Ham, Junha | **Submit Today’s Question save feedback next** · Contributor-supplied input text<br>다음 PR로 이어서 “구현한 답변 저장 완료 안내” 올려줘 |
+| Ham, Junha | **Preserve UAT criteria while updating the requirements wiki** · Contributor-supplied input text<br>기존 UAT User Story와 Acceptance Criteria는 그대로 두고, 정리한 수정안을 iteration-5-demo 최신 커밋 기준으로 GitHub R&S 위키에 영어로 반영해줘. Beta ANR 목표도 Crashlytics 세션 기준 <1%로 적어줘. |
+| Kim, Daehyeop | **Keep the existing Waitress deployment** · Contributor-supplied input text<br>그러면 Gunicorn 안 한다고 생각하고 명세 수정/보완해줘 |
+| Kim, Daehyeop | **Add standby replication status to the dashboard** · Contributor-supplied input text<br>이제 대시보드(html)에 이중화 잘 되고 있나 (마지막 이중화 시각) 도 보여주게 해줘 |
+| Kim, Daehyeop | **Update the existing operation sheet instead of creating a new document** · Contributor-supplied input text<br>아니 /home/swpp26-13/talkdock/CHEETSHEET.md를 수정하라고 docs 자꾸 추가하지말고 |
+| Kim, Daehyeop | **Visualize response-time distributions** · Contributor-supplied input text<br>reponse time 시각화해줘. 분포좀 보게 |
+| Lee, Jangha | **Improve Android UI feedback and keyboard behavior** · Contributor-supplied input text<br>가족 추억에서 키보드 닫기 버튼을 만들고, 키보드가 내려가도 질문이 유지되도록 해줘. |
+| Lee, Jangha | **Restore navigation and selected state** · Contributor-supplied input text<br>설정에서 뒤로가면 소식 탭으로 이동하는 문제가 있으니 들어오기 전의 오늘 하루 또는 가족 추억 탭으로 복귀하도록 해줘. |
+| Lee, Jangha | **Keep Android changes within scope** · Contributor-supplied input text<br>Android와 웹을 함께 수정하던 기존 방식이 아니라 이후 변경은 Android에만 적용하도록 명시해줘. |
+| Lee, Jangha | **Review CI failures and UI-test synchronization** · Contributor-supplied input text<br>CI가 반복해서 실패하니까 키보드 처리와 UI 테스트의 화면 상태를 읽는 시점 및 스레드를 점검하고 테스트 보조 코드도 수정해줘. |
