@@ -1,5 +1,3 @@
-# Design-Documentation
-
 # T12 - Talk Dock Design Documentation
 
 ## Contents
@@ -22,14 +20,15 @@
 | Rev 1.1 | 2026-10-22 | Reconciled the Iteration 2 architecture and code: personal accounts and profile changes, canonical family membership, text-only/multi-photo posts, gallery selection and bounded image loading, sequential publication feedback, feed refresh, updated UI, direct post summaries, family-scoped memory construction/retrieval, and current API/data models. Added diagrams, runtime dependencies, explicit limitations and two current pattern examples. |
 | Rev 1.2 | 2026-11-06 | Reconciled Iteration 3: Android photo-letter UI/assistant, desktop web, multiple family rooms, versioned family trees, JSON images, post QA, cited memories, daily questions, account TTS voices, author-grouped Digests, persistent search workers, episode retrieval and Nginx deployment. |
 | Rev 1.3 | 2026-11-20 | Updated for Iteration 4: screen modes and guided help, Android push delivery, voice post composition, additive photo selection, family-tree layout and kinship, and account and post interaction fixes. |
+| Rev 1.4 | 2026-12-04 | Reconciled the Iteration 5 implementation: automatic construction supervision, bounded Post QA evidence selection, Android navigation and accessibility updates, editable voice replies, saved-answer/comment feedback, telemetry, diagnostic reports, and standby snapshot replication. Updated design patterns and implementation references. |
 
 ## 2. Purpose and Design Scope
 
 Talk Dock (토닥) supports asynchronous family communication in Korean through an Android app and a desktop web client. Members share text/photos, listen to explanations, prepare reviewed voice comments, ask about posts or family memories, answer daily conversation questions, and catch up through Daily Digests.
 
-This document describes the merged `iteration-4-demo` implementation at `f7d6039d80d7fbf91e67f7ae3d1a737d3dc24c46`, reviewed on 2026-11-20 against the `iteration-3-demo` branch tip `7a8df58`.
+This document describes the merged `iteration-5-demo` implementation at `3062f6e03a7f2c7c13a62b074e2b24137ab05094`, reviewed on December 4, 2026. The previous documented baseline was `f7d6039d80d7fbf91e67f7ae3d1a737d3dc24c46`. This is a source-code baseline; the deployed server and distributed APK must be identified separately.
 
-Iteration 4 adds standard and elderly modes, guided help, reviewed voice captions and Android push notifications. User scenarios and acceptance targets are in [Requirements and Specifications](Requirements-and-Specifications). Test plans and results are in [Testing Documentation](Testing-Documentation). Video, room leaving, arbitrary editing of existing tree links, password reset and fully voice-controlled navigation remain outside the implementation.
+Iteration 5 extends the existing standard and elderly modes with clearer navigation, keyboard-safe comments, editable voice-reply drafts, explicit save feedback, and consistent Day navigation. Operational additions include construction-worker supervision, correlated telemetry, in-app diagnostic reports, and verified SQLite/media snapshot replication to a standby host. User scenarios remain in [Requirements and Specifications](Requirements-and-Specifications); test plans, alpha feedback, and measured results remain in [Testing Documentation](Testing-Documentation). Video, room leaving, arbitrary editing of existing tree links, password reset, and fully voice-controlled navigation remain outside the implementation.
 
 ## 3. System Design
 
@@ -39,29 +38,42 @@ Django owns authentication, authorization, relational records, protected media a
 
 ```mermaid
 flowchart TB
-  A[Android client] -->|Bearer HTTP| P[Nginx proxy / HTTPS ingress]
+  A[Android client] -->|Bearer HTTP and operation ID| P[Nginx / HTTPS ingress]
   W[Desktop browser] -->|Same-origin HTTP| P
   P --> B[Django API and web assets]
-  P --> M[Static maintenance page / API JSON]
+  P --> M[Static maintenance responses]
   B --> D[(SQLite authoritative records)]
   B --> F[(Protected media and speech cache)]
-  B --> Q[Persistent in-process AI/search pool]
-  Q --> L[OpenAI text / vision / embeddings]
-  Q --> N[(Neo4j family memory)]
-  B --> E[ElevenLabs STT / TTS]
-  S[Separate Digest scheduler] --> D
-  S --> Q
-  C[Separate per-family construction worker] --> D
+  B --> Q[In-process AI and search pool]
+  Q --> L[OpenAI]
+  Q --> N[(Neo4j derived family memory)]
+  B --> E[ElevenLabs STT and TTS]
+  C[Construction supervisor and family workers] --> D
   C --> L
   C --> N
-  U[Separate push worker] --> D
-  U --> FCM[Firebase Cloud Messaging]
-  FCM --> A
+  S[Digest scheduler] --> D
+  S --> Q
+  U[Push worker] --> D
+  U --> FC[Firebase Cloud Messaging]
+  FC --> A
+  A --> AT[Firebase Analytics and Crashlytics]
+  B --> BR[Diagnostic reporting]
+  BR --> D
+  BR --> F
+  B --> T[Structured server telemetry]
+  C --> T
+  S --> T
+  U --> T
+  T --> V[Loopback operations dashboard]
+  D --> R[Snapshot replication worker]
+  F --> R
+  R -->|Verified transfer over SSH| SB[Standby snapshot storage]
+  R --> T
 ```
 
 Room-wide routes require `X-Family-Room`, verified against the authenticated account's memberships. Post-ID and daily-question-ID routes instead authorize the object's actual room. Graph queries use the family selected by server authorization, never a model-selected ID. A multi-room user can intentionally access objects in any joined room; the selected-room header is not itself an access-control boundary.
 
-Nginx provides an optional local reverse proxy. The Digest scheduler, construction workers and push worker run separately. Search executes in a process-local pool and callers wait synchronously. External processing, server availability and network access remain runtime dependencies.
+Nginx provides the reverse-proxy and maintenance boundary. Search runs in a process-local pool and its callers wait synchronously. WSGI/ASGI startup also starts the construction manager when `GRAPHITI_AUTO_CONSTRUCTION` is enabled. Deployments can disable that automatic startup in API processes and run the explicit construction-supervisor command separately. Digest scheduling, push delivery, and snapshot replication have separate management-command entry points. The standby receives verified snapshots; replication does not start the standby application or automatically redirect traffic. Provider availability, correct credentials, process supervision, and durable storage remain operational dependencies.
 
 ### 3.2 Major components and responsibilities
 
@@ -78,12 +90,16 @@ Nginx provides an optional local reverse proxy. The Digest scheduler, constructi
 | API boundary | Method checks, bearer authentication, structured application errors and routing. | `apps/api.py`, `configs/urls.py` |
 | Application domains | Account, family, post, comment/draft, Digest and family-history services. | `apps/accounts`, `families`, `posts`, `replies`, `digests`, `searching` |
 | AI adapters | Feature prompts, synchronous application boundary, post-specific generation and generic retrieval flows. | `integrations/ai/provider.py`, `post_flow.py`, `flow.py`, `prompts.py` |
-| Memory construction | Describe ordered post media, persist description and add family-scoped episodes asynchronously. | `feed_description.py`, `ai_workers/construction_workers.py` |
+| Memory construction and supervision | Discover family rooms, supervise local per-family workers, synchronize the tree, and ingest news asynchronously. | `integrations/ai_workers/construction_manager.py`, `construction_workers.py`; `apps/telemetry/management/commands/run_construction_supervisor.py` |
 | Memory retrieval | Persistent worker-owned event loops/clients; family-bound fact/episode retrieval and cited evidence. | `ai_workers/searching_workers.py`, `searching_graphiti.py`, `episode_embeddings.py`, `apps/searching/evidence.py` |
 | Family graph projection | Deterministic SQL-person identity and rule-based relationship sync before post ingestion. | `integrations/utils/family_graph.py` |
 | Web delivery / maintenance | Allowlisted assets and static outage responses. | `configs/web.py`, repository `web/run.py`, `deploy/nginx/nginx.conf` |
 | Speech provider | HTTP STT/TTS calls, size checks, family/voice/text cache and protected MP3 responses. | `integrations/speech/provider.py`, `views.py` |
 | Android push | Session-bound device registration, durable delivery queue, FCM and post/question navigation. | `apps/notifications`, Android `notifications/` |
+| Client telemetry | Record controlled feature/stage metadata, screen mode, API outcomes, and crash context. | Android `data/Telemetry.kt`, `data/ApiClient.kt` |
+| Server observability | Correlate requests and jobs, retain structured logs, and expose operational status on a loopback dashboard. | `integrations/telemetry.py`, `apps/telemetry/` |
+| Diagnostic reporting | Collect an explicit user description, limited context, and an optional screenshot; support operator triage. | Android `ui/BugReportDialog.kt`; `apps/reports/` |
+| Standby replication | Build and verify SQLite/media snapshots, transfer them through SSH, and publish a validated standby generation. | `integrations/replication.py`, `replication_receiver.py`; `run_replication_worker` |
 
 Paths in the Android rows are under `client/app/src/main/java/kr/talkdock/app/`; backend rows are under `backend/`. Section 9 links the reviewed code snapshot.
 
@@ -102,7 +118,8 @@ Paths in the Android rows are under `client/app/src/main/java/kr/talkdock/app/`;
 | Web | Native browser ES modules, Fetch, MediaRecorder, Blob URLs and HTML audio; no Node build dependencies. | Same-origin desktop client; recording requires HTTPS or localhost. |
 | Embeddings | `text-embedding-3-small`. | Graphiti’s configured embedding model. |
 | Speech defaults | `ELEVENLABS_STT_MODEL=eleven_v4`, `ELEVENLABS_TTS_MODEL=eleven_multilingual_v2`; five `TTS_VOICES`, default key `m1`. | Account-selected Korean MP3 TTS at speed 0.85; speech models are environment-overridable. Removed/empty saved voice keys use the default. |
-| Push | Firebase Messaging 25.0.1 on Android, `firebase-admin>=7.1,<8` on the server. | Best-effort FCM data delivery for Android. |
+| Firebase client services | Firebase BoM `34.5.0` with Messaging, Analytics, and Crashlytics; Android Fragment KTX `1.8.6`; server `firebase-admin>=7.1,<8`. | Remote notifications and controlled production usage/crash reporting. Firebase configuration must match the built application ID. |
+| Server operations | Python structured logging, rotating gzip archives, SQLite backup API, SSH, and a loopback HTTP dashboard. | Correlation and diagnosis, bounded log retention, and standby snapshot transfer. Effective deployment settings and running processes must be recorded separately. |
 
 ### 3.4 Architectural decisions
 
@@ -120,18 +137,24 @@ Paths in the Android rows are under `client/app/src/main/java/kr/talkdock/app/`;
 | Explicit voice review before send | Recognition and rewriting can be wrong; drafting must not publish automatically. | More interaction steps, balanced by one Start/Finish recording control. |
 | Display-sized, viewport-driven image loading | A feed can contain many photos without retaining every decoded image or using full images as thumbnails. | Custom lifecycle/cancellation code and limited prefetching must be maintained. |
 | Management commands instead of a task broker | Run Digest, per-family construction and push delivery independently of the API. | Each process needs supervision. Push retries are persisted in SQLite. |
+| Correlate feature operations with server requests | Follow one user action across client stages, API calls, and backend jobs without logging its text or media. | Correlation IDs and allowlisted fields require consistent instrumentation; a success event is not evidence of answer correctness. |
+| Separate telemetry from user-submitted diagnostics | Routine logs need controlled metadata, while a user may deliberately describe a problem and attach a 그ㅡㄴscreenshot. | Reports can contain user content and require restricted handling; they must not be described as content-free telemetry. |
+| Supervised local construction workers | Discover new family rooms and restart stopped workers without requiring an operator to launch one command for each room. | Ownership remains host-local and lock-based; supervision is not a distributed durable task queue. |
+| Verified standby snapshots | Preserve recoverable relational data and referenced files without introducing a distributed primary database. | Replication is periodic and may lag; traffic switching, process promotion, and Neo4j recovery remain separate responsibilities. |
 
 ## 4. Design Details
 
 ### 4.1 Android state, navigation and device adapters
 
-`MainActivity` is a single-activity controller with programmatic Views. `navigation()` advances the page generation, closes transient panels, stops speech and recording, releases photo bindings and sets the back action. Standard mode shows **소식**, **하루** and **추억**. Elderly mode has one bottom **소식 쓰기** action and opens Day and Memories from the assistant. Settings provides screen, family-room and account switching.
+`MainActivity` remains a single-activity controller with programmatic Views. `navigation()` advances the page generation, closes transient panels, stops speech and recording, releases photo bindings, and sets the back action. Standard mode exposes **소식**, **하루**, and **추억**. Elderly mode exposes three larger labelled tabs: **소식**, **오늘 하루**, and **가족 추억**. Day and Memories remain accessible through the assistant as well. Settings provides screen-mode, family-room, and account switching.
 
-`FeedPostCard` presents news in a newest-first vertical feed. Standard cards show up to two caption lines, offer More on overflow and use accessible icon controls. Elderly cards show full captions, large labelled controls and inline comments. Inline comment requests are viewport-driven with at most two in flight and explicit retry. Standard comments use a bottom sheet. Elderly comments use post detail and restore the feed position on Back. The assistant follows the visible post and docks on the right in elderly mode. Question sheets capture the post and API client at open. `PhotoLetterDeck` remains in use for memory evidence.
+`FeedPostCard` presents news in a newest-first vertical feed. Standard cards show up to two caption lines, expose More on overflow, and use accessible icon controls. Elderly cards show full captions, large labelled controls, and inline comments. Inline comment loading remains viewport-driven, with at most two requests in flight and explicit retry. Standard comments open in a dialog containing `CommentSheetView`; the opaque panel separates the title, scrollable comment list, publication status, and composer. System-bar and IME geometry keep the composer and close control visible. On API 30 and later the sheet manages IME placement without an additional window pan/resize; older devices use resize compatibility. Closing the sheet preserves the underlying feed position. Elderly post-detail navigation also restores the originating feed position. The assistant follows the visible post and docks on the right in elderly mode. Question sheets capture the post and API client at open. `PhotoLetterDeck` remains in use for memory evidence.
 
 Foreground requests use a background executor and `busy` guard; summary work has a two-thread executor and images have two workers. Question/memory panels cancel owned requests and reject stale callbacks. UI updates run on the main thread. `ApiClient` normally uses 10-second connect/80-second read timeouts; history search uses 150-second reads. Legacy evidence lookup uses separate 10-second reads and a 30-second loop budget. These are not global deadlines for queued/multi-step workflows.
 
 `SessionStore` saves server, selected/saved account JSON, selected room and per-account screen mode in private `SharedPreferences`. Password fields disable hierarchy-state saving, and a debug-server change clears saved accounts. Activity state retains composer fields, reading position, question drafts and memory-return state where possible. Question restoration is scoped to account/server/room/question and memory state to account/server/room. Switching rooms clears post, photo, question, memory and feed state and resets the Digest date.
+
+The current main tab is remembered independently of temporary screens. Returning from settings restores Day with its selected date or Memories with its retained panel state instead of unconditionally opening the feed. This return state is scoped to the current account, server, and family room so that a switch cannot restore another context's content. Memories offers **키보드 닫기** in both modes while the IME is visible. Dismissal hides the keyboard without clearing the query or initiating a search; visibility and scrolling account for IME animation and older-window inset behavior.
 
 `Recorder` produces temporary mono AAC/M4A at 16 kHz/64 kbps with a 60-second limit. Voice replies wait for **말하기 시작**. The same control finishes recording or processes a retained recording after the limit. `Speaker` plays temporary MP3 asynchronously and deletes it on stop, completion or error. Navigation and backgrounding stop playback and capture.
 
@@ -164,6 +187,8 @@ erDiagram
   POST ||--o| DAILY_QUESTION : discussion_post
   DAILY_QUESTION ||--o{ QUESTION_ANSWER : receives
   USER ||--o{ QUESTION_ANSWER : answers
+  USER o|--o{ BUG_REPORT : optionally_identifies
+  FAMILY_ROOM o|--o{ BUG_REPORT : optionally_scopes
   ACCESS_TOKEN ||--o{ PUSH_DEVICE : registers
   PUSH_DEVICE ||--o{ PUSH_NOTIFICATION : queues
 ```
@@ -183,6 +208,8 @@ erDiagram
 | `DailyQuestion` | Unique `(room,date)`, one-to-one discussion post, frozen kind/options. | One question per room/Korean day. |
 | `QuestionAnswer` | Unique `(question,author)`, choice (100), `other_text` (100), text (1,000), tiers, source and timestamps. | One editable answer; discussion uses linked post comments. |
 | `PushDevice` / `PushNotification` | Unique installation and FCM token, session/binding, unique `(device,event_key)`, destination, status, claim, retry and expiry. | One delivery queue entry per receiving installation and event. |
+| `WorkItem` | UUID ID; kind/source key; operation/request IDs; queued, started, and completed timestamps; attempts and status; unique `(kind, source_key)`. | Correlation and progress records. User content remains in the source domain models; this record does not make all background work a durable queue. |
+| `BugReport` | Nullable user/room FKs; description; screen, app/device/OS versions and screen mode; diagnostic context; optional screenshot path; request ID; `new`/`triaged`/`resolved` status. | User-initiated diagnosis, including login failures. User and room deletion sets their report references to null. |
 
 `posts/0006_post_images.py` migrates cover and ordered extra images into `Post.images`, then removes `Post.image`/`PostPhoto`. Legacy `image_url` and single multipart `image` are API conveniences, not separate models. Family migrations instead begin directly with the tree schema and do not import the older slot database (section 6.2).
 
@@ -223,7 +250,7 @@ The base is `/api/`, with trailing slashes. Protected routes use `Authorization:
 | `POST posts/{id}/comments/` | Object; non-blank text up to 2,000 chars. | Typed comment ID; also question discussion. |
 | `POST posts/{id}/replies/transcribe/` | Object; audio header and at most 5 MiB. | Recognized text up to 2,000 chars; no publication. |
 | `POST posts/{id}/replies/prepare/` | Object; recognized text up to 2,000 chars. | Stored unposted rewritten voice draft. |
-| `POST replies/{id}/send/` | Draft author and its post-room membership. | One comment per draft; repeats return the same comment. |
+| `POST replies/{id}/send/` | Draft author and membership in its post's room. Optional JSON `text`: a non-blank string up to 2,000 characters. | Publishes the reviewed text, or falls back to stored `converted` when `text` is absent. One comment per draft; repeated sends return the existing comment rather than editing it. |
 | `GET speech/voices/`, `speech/voices/{key}/sample/` | Anonymous. | Configured list/default and stored MP3 preview (404 if absent); samples cached publicly for one hour. |
 | `POST speech/` | Room; non-blank text up to 4,000 chars. | MP3 using account-selected/default voice. |
 | `POST speech/transcribe/` | Room; multipart `audio`, validated header and at most 5 MiB. | Recognized text up to 2,000 characters for the post composer. |
@@ -234,6 +261,7 @@ The base is `/api/`, with trailing slashes. Protected routes use `Authorization:
 | `GET daily-questions/today/`, `history/` | Room; history accepts `before=YYYY-MM-DD`. | Today detail, or 30 rows/`next_before`; ensures today's question. |
 | `GET daily-questions/{id}/` | Object. | Frozen question, own/others' answers and shared comments. |
 | `PUT daily-questions/{id}/answer/` | Object; valid choice/text/tiers, optional reason/source/other text. | Upsert own answer and return detail; cannot change another member's answer. |
+| `POST reports/` | Anonymous permitted; JSON description/context or multipart description/context with an optional screenshot. Description is required and limited to 2,000 characters. | Returns report ID with HTTP 201. A valid bearer token optionally identifies the reporter; a room is attached only after membership validation. Context is filtered and screenshots are normalized. |
 
 `test_reply/` is public connectivity; `/` and allowlisted `/web/assets/<name>` serve the web UI. Voice previews contain no family content. Common failures are 400 invalid input, 401 session, 403 membership/invitation/owner, 404 missing object, 409 conflict, 415 content type, 405 method and 503 provider/publication availability. Unexpected exceptions are not automatically `APIError`.
 
@@ -294,15 +322,17 @@ sequenceDiagram
   A->>B: Prepare recognized text
   B->>L: Rewrite, optionally retrieve family context
   B-->>A: Stored unposted draft
-  Note over A: Read/listen, Send or Speak again or Cancel
-  A->>B: Confirm Send with draft ID
-  B-->>A: One stored comment for this draft
-  Note over A: Remove waiting, then completion animation
+  Note over A: Read and edit the draft; preview edited text
+  A->>B: Confirm Send with draft ID and reviewed text
+  B-->>A: Existing or newly stored comment for this draft
+  Note over A: Show saved feedback after server success
 ```
 
 Android opens the reply screen idle and starts capture only after **말하기 시작** and microphone permission. The same control finishes capture or processes a retained limit-stopped recording. **다시 말하기** returns to idle. Finishing sends the retained M4A file to the post-authorized transcription route. The backend checks size and header and forwards Korean speech to ElevenLabs. Missing speech yields a recoverable error. Framework buffering and provider retention are separate from app storage.
 
-The client sends recognized text to the separate prepare route. The backend supplies speaker, post author/caption and family-tree names to the correction prompt, optionally retrieves phonetic correction evidence, preserves intent/negation/dates/quantities/conditions, and stores `VoiceDraft`. Android displays the source post, recognized text and converted text, with optional speech playback. It offers Send and Speak again, with Back/navigation for leaving. Android does not directly edit recognized/prepared text; the web client allows transcription correction before requesting a rewritten draft, then requires confirmation of that draft. Only Send reaches `replies/{id}/send/`. The service checks author/room and uses the one-to-one draft relation plus `get_or_create()` inside a transaction, publishing the stored `converted` text exactly once for that draft rather than trusting replacement text from the client.
+The client sends recognized text to the prepare route. The backend supplies the speaker, post author/caption, and family-tree names to the correction prompt, may retrieve supporting family context, and stores an unpublished `VoiceDraft`. Android displays the recognized text separately from an editable proposed comment. Speech preview reads the field's current text, so edits and emoji can be reviewed before sending. Re-recording and cancellation remain available, and failed submission retains the reviewed text for retry.
+
+Only explicit confirmation reaches `replies/{id}/send/`. The client submits the reviewed text; the server validates that supplied text is non-blank and no longer than 2,000 characters. Omitting it preserves compatibility by using stored `converted`. Author/room checks and the one-to-one draft relation remain in force. `get_or_create()` inside a transaction ensures one comment per draft; retrying an already-published draft returns the same comment and does not replace its text. Comment-saved feedback is shown after the server confirms success. Draft creation and local submission enqueueing are not publication success.
 
 TTS authorizes the selected room and resolves the account's `tts_voice` through the server voice catalog. Registration and account editing preload and cache available samples in memory, and discard stale playback when the selection or screen changes. Post audio exposes Cancel during preparation and Stop during playback, with generation checks preventing late playback. The server cache key is SHA-256 over room ID, TTS model, voice ID and text. A set of 32 in-process locks reduces duplicate same-key work, and MP3 writes use a temporary file followed by `os.replace()`. The adapter validates audio type and a 16 MiB result limit. Server cache retention remains open.
 
@@ -328,7 +358,7 @@ flowchart LR
 | Feature | Path / model group | Bounds |
 | --- | --- | --- |
 | Post explanation | Text/photos, author, viewer relationship -> direct `SUMMARY`. | Ordered high-detail photos; no history retrieval; answer-token budget in `prompts.py`. |
-| Post QA | Post/question/dialogue -> `ANSWER` decision -> optional retrieval -> `ANSWER`. | One batch, at most five queries/five unique memory items selected round-robin; no second round. |
+| Post QA | Post/question/dialogue -> `ANSWER` decision -> optional retrieval -> `ANSWER`. | One retrieval batch, at most five queries, with separate budgets of five unique facts and five unique episodes selected round-robin. Episode evidence therefore cannot be crowded out by fact results. |
 | Voice correction | Recognized text/speaker/caption/family names -> `QUERY` decision -> optional retrieval -> `STT`. | At most three search calls; ambiguous corrections retain recognized wording. |
 | Daily Digest | Author-grouped posts/explicit photo association -> direct `SUMMARY`. | No retrieval; strict author-ID-keyed response; eight-post/eight-image photo budget. |
 | Family history | Search -> grounded `ANSWER` with source episode IDs. | Empty results return no-records; citations must exist in retrieved sources. |
@@ -336,6 +366,8 @@ flowchart LR
 | Construction | Confirmed tree sync -> describe news -> add episode/embedding. | Up to 100 new posts oldest first; five-second loop delay; `--once` one pass. |
 
 Search embeds a query once, runs fact BM25/cosine and episode BM25 plus custom cosine retrieval, and combines episode rankings with reciprocal-rank fusion. Results/sources remain filtered to `family_<room_id>`. Facts retain validity/invalidation times; episode `recorded_at` is not a factual validity interval. Full photo descriptions can therefore be found even when few useful fact edges were extracted.
+
+`ConstructionManager` supervises existing family rooms and discovers changes every five seconds or when woken after a committed room change. It starts local family threads, restarts stopped workers, and signals workers to stop for deleted rooms. WSGI/ASGI startup invokes the manager only when automatic construction is enabled; a separate `run_construction_supervisor` process can own it instead. The existing per-family OS lock prevents concurrent ownership on a host sharing the same lock directory. It is not a cross-host lease, and eventual graph availability still depends on correct Neo4j/provider configuration and successful ingestion.
 
 Construction takes a local OS family lock and builds graph indexes/constraints. `sync_family()` compares SQL tree/synced versions, maps confirmed people to stable graph UUIDs and projects rule-based relationships without LLM identity decisions. Unclaimed people are not projected as registered graph members. Successful sync records the processed version, leaving any concurrent newer change due. Historical descriptions/episodes are not rewritten by this projection.
 
@@ -373,7 +405,9 @@ Only news participates: comments, daily questions and answers are excluded. Inpu
 
 Strict JSON must contain exactly the expected author-ID keys with non-empty paragraphs. `digest_output.py` validates and normalizes whitespace; `Digest.summaries` stores `{author_id,text}` entries. The API supplies `[relationship - author_name]` prefixes from current relational data for each viewer. Event paragraphs are shared; viewer-relative labels do not require another model call. Old ready caches without structured summaries regenerate once in their stored interval.
 
-Both clients' **하루** views show a month calendar, selected-day thumbnails and separate story and audio actions. A prepared story uses the Digest's cutoff-based sources, including tiles for text-only posts. Before it is ready, the Day preview can show recent news dated that Korean calendar day. The Android header calendar uses the dates from Digest history plus today. Digest generation states, check and retry remain available through the story flow.
+Android standard mode shows a month calendar, selected-day news tiles, and separate **오늘 이야기 보기** and **오늘 이야기 듣기** actions. The actions have equal 56 dp height and a 12 dp gap; the listen control uses a compact primary presentation. Elderly mode uses previous/next-day controls in both the Day preview and written story, prevents stepping into the future, and places available news tiles above the story actions. The read action uses **오늘 이야기 보기** with consistent prominent text sizing. The written story retains a calendar shortcut, and a chosen date opens that date's story directly. Photo tiles open the source post; text-only tiles identify the author instead of showing an empty image box.
+
+A ready Digest uses its stored cutoff-window sources. Before readiness, the preview can instead use recent posts dated on the selected Korean calendar day. These are different selection rules; the UI changes do not redefine them as equivalent or change the backend interval. The date therefore remains a Digest cutoff label, not an unconditional midnight-to-midnight filter. The desktop web client's calendar-based view remains separately described in Section 4.12.
 
 ### 4.10 Security, privacy and failure boundaries
 
@@ -387,8 +421,14 @@ Both clients' **하루** views show a month calendar, selected-day thumbnails an
 | Media | Verified/normalized images; authenticated image endpoints; raw voice not a permanent app model. | Local media, speech cache and external-processing consent/retention need a complete lifecycle policy. |
 | Generated output | Explicit states/retries, reviewed voice drafts, source-grounded prompts and per-viewer caching. | Model correctness is not guaranteed; unhandled failures and queue pressure still need operational controls. |
 | Transport / outages | Release forbids cleartext; web uses same-origin CSP; Nginx serves static maintenance HTML/API JSON. | HTTPS ingress/certificates and process supervision remain deployment responsibilities. |
+| Automatic telemetry | Allowlisted operation/stage, timing, route, status, and mode metadata. The server formatter excludes arbitrary log messages and retains exception type/stack frames rather than exception text. | Instrumentation must keep text, prompts, transcripts, credentials, and media out of event fields. Operational identifiers remain access-controlled diagnostic data. |
+| User-submitted reports | Explicit description, filtered context with up to 40 recent events, and an optional normalized screenshot. The screenshot checkbox defaults to off. | Unlike routine telemetry, descriptions/screenshots may contain family content. Report access, retention, and deletion require operational policy. |
+| Anonymous reporting | A valid login is optional so login failures can be reported; account/room association is independently checked. The endpoint applies per-account and shared anonymous time-window limits. | These application-level count checks are not a complete abuse-prevention or infrastructure rate-limiting layer. |
+| Standby snapshots | SQLite backup/integrity checks, required post-image checks, manifest hashes, SSH transfer, and verified generation publication. | The copy contains real application data; replication does not provide zero data loss, automatic failover, or a backup of the Neo4j service. |
 
 Client-side `401` removes the current saved session and opens login with a re-login explanation. Other handled failures show a dialog or panel-specific error. Android error titles identify the action to take, including retrying voice processing or recording again. Empty/HTML 5xx, connection failures and timeouts have distinct notices. A 503 `code=maintenance` opens a recoverable overlay; reconnect uses safe connectivity GETs and never replays failed writes. Initial feed-load failure offers reload/return; failed pull-refresh preserves existing posts. Success animation appears only after a confirmed publication and never masks a failure. API errors use `no-store`; authenticated photos intentionally override this with private caching. Token/server changes clear in-memory photos, reducing reuse across account boundaries.
+
+Handled errors distinguish the failed task, available cause information, and a next action such as retrying, recording again, or reopening a failed operation. Longer waits can expose a slow-operation hint. Problem reporting is reachable from login, settings, and selected error states, so a failed session does not remove the reporting path. These messages describe recoverable application states; they do not prove the remote dependency has recovered.
 
 ### 4.11 Daily conversation questions
 
@@ -399,6 +439,8 @@ The first feed/today/history request ensures one question per room/Korean day wi
 Members may read before answering. Choice/weather permits one choice and optional reason; **기타** requires separate 1-100 character `other_text`. Text requires a non-blank answer up to 1,000 characters. Tier grades every option S/A/B/C with optional reason. Upsert maintains one answer per member/question. Shared discussion uses the linked post's comments. Daily answer/comment voice input transcribes into editable fields; it does not auto-publish or request ordinary post summary/QA.
 
 The Android preview reserves space below the header. Its unread marker compares an opaque change token from other members' answers/comments; opening clears it without participation. Closing/reopening preserves unsent choices, text, grades and comments within the same account/server/room/question, resolving today's question before restoration. These activities remain outside news cards, Digests and Graphiti post ingestion.
+
+After a successful answer save, the Android panel leaves editing mode, hides the keyboard, and renders the saved answer with **답변을 남겼어요**. **수정** explicitly reopens the editor. A failed save keeps the draft and displays the error instead of showing completion. Post and question comments similarly show saved feedback only after server confirmation. The existing one-answer-per-member contract and frozen question definition are unchanged.
 
 ### 4.12 Desktop web client
 
@@ -416,6 +458,16 @@ Django signals enqueue news for other room members, confirmed news comments for 
 
 Android refreshes registration on resume and token change. Account switching clears displayed notifications and updates the binding. The client checks the binding and user ID before displaying data messages, deduplicates event IDs and uses private lock-screen visibility. A tap verifies the target room and opens the post, its comments or the exact question, including in another joined room.
 
+### 4.14 Observability and diagnostic reporting
+
+Android `Telemetry` represents a feature attempt as an operation with a UUID. Feature-stage and API events carry controlled status, timing, retry, and request identifiers. The API adapter forwards operation correlation metadata, while Django middleware associates it with a validated/generated request ID and returns correlation headers. Server logs also attach job/service/version metadata. Nginx forwards request/operation IDs and logs normalized route, response status, and upstream timing metadata without query strings or request bodies. This supports diagnosis across components without logging request bodies or generated answers.
+
+`elder_mode` is attached when known, and tutorial/Digest stages distinguish entering a screen, progressing through a guide, and starting/ending playback. Edited voice drafts record a boolean `draft_edited`; the text itself is excluded. Firebase Analytics and Crashlytics are initialized only when Firebase configuration is available. Collection is disabled for ordinary debug builds and enabled for release builds and the explicit memory-demo debug package. Configuration and instrumentation support collection; they do not establish that a particular deployed build is sending data.
+
+Server logs rotate at 5 MiB by default, archive as gzip, and use a 30-day archive-retention default. `run_telemetry_dashboard` binds to loopback and validates the Host header; operators can access it through an authenticated SSH tunnel. It summarizes runtime, job, request, and replication state rather than exposing a public application dashboard.
+
+Diagnostic reports are a separate explicit submission. `BugReportDialog` collects a required description and controlled app/device/screen context, includes recent allowlisted events, and sends a screenshot only when selected. The API accepts reports without a valid session, associates a valid account and joined room when possible, and stores the report for operator triage. `bug_reports` supports listing, inspection, and status changes. Report descriptions and attachments are user-provided content, not ordinary content-free telemetry.
+
 ## 5. UI and Accessibility Design
 
 Both screen modes use white paper, warm coral and peach, beige supporting panels, photo cards and the child mascot.
@@ -432,7 +484,9 @@ Both screen modes use white paper, warm coral and peach, beige supporting panels
 
 Signup and settings can select elderly mode, which scales text and controls and retains its per-account choice locally. Native accessible tree buttons overlay routed parent and spouse connectors. Both clients keep existing people in stable positions as relatives are added, preserve pan and zoom, and keep the join action below the tree. The selected person exposes **+ 가족 추가**, and **전체 보기** fits the tree.
 
-Android guided help highlights real read, write and reply controls. Its example text appears as hints. Fixed spoken instructions use the account's reading voice with bundled audio fallback. The user can mute, close or replay the guide. Cues are static with animations disabled or touch exploration enabled. Web practice sends stay local. Both clients check the foreground feed for another member's news while the first reply lesson is pending.
+Android guided help highlights real controls and records progression separately from ordinary feature usage. The elderly first-use flow guides listening to a post, replying, asking about the post, and writing news. Day and Memories also provide contextual tab tours using their actual controls. Guidance can pause while an action is performed and continue when the relevant interaction completes. Instructions use the account's reading voice with bundled fallback; the user can mute, close, or replay guidance. Cues are static when animations are disabled or touch exploration is enabled. The three elderly tabs use larger persistent labels and a filled selected state. These Android changes do not imply identical web navigation or tour behavior.
+
+Web guided practice remains local for practice sends, and both clients check the foreground feed for another member's news while the first reply lesson is pending.
 
 Web adapts navigation/panels to browser widths, keyboard and reduced-motion settings; Android dp/sp targets are not browser measurements. Device, contrast and older-adult validation belong in Testing Documentation.
 
@@ -446,25 +500,38 @@ Web adapts navigation/panels to browser widths, keyboard and reduced-motion sett
 | Web launcher | `python web/run.py --host 127.0.0.1 --port 8000`; migrates by default, serves UI/API together. | `--skip-migrate`/`--no-reload` available; also uses development `runserver`. |
 | Search pool | Four persistent worker/client/event-loop sets per process by default. | No separate daemon, bounded queue or global workflow deadline. |
 | Digest scheduler | `python backend/manage.py run_digest_scheduler`; optional `--once`. | Separate process with 30-second loop delay, not complete historical backfill. |
-| Construction / Neo4j | `python backend/manage.py run_construction_worker --family-id <id>`; optional `--once`. | Local OS-locked worker per family; tree sync, news ingestion, embedding repair. |
+| Automatic construction manager | WSGI/ASGI startup when `GRAPHITI_AUTO_CONSTRUCTION=1`; discovers and supervises family workers. | Defaults to enabled. Workers still use host-local family locks and external provider/Neo4j connections. |
+| Separate construction service | `python backend/manage.py run_construction_supervisor`, or the `construction` role in `deploy/run-service.sh`. | Disable automatic construction in API processes when assigning ownership to this service. Manual `run_construction_worker --family-id <id>` remains available. |
 | Daily questions | Valid `backend/apps/posts/data/daily_questions.json`. | Lazy publication requires no AI call/scheduler; normal API startup still initializes search clients. |
 | Push worker | `python backend/manage.py run_push_worker`, optionally `--once`, with Firebase Application Default Credentials. | Requires the notifications migration and an Android build configured for the same Firebase project. |
 | Voice catalog/samples | `TTS_VOICES`, `TTS_DEFAULT_VOICE`, `generate_voice_samples`. | Stored previews need no new provider call; synthesis/transcription needs ElevenLabs. |
-| Nginx | `deploy/nginx/nginx.conf`; setup/prefix in repository web guide. | Loopback 8080 -> Django 8000; public HTTPS ingress is separate. |
+| Nginx | `deploy/nginx/nginx.conf`; setup/prefix in repository web guide. | Loopback 8080 -> Django/Waitress 8002 in the checked-in Nginx configuration; public HTTPS ingress is separate. |
+| Structured telemetry | Django request middleware, measured jobs, runtime state, and rotating local JSON logs. | Log paths, environment/version labels, maximum size, and archive retention are configurable. |
+| Operations dashboard | `python backend/manage.py run_telemetry_dashboard`, default loopback port 8765. | Loopback-only with Host validation; operator SSH access is separate from application authentication. |
+| Replication worker | `python backend/manage.py run_replication_worker`; default 60-second interval, 55-second cycle timeout, three retained snapshot generations. | Requires configured SSH access and a valid destination. Transfers SQLite/media; never starts the standby application. |
+| Report triage | Apply migrations, then use `python backend/manage.py bug_reports`. | Reports are stored in SQLite and optional screenshots under media storage; access and retention need operational control. |
 
 Repository `.env` is loaded without replacing existing process variables. Configure Django secret/debug/hosts, `OPENAI_API_KEY`, Neo4j URI/user/password, model groups and `ELEVENLABS_API_KEY` for the chosen environment. Keep credentials out of Wiki/assets/APKs. `PUBLIC_ORIGIN` validates an HTTPS origin without `/api/`, credentials, query or fragment.
+
+The service wrapper provides `api`, `push`, `construction`, `digest`, and `replication` roles. Its API role runs Waitress with configurable binding and thread count, and the systemd example provides a supervision template. Repository entry points describe available deployment arrangements; they do not identify the currently active server configuration.
+
+Neo4j connection settings must be updated together when the database endpoint or credentials change. Existing process environment variables take precedence over repository `.env`, so editing the file alone may not update a running service. Apply the effective configuration to the owning processes and verify connectivity before relying on memory retrieval. Credential values remain outside the wiki, APK, source tree, and diagnostic events.
+
+Snapshot replication uses SQLite's backup API and validates integrity plus the presence of post images referenced by the snapshot. Files are checked for changes while copied, included in a hash manifest, transferred over SSH, and validated by the receiver before publishing a new snapshot generation. An incomplete cycle does not replace the previously published generation. The worker does not overwrite the standby's running application database or start its processes. Operator promotion, traffic routing, credentials, compatible code, and Neo4j availability/recovery are separate concerns. Periodic copying can lag and does not guarantee zero data loss.
 
 Nginx checks `maintenance.flag` per request. Planned maintenance/upstream failure returns static web HTML or API 503 JSON with `code=maintenance`, `no-store` and `Retry-After: 60`; notice/assets remain reachable without Django. Django's feature-specific errors pass through. Proxy connect/read/send timeouts are 3/180/180 seconds, with a 200 MiB whole-request cap. These are deployment settings, not product latency guarantees; reconnect never automatically replays writes.
 
 ### 6.2 Client/server version alignment and migration
 
-Debug defaults to `http://10.0.2.2:8000/api/`, overridable by `talkDockApiUrl`; saved debug server preferences can outlive APK upgrades. Release derives HTTPS `/api/` from environment/repository `PUBLIC_ORIGIN` and fails the build if invalid/missing. `assembleApks` produces distribution `talkdock.apk` and `talkdock_local_dev.apk`. Release currently uses development signing, not a completed store-release process.
+Debug defaults to `http://10.0.2.2:8000/api/`, overridable by `talkDockApiUrl`; saved debug-server preferences can outlive APK upgrades. Release derives HTTPS `/api/` from environment/repository `PUBLIC_ORIGIN` and rejects an invalid/missing origin. `assembleApks` produces `talkdock.apk` and `talkdock_local_dev.apk`. Application ID, versionCode, and versionName can be overridden through `talkDockApplicationId`, `talkDockVersionCode`, and `talkDockVersionName`; repository defaults are not metadata for every distributed artifact. The checked-in release build type still uses the development signing configuration. The actual store/distribution signing procedure and certificate identity must therefore be recorded separately rather than inferred from this build file.
 
 Web uses its serving origin/shared backend; browser recording needs HTTPS or localhost. Nginx/HTTPS ingress/firewall, worker lifetimes and durable storage determine remote availability. A merge or APK installation does not deploy the backend.
 
 Remote push requires a matching `client/app/google-services.json` at Android build time and Firebase credentials on the server. Builds without the client config still support local development. Android 13 and later require notification permission, and settings exposes separate family activity and reminder channels. Delivery depends on FCM, device connectivity and Android restrictions.
 
 Family migrations start directly with the tree schema, without old slot-data import. Repository setup calls for resetting an older **disposable local** database before migration. A retained/shared database requires a separate backup/conversion plan; migrations alone must not be described as preserving those memberships. Post-image migration preserves cover/extra order; later migrations add voice selection, author summaries, daily questions/other text and the notification registration and queue tables. SQLite/media/graph snapshots need a consistent recovery policy.
+
+Iteration 5 adds telemetry and report migrations. Run migrations before serving endpoints that use these tables. A reproducible deployment record identifies the source commit, effective server configuration revision, and APK application ID/versionCode/versionName/hash. A source merge does not update an installed APK or restart the backend, and a version label alone does not establish which fixes are present.
 
 ## 7. Limitations and Implementation Roadmap
 
@@ -473,47 +540,60 @@ Family migrations start directly with the tree schema, without old slot-data imp
 | `MainActivity` coordinates most screens and state. | Android: separate screen/state ownership and cancellation scopes while keeping current navigation and accessibility behavior. Do not describe a future MVVM refactor as already implemented. |
 | No cross-device drafts or password reset. | Accounts/product: define recovery identity, reset UX and draft lifecycle separately from ordinary re-login. |
 | Multiple-room selection is implemented; leaving and slot-data import are not. | Define leave/ownership-transfer and conversion behavior; preserve room context/draft isolation. |
-| SQLite/local media and OS locks are host-local. | Operations/backend: define durable HTTPS hosting, backup, database choice, shared storage and cross-process job coordination before scaling. |
+| SQLite/media snapshots can be replicated, while database writes and family locks remain host-local. | Define and document standby promotion, traffic routing, acceptable replication lag, and Neo4j recovery. Snapshot transfer is not distributed transactional storage or automatic failover. |
 | Custom image loader and local preview caches. | Android: maintain visibility/generation cleanup and input bounds across screen changes, permissions and image shapes; consider a mature image library if lifecycle complexity grows. |
-| Worker pool has no explicit submission backpressure or end-to-end deadline. | Backend/AI: define admission limits, cancellation, process supervision and a durable job mechanism if traffic grows. |
+| Local construction supervision is implemented; the search pool still lacks explicit submission backpressure and an end-to-end deadline. | Define admission limits, workflow cancellation, and durable cross-host coordination before scaling. Worker restart alone does not guarantee exactly-once processing. |
 | Derived graph and speech files have no comprehensive update/delete lifecycle. | AI/backend/product: define rebuilding after profile/source changes, retention and deletion propagation across stores/providers. |
 | Post QA/history have Android/web entry points; evidence depends on ingested records. | Preserve citations, room filtering, uncertainty, partial-source recovery and cancellation. |
 | Password similarity/common checks may be hard for some users. | Product/accounts: agree usability/security policy; current validation stays in force until explicitly changed. |
 | News remains capped at 100. Post editing/deletion and changes to existing tree links remain open. | Define pagination, mutation ownership and graph deletion before extending APIs. |
+| User-submitted reports may contain descriptions and screenshots of family content. | Define operator access, retention, attachment deletion, and anonymous-report abuse handling separately from automatic telemetry. |
 
 The developer boundaries above are an implementation roadmap, not assignments to named teammates or a schedule. Coordination points include the post `images` response, personal-vs-room authentication, family selection, generated-text states and graph source identity. Performance results and test plans belong in Testing Documentation.
 
 ## 8. Design Patterns
 
-The course requests detailed pattern documentation for Iteration 5. The following two recognizable structures already exist in the reviewed code and provide an initial record; they should be revisited when later refactors are complete. They are not evidence that the app follows every formal role of a larger architectural framework.
+The reviewed implementation uses Decorator and Facade structures at the API and client-network boundaries. The following records identify their concrete roles, motivating problems, alternatives, benefits, and core implementation excerpts. These patterns describe the current code; they do not imply that the Android app has been refactored into MVVM or a full repository architecture.
 
 ### 8.1 Decorator - shared API boundary
 
 **Location:** `backend/apps/api.py`, used by the domain view functions.
 
-**Problem and choice:** Each view needs method/authentication/error handling without repeating those checks. The function decorator wraps the view instead of placing a separate copy in every handler. Unlike a route-wide anonymous assumption, `anonymous=True` is explicit for the small set of public entry points.
+**Problem and choice:** Domain views share method checks, bearer-token handling, application-error serialization, and cache defaults. Repeating these checks in every view would duplicate policy and make omissions easier. The configurable `api()` decorator wraps each callable while allowing an explicit method set and `anonymous=True` for selected routes. A global authentication middleware alone would not express each handler's method/public-access contract; the decorator keeps that choice next to the view. Per-resource authorization remains inside the domain operation.
 
 **Roles:** The view is the wrapped operation, `api()` is the configurable decorator factory, and `wrapped()` supplies the shared boundary before and after invoking the view. Django routing invokes the decorated callable.
 
 **Benefit:** Method handling, token validation, `APIError` serialization and cache defaults have one implementation. Per-resource authorization still belongs inside `post_for()`/domain services; the decorator alone does not prove room access.
 
-Core application excerpt (shared wrapper details omitted):
+Core wrapper excerpt (method and token checks abbreviated):
 
 ```python
-@api("POST")
-def text_comment(request, pk):
-    post = post_for(request, pk)
-    text = required(body(request), "text", 2000)
-    with transaction.atomic():
-        comment = Comment.objects.create(post=post, author=request.user, text=text)
-    return {"id": comment.pk}
+def api(*methods, anonymous=False):
+    def decorate(view):
+        @wraps(view)
+        def wrapped(request, *args, **kwargs):
+            # Method checks precede this excerpt.
+            try:
+                # Token checks for non-anonymous routes are omitted here.
+                result = view(request, *args, **kwargs)
+                response = result if hasattr(result, "status_code") else JsonResponse(result)
+            except APIError as error:
+                payload = {"error": error.message}
+                if error.field:
+                    payload["field"] = error.field
+                response = JsonResponse(payload, status=error.status)
+            if "Cache-Control" not in response:
+                response["Cache-Control"] = "no-store"
+            return response
+        return wrapped
+    return decorate
 ```
 
 ### 8.2 Facade - application HTTP operations
 
 **Location:** `client/app/src/main/java/kr/talkdock/app/data/ApiClient.kt`.
 
-**Problem and choice:** Screens need operations such as publishing photos and transcribing audio without constructing boundaries, streaming lengths, authentication headers or response parsing themselves. `ApiClient` supplies a small application-facing facade over `HttpURLConnection`; this lightweight choice avoids a separate networking framework in the current scope.
+**Problem and choice:** Screens need application operations without recreating multipart boundaries, authentication headers, upload progress, timeouts, or JSON/error parsing. `ApiClient` provides a facade over `HttpURLConnection` and the stream/JSON subsystem. Direct calls from each screen would duplicate protocol handling. A networking framework could offer declarative endpoints, but the current implementation keeps this responsibility in the existing lightweight adapter. This choice centralizes transport policy without claiming a complete domain repository or separating all state from `MainActivity`.
 
 **Roles:** `MainActivity` is the caller, `ApiClient` is the facade, and `HttpURLConnection` plus multipart/output streams form the underlying subsystem. `UploadPart` represents one streamed file part. `ApiException` conveys status-aware failure back to the screen.
 
@@ -522,34 +602,40 @@ def text_comment(request, pk):
 Core excerpt:
 
 ```kotlin
-fun uploadPost(photos: List<File>, caption: String): JSONObject =
+fun uploadPost(
+    photos: List<File>, caption: String,
+    onProgress: ((Int) -> Unit)? = null
+): JSONObject =
     multipartParts("posts/",
         photos.mapIndexed { index, file ->
             UploadPart("images", "photo-$index.jpg", "image/jpeg", file)
         },
-        mapOf("caption" to caption))
+        mapOf("caption" to caption), onProgress)
 ```
 
 ## 9. Implementation References
 
-The code links point to the reviewed `iteration-4-demo` revision.
+The code links identify the reviewed `iteration-5-demo` source revision, `3062f6e03a7f2c7c13a62b074e2b24137ab05094`. Source references do not establish the deployed server or installed APK revision.
 
 | Area | Snapshot reference |
 | --- | --- |
-| Android build and dependencies | [App Gradle configuration](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/f7d6039d80d7fbf91e67f7ae3d1a737d3dc24c46/client/app/build.gradle.kts) |
-| Screens, room confirmation, refresh and feedback | [MainActivity](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/f7d6039d80d7fbf91e67f7ae3d1a737d3dc24c46/client/app/src/main/java/kr/talkdock/app/MainActivity.kt) |
-| HTTP facade / local accounts | [ApiClient](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/f7d6039d80d7fbf91e67f7ae3d1a737d3dc24c46/client/app/src/main/java/kr/talkdock/app/data/ApiClient.kt), [SessionStore](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/f7d6039d80d7fbf91e67f7ae3d1a737d3dc24c46/client/app/src/main/java/kr/talkdock/app/data/SessionStore.kt) |
-| Selection / display | [PhotoSelection](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/f7d6039d80d7fbf91e67f7ae3d1a737d3dc24c46/client/app/src/main/java/kr/talkdock/app/ui/PhotoSelection.java), [PhotoCarousel](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/f7d6039d80d7fbf91e67f7ae3d1a737d3dc24c46/client/app/src/main/java/kr/talkdock/app/ui/PhotoCarousel.kt), [ViewportPhotoLoader](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/f7d6039d80d7fbf91e67f7ae3d1a737d3dc24c46/client/app/src/main/java/kr/talkdock/app/ui/ViewportPhotoLoader.kt) |
-| Routes and API decorator | [urls.py](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/f7d6039d80d7fbf91e67f7ae3d1a737d3dc24c46/backend/configs/urls.py), [api.py](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/f7d6039d80d7fbf91e67f7ae3d1a737d3dc24c46/backend/apps/api.py) |
-| Accounts / family admission | [Account services](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/f7d6039d80d7fbf91e67f7ae3d1a737d3dc24c46/backend/apps/accounts/services.py), [Family services](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/f7d6039d80d7fbf91e67f7ae3d1a737d3dc24c46/backend/apps/families/services.py) |
-| Post schema / persistence | [Post models](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/f7d6039d80d7fbf91e67f7ae3d1a737d3dc24c46/backend/apps/posts/models.py), [Post services](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/f7d6039d80d7fbf91e67f7ae3d1a737d3dc24c46/backend/apps/posts/services.py) |
-| Draft publication / Digest | [Reply views](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/f7d6039d80d7fbf91e67f7ae3d1a737d3dc24c46/backend/apps/replies/views.py), [Digest services](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/f7d6039d80d7fbf91e67f7ae3d1a737d3dc24c46/backend/apps/digests/services.py) |
-| AI routes and prompts | [Post flow](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/f7d6039d80d7fbf91e67f7ae3d1a737d3dc24c46/backend/integrations/ai/post_flow.py), [Generic flow](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/f7d6039d80d7fbf91e67f7ae3d1a737d3dc24c46/backend/integrations/ai/flow.py), [Prompts](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/f7d6039d80d7fbf91e67f7ae3d1a737d3dc24c46/backend/integrations/ai/prompts.py) |
-| Memory construction / search | [Construction worker](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/f7d6039d80d7fbf91e67f7ae3d1a737d3dc24c46/backend/integrations/ai_workers/construction_workers.py), [Search workers](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/f7d6039d80d7fbf91e67f7ae3d1a737d3dc24c46/backend/integrations/ai_workers/searching_workers.py), [Graphiti setup](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/f7d6039d80d7fbf91e67f7ae3d1a737d3dc24c46/backend/integrations/ai_workers/graphiti_client.py) |
-| Speech and environment | [Speech provider](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/f7d6039d80d7fbf91e67f7ae3d1a737d3dc24c46/backend/integrations/speech/provider.py), [Settings](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/f7d6039d80d7fbf91e67f7ae3d1a737d3dc24c46/backend/configs/settings.py) |
-| Web / deployment | [Web UI](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/f7d6039d80d7fbf91e67f7ae3d1a737d3dc24c46/web/assets/app.js), [Web serving](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/f7d6039d80d7fbf91e67f7ae3d1a737d3dc24c46/backend/configs/web.py), [Nginx](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/f7d6039d80d7fbf91e67f7ae3d1a737d3dc24c46/deploy/nginx/nginx.conf) |
-| Versioned tree / projection | [Tree joins](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/f7d6039d80d7fbf91e67f7ae3d1a737d3dc24c46/backend/apps/families/utils/tree.py), [Family projection](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/f7d6039d80d7fbf91e67f7ae3d1a737d3dc24c46/backend/integrations/utils/family_graph.py) |
-| Daily questions / evidence / Digest format | [Daily questions](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/f7d6039d80d7fbf91e67f7ae3d1a737d3dc24c46/backend/apps/posts/daily_questions.py), [Evidence](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/f7d6039d80d7fbf91e67f7ae3d1a737d3dc24c46/backend/apps/searching/evidence.py), [Digest output](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/f7d6039d80d7fbf91e67f7ae3d1a737d3dc24c46/backend/integrations/ai/digest_output.py) |
-| Android push and voice composition | [Push services](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/f7d6039d80d7fbf91e67f7ae3d1a737d3dc24c46/backend/apps/notifications/services.py), [Android push registration](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/f7d6039d80d7fbf91e67f7ae3d1a737d3dc24c46/client/app/src/main/java/kr/talkdock/app/notifications/PushRegistration.kt), [Voice input](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/f7d6039d80d7fbf91e67f7ae3d1a737d3dc24c46/client/app/src/main/java/kr/talkdock/app/ui/PostVoiceInput.kt) |
-
-This Markdown file embeds editable Mermaid diagrams for architecture, schema and runtime flows. Diagrams simplify framework internals; code and the data/API constraints define the reviewed implementation. Deployments and future refactors must update this document when those boundaries change.
+| Android build and dependencies | [App Gradle configuration](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/client/app/build.gradle.kts) |
+| Screens, room confirmation, refresh and feedback | [MainActivity](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/client/app/src/main/java/kr/talkdock/app/MainActivity.kt) |
+| HTTP facade / local accounts | [ApiClient](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/client/app/src/main/java/kr/talkdock/app/data/ApiClient.kt), [SessionStore](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/client/app/src/main/java/kr/talkdock/app/data/SessionStore.kt) |
+| Selection / display | [PhotoSelection](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/client/app/src/main/java/kr/talkdock/app/ui/PhotoSelection.java), [PhotoCarousel](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/client/app/src/main/java/kr/talkdock/app/ui/PhotoCarousel.kt), [ViewportPhotoLoader](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/client/app/src/main/java/kr/talkdock/app/ui/ViewportPhotoLoader.kt) |
+| Routes and API decorator | [urls.py](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/backend/configs/urls.py), [api.py](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/backend/apps/api.py) |
+| Accounts / family admission | [Account services](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/backend/apps/accounts/services.py), [Family services](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/backend/apps/families/services.py) |
+| Post schema / persistence | [Post models](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/backend/apps/posts/models.py), [Post services](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/backend/apps/posts/services.py) |
+| Draft publication / Digest | [Reply views](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/backend/apps/replies/views.py), [Digest services](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/backend/apps/digests/services.py) |
+| AI routes and prompts | [Post flow](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/backend/integrations/ai/post_flow.py), [Generic flow](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/backend/integrations/ai/flow.py), [Prompts](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/backend/integrations/ai/prompts.py) |
+| Memory construction / search | [Construction worker](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/backend/integrations/ai_workers/construction_workers.py), [Search workers](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/backend/integrations/ai_workers/searching_workers.py), [Graphiti setup](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/backend/integrations/ai_workers/graphiti_client.py) |
+| Speech and environment | [Speech provider](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/backend/integrations/speech/provider.py), [Settings](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/backend/configs/settings.py) |
+| Web / deployment | [Web UI](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/web/assets/app.js), [Web serving](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/backend/configs/web.py), [Nginx](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/deploy/nginx/nginx.conf) |
+| Versioned tree / projection | [Tree joins](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/backend/apps/families/utils/tree.py), [Family projection](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/backend/integrations/utils/family_graph.py) |
+| Daily questions / evidence / Digest format | [Daily questions](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/backend/apps/posts/daily_questions.py), [Evidence](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/backend/apps/searching/evidence.py), [Digest output](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/backend/integrations/ai/digest_output.py) |
+| Android push and voice composition | [Push services](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/backend/apps/notifications/services.py), [Android push registration](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/client/app/src/main/java/kr/talkdock/app/notifications/PushRegistration.kt), [Voice input](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/client/app/src/main/java/kr/talkdock/app/ui/PostVoiceInput.kt) |
+| Automatic construction supervision | [Construction manager](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/backend/integrations/ai_workers/construction_manager.py) |
+| Client operations and telemetry | [Telemetry](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/client/app/src/main/java/kr/talkdock/app/data/Telemetry.kt), [Comment sheet](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/client/app/src/main/java/kr/talkdock/app/ui/CommentSheetView.kt) |
+| Server observability and work tracking | [Telemetry integration](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/backend/integrations/telemetry.py), [WorkItem](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/backend/apps/telemetry/models.py), [Dashboard](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/backend/apps/telemetry/dashboard.py) |
+| Diagnostic report schema and API | [BugReport](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/backend/apps/reports/models.py), [Report endpoint](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/backend/apps/reports/views.py) |
+| Replication and service roles | [Replication worker](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/backend/apps/telemetry/management/commands/run_replication_worker.py), [Receiver](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/backend/integrations/replication_receiver.py), [Service wrapper](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/deploy/run-service.sh) |
