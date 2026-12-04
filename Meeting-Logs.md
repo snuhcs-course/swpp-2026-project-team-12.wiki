@@ -663,3 +663,102 @@ That is, Junha should fix the starting point of our project.
 
 - Prepare the Android review submission over the weekend.
 - Rerun pending acceptance checks for photo uploads, tutorial access, recording controls, and Daily Digest access on the updated build.
+
+## Iteration 5
+
+### November 24, 2026 — Iteration 5 Kickoff and Testing Plan
+
+**Meeting slot:** 21:58–22:14 KST \
+**Team:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
+
+#### Key decisions
+
+- Prepare the beta testing plan by **November 29** and the alpha session for **November 30**. Define metrics around the user stories, including task completion, time on task, and error rate.
+- Measure latency for the main user-facing features where response time matters. Verify the second-round UAT findings against the current build.
+- Batch remaining fixes into a single ONE store build where possible. Align the requirements, design, and testing documents with the current implementation and UAT results.
+
+#### Action items
+
+- **Daehyeop:** Share the latest test results and measure latency for the selected features. Prepare the Neo4j and technology-stack material for the final presentation and update the database and graphics sections of the design document.
+- **Junha:** Summarize the implemented features for the final presentation and update the testing definitions in the wiki.
+- **Jangha:** Assemble the TA review slides with the testing methods and metrics, and revise the requirements user stories to reflect UAT.
+- **Jeongah, Junha:** Review the wiki for consistency with the current app.
+- **Team:** Record each member's choice of team to test in the shared spreadsheet.
+
+#### Next check-ins
+
+- Review the plan and testing metrics at the **November 25 TA meeting**.
+- Prepare for the **December 14 final presentation**.
+
+### November 28, 2026 — Alpha Readiness and AI Testing Results
+
+**Meeting slot:** 22:28–22:40 KST \
+**Team:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
+
+#### Key decisions
+
+- Reuse a small subset of the heuristic evaluation data for alpha testing. Update Requirements and Specifications and Design Documentation after alpha testing so both can reflect any resulting changes.
+- Use the completed AI module, unit, and integration testing as the basis for the write-up. Highlight the changes that improved AI accuracy or latency and show before-and-after results in the poster.
+
+#### Implementation notes
+
+- The build was awaiting verification ahead of alpha testing. The team planned to investigate any backend issues during the session.
+- The team reviewed backup and recovery readiness and confirmed that telemetry was available for alpha testing.
+
+#### Action items
+
+- **Jangha:** Complete and share the alpha test worksheet for review.
+- **Daehyeop:** Send Junha the AI module testing commit history and results.
+- **Junha:** Summarize the major AI improvements for the testing wiki and poster using the commit history and results.
+- **Team:** Review the worksheet and try the updated app before alpha testing. Report bugs and usability issues.
+
+#### Next check-ins
+
+- Run alpha testing on **November 30**, then revisit how to have families use the app.
+
+### December 2, 2026 — Alpha Testing Results and Beta Preparation
+
+**Meeting slot:** 17:00–17:30 KST\
+**Team:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
+
+#### Key discussion
+
+- Review the **November 30** alpha testing feedback and use it to prioritize UI fixes for the next Android build. Junha and Jeongah divided the fixes.
+- Add in-app problem reporting so testers can send feedback from the app during later testing.
+
+#### Implementation notes
+
+- The team submitted the beta testing plan and the Android build for ONE store review. While the build was under review, the alpha session used a directly distributed APK and a preloaded test family room.
+- Jeongah consolidated the alpha feedback. Daehyeop shared server telemetry from the session, with a 95th-percentile response time of about 1.45 seconds. Memory search failed during the session and was reported restored after a configuration fix.
+
+#### Action items
+
+- **Junha, Jeongah:** Address the UI issues identified in alpha testing.
+- **Jangha:** Add in-app problem reporting and prepare the updated Android build.
+- **Team:** Review individual Iteration 5 schedule entries and update hours and status.
+
+#### Next check-ins
+
+- Prepare the updated Android build by **December 3**.
+
+### December 4, 2026 — Alpha Follow-up and Iteration 5 Submission Preparation
+
+**Meeting slot:** 16:00–16:30 KST\
+**Team:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
+
+#### Key discussion
+
+- Document the alpha testing feedback and link the fixes in the testing wiki. Prepare the Iteration 5 submission with updated requirements and design documents, UAT analysis, telemetry results, the project schedule, and AI collaboration reports.
+- Review a family-summary case where the app referred to the reader in the third person. The team discussed clarifying the reader's perspective when generating summaries.
+
+#### Implementation notes
+
+- Added in-app problem reporting on Android. [PR #96](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/96)
+- Jeongah updated Design Documentation, and Junha updated Requirements and Specifications and completed his AI collaboration report.
+
+#### Action items
+
+- **Jeongah:** Document the alpha feedback and the corresponding fixes in the testing wiki.
+- **Daehyeop:** Consolidate the UAT results and analysis.
+- **Jangha:** Document telemetry in the testing wiki, consolidate the project schedule, and outline the final poster.
+- **Team:** Complete the AI collaboration reports and finish the Iteration 5 submission by **22:00 KST**.
