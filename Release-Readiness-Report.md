@@ -20,7 +20,7 @@ The poster’s non-AI latency result exceeds its stated 500 ms target and should
 
 Slack feedback identified continuing concerns involving account setup, daily-story attribution and date boundaries, comment-interface consistency, and feature discoverability.
 
-**Proposed recommendation:** Continue limited evaluation and remediation. Defer an unrestricted-release recommendation until the outstanding verification items have been resolved or explicitly accepted by the team.
+**Release recommendation**: Go. The team will proceed with the planned release while accepting the documented limitations and prioritizing the follow-up actions in Sections 8 and 10.
 
 
 ## 2. Evaluated Build and Beta Execution
@@ -100,7 +100,7 @@ These are operation counts, not unique users or database-verified unique posts. 
 
 | Measure | Poster result | Assessment |
 |---|---:|---|
-| Feature usage by mode | **72 elder / 273 standard** | Team-reported; counting unit and scope  |
+| Feature usage by mode | **72 elder / 273 standard** | Team-reported; counting unit and scope pending verification.  |
 | Elder-mode listen and reply | **70%**, against a ≥60% target | Nominally above target; denominator, task definition, and observation window |
 | Posts replied to within 24 hours | **65%**, against a ≥60% target | Nominally above target; post counts, room selection, and calculation |
 | Voice drafts sent unedited | **No saved voice drafts** | No acceptance percentage can be calculated |
@@ -250,14 +250,14 @@ A reported issue is not automatically a reproduced or resolved defect.
 | Area | Reported experience | Follow-up | Status |
 |---|---|---|---|
 | Account/room setup | Confusion between account credentials and room invitation credentials | Guidance was provided; review labels and onboarding | Permanent UI resolution  |
-| Story attribution | Spoken stories did not consistently identify each contributor | Review multi-author story assembly and speech transitions | Fix/retest |
+| Story attribution | Spoken stories did not consistently identify each contributor | Review multi-author story assembly and speech transitions | Fix/retest pending verification. |
 | Story dates | A late post appeared in the following day’s story | Verify cutoff, timezone, labels, and content membership | Intended behavior versus defect |
-| Comments | Day and Feed interactions differed | Align composition, confirmation, and navigation | Fix/retest |
-| Problem reporting | Reporting function was difficult to find | Review entry-point visibility and help | Retest |
-| Feed navigation | Easier return-to-top/refresh requested | Review controls and prioritize any change | Scope decision |
-| Family tree | Button spacing needed improvement | Reproduce layout and check touch targets | Fix/retest |
-| Counts/member browsing | Comment counts and member-based filtering requested | Prioritize as enhancements | Scope decision |
-| Earlier questions | Previous/next navigation requested | Review question-history navigation | Scope decision |
+| Comments | Day and Feed interactions differed | Align composition, confirmation, and navigation | Fix/retest pending verification. |
+| Problem reporting | Reporting function was difficult to find | Review entry-point visibility and help | Retest pending. |
+| Feed navigation | Easier return-to-top/refresh requested | Review controls and prioritize any change | Scope decision pending. |
+| Family tree | Button spacing needed improvement | Reproduce layout and check touch targets | Fix/retest pending verification. |
+| Counts/member browsing | Comment counts and member-based filtering requested | Prioritize as enhancements | Scope decision pending. |
+| Earlier questions | Previous/next navigation requested | Review question-history navigation | Scope decision pending. |
 
 Questions about voices varying by author also suggest a need to clarify speaker selection and attribution.
 
