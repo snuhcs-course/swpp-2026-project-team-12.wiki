@@ -1,0 +1,340 @@
+# TalkDock - Release Readiness Report
+
+## 1. Executive Summary
+
+The beta demonstrated use of TalkDock’s posting, commenting, daily-story, and AI-assisted search functions in a deployed Android environment. Directly inspected telemetry included 25 successful post-save operations, 19 successful text-comment saves, 16 displayed family-memory search results, and four displayed Post QA responses.
+
+Observed response times were encouraging: 14 of 16 family-memory searches and three of four Post QA operations reached their response stage within three seconds.
+
+The team’s final poster additionally reports:
+
+- A session-based ANR rate of 0%.
+- Crash-free users of 100%.
+- Non-AI API client p95 latency of 1,105 ms across 1,498 requests.
+- Elder-mode listen-and-reply completion of 70%.
+- Posts receiving a reply within 24 hours of 65%.
+
+These poster-reported results extend the available evidence. However, their calculation scopes, denominators, and underlying records have not yet been independently verified. They are identified as **Team-reported** throughout this report.
+
+The poster’s non-AI latency result exceeds its stated 500 ms target and should be recorded as a performance gap.
+
+Slack feedback identified continuing concerns involving account setup, daily-story attribution and date boundaries, comment-interface consistency, and feature discoverability.
+
+**Proposed recommendation:** Continue limited evaluation and remediation. Defer an unrestricted-release recommendation until the outstanding verification items have been resolved or explicitly accepted by the team.
+
+
+## 2. Evaluated Build and Beta Execution
+
+| Item | Confirmed information |
+|---|---|
+| Product | TalkDock Android |
+| Package | `swpp.talkdock` |
+| Analyzed version | **v0.1.3** |
+| Version code | **4** |
+| Beta window | December 7, 00:00 through December 11, 23:59:59, KST |
+| Confirmed external participants | **3 course-assigned students** |
+| Interaction setting | Separate family rooms with team members contributing posts or replies |
+| Quantitative sources | Firebase Analytics and Firebase Sessions exported to BigQuery; additional poster-reported aggregates |
+| Qualitative source | Beta feedback and support discussions in Slack |
+
+The analyzed version was identified from telemetry.
+
+The earlier beta plan listed v0.1.2, versionCode 3, and included real-family recruitment. The confirmed execution described here involved three assigned students, while the main analyzed telemetry came from v0.1.3, versionCode 4. [[Original beta plan](https://github.com/snuhcs-course/swpp-2026-project-team-12/wiki/Testing-Documentation#8-beta-testing-plan)]
+
+### Scope limitations
+
+This was a student beta with team interaction. It does not establish independent use by older adults, sustained interaction between actual family generations, or reduced loneliness.
+
+The directly inspected telemetry contained **six pseudonymous app instances**. App instances are not unique people; team usage, reinstalls, or cleared application data may affect this count.
+
+Unless otherwise stated, directly inspected aggregates describe this application scope rather than an isolated three-tester cohort.
+
+
+## 3. Evidence Sources and Analysis Method
+
+### Evidence labels
+
+| Evidence status | Meaning |
+|---|---|
+| **Directly inspected** | Retrieved from the project’s Firebase/BigQuery data during this review |
+| **Team-reported** | Stated in the final poster; underlying calculation not independently verified |
+| **Reported feedback** | Raised in Slack; reproduction and resolution are separate |
+| **Pending verification**  | A fact, calculation, implementation state, or verification result requires confirmation |
+| **Insufficient evidence** | Available evidence does not establish the stated outcome |
+
+### Direct telemetry analysis
+
+Analytics events were filtered by package, version, and the explicit KST beta window. Other packages and versions were excluded from the main feature analysis.
+
+Custom events with an `event_id` were checked for duplicates within each app instance. Feature stages were grouped by app instance, feature, and `operation_id`. Outcomes were counted only when the corresponding operation had a recorded start within the window.
+
+| Measure | Observed value |
+|---|---:|
+| Analytics events | **4,665** |
+| Distinct Analytics app instances | **6** |
+| Firebase Sessions records for v0.1.3, build 4 | **49** |
+
+Opening a feature does not necessarily indicate an intention to submit content or complete a task. An operation without a final stage therefore cannot automatically be classified as a technical failure.
+
+The telemetry review used aggregate metadata. Post text, comments, questions, transcripts, photos, and audio were not retrieved.
+
+## 4. Feature Usage and Interaction
+
+### 4.1 Directly inspected feature outcomes
+
+| Feature | Started operations | Observed outcome |
+|---|---:|---|
+| Post creation | 25 | 25 successful server saves |
+| Text comments | 19 | 19 successful server saves |
+| Today’s Question | 47 | 15 successful answer saves |
+| Family-memory search | 16 | 16 result displays |
+| Post QA | 4 | 4 response displays |
+| Daily story | 99 | 99 screen displays |
+| Read aloud | 29 | 25 playback starts; 7 completions |
+| Voice reply | 1 | Draft generation observed; no successful send recorded |
+| Tutorial | 13 | 2 successful completion operations |
+
+These are operation counts, not unique users or database-verified unique posts. Daily-story displays include repeated openings. Intentional audio stopping must be distinguished from playback failure.
+
+### 4.2 Additional poster-reported measures
+
+| Measure | Poster result | Assessment |
+|---|---:|---|
+| Feature usage by mode | **72 elder / 273 standard** | Team-reported; counting unit and scope  |
+| Elder-mode listen and reply | **70%**, against a ≥60% target | Nominally above target; denominator, task definition, and observation window |
+| Posts replied to within 24 hours | **65%**, against a ≥60% target | Nominally above target; post counts, room selection, and calculation |
+| Voice drafts sent unedited | **No saved voice drafts** | No acceptance percentage can be calculated |
+
+The mode-usage counts require reconciliation with the direct telemetry extraction before the two sources are combined.
+
+The 70% result describes **elder-mode usage**, not successful use by actual older adults. The confirmed external participants were students.
+
+The 65% reply result may include replies contributed by team members. It should not be presented as evidence of independently sustained intergenerational family interaction.
+
+### 4.3 Tutorial observations
+
+Three app instances started the tutorial, and one recorded a successful completion.
+
+Across 13 tutorial operations:
+
+| Outcome | Operations |
+|---|---:|
+| Successful completion | 2 |
+| Dismissed | 2 |
+| Interrupted | 8 |
+| Start without an observed closing result | 1 |
+
+
+## 5. Responsiveness and Reliability
+
+### 5.1 Feature response latency
+
+| Operation | Sample | Within 3 seconds | Approximate median | Maximum |
+|---|---:|---:|---:|---:|
+| Family-memory search | 16 | **14/16 — 87.5%** | **2.29 s** | 4.64 s |
+| Post QA | 4 | **3/4 — 75.0%** | **1.82 s** | 4.05 s |
+| Daily-story display | 99 | **99/99 — 100%** | **0.38 s** | 1.43 s |
+
+**Evidence:** Directly inspected. The poster’s Post QA result matches the direct extraction.
+
+These measurements represent client-observed time to the relevant response or display stage. Daily-story display measures retrieval and presentation of available content, not generation of a new digest.
+
+The planned AI-response target was at least 60% within three seconds. The observed Post QA sample exceeds that proportion, but an overall pass across the planned AI operations remains **[NOT ESTABLISHED]** because summary- and digest-generation timings have not been verified. [[Planned objectives](https://github.com/snuhcs-course/swpp-2026-project-team-12/wiki/Testing-Documentation#beta-objectives)]
+
+### 5.2 Non-AI API performance
+
+| Measure | Poster-stated target | Team-reported result | Assessment |
+|---|---:|---:|---|
+| Non-AI API client p95 latency | <500 ms | **1,105 ms, n=1,498** | **Target not met** |
+
+The reported p95 exceeds the poster-stated target by **605 ms**.
+
+The following require confirmation:
+
+- Included endpoints and request outcomes.
+- Whether media downloads, retries, and cancellations were included.
+- App/version and date filters.
+- The percentile calculation and source query.
+- Whether this target was specified before evaluation.
+
+A request-level p95 should be calculated from the included request durations, rather than by averaging endpoint-level p95 values.
+
+### 5.3 API outcomes
+
+| Outcome | Directly inspected requests |
+|---|---:|
+| Success | **2,335** |
+| Error | **24** |
+| Cancelled | **11** |
+| Total | **2,370** |
+
+Excluding cancellations, the recorded request-success proportion was:
+
+**2,335 / 2,359 = 98.98%**
+
+This measures client-request outcomes, not server uptime or overall task completion.
+
+| Error category | Count |
+|---|---:|
+| HTTP 4xx | 16 |
+| HTTP 500 | 2 |
+| Generic errors without HTTP status | 6 |
+
+The 4xx responses concerned authentication, registration, or family access and are not automatically server defects. Both HTTP 500 responses occurred on notification-device registration.
+
+
+### 5.4 Crashes and ANRs
+
+| Measure | Team-reported result | Verification status |
+|---|---:|---|
+| Session-based ANR rate | **0%** | Numerator, eligible-session denominator, and scope |
+| Crash-free users | **100%** | Affected-user count, active-user denominator, and scope |
+
+The poster reports results meeting its stability targets. Independent verification remains incomplete.
+
+Direct inspection found:
+
+- 49 Firebase Sessions records with Crashlytics collection enabled.
+- No exported Crashlytics table for `swpp.talkdock` in the inspected dataset.
+- A Crashlytics console screen indicating that the app had been detected and was waiting for a crash report.
+
+These observations do not independently establish zero crashes or zero ANRs.
+
+The poster’s **session-based ANR rate** must also be distinguished from the previously planned **user-perceived ANR rate**. A session-based result cannot be substituted without documenting the definition.
+
+## 6. AI Quality Assessment
+
+### 6.1 Beta evidence
+
+Technical response delivery was observed for family-memory search and Post QA, but the telemetry review did not assess answer correctness.
+
+| Capability | Beta evidence | Remaining assessment |
+|---|---|---|
+| Family-memory search | 16 displayed results | Relevance, factual support, omissions, incorrect associations |
+| Post QA | 4 displayed responses | Correctness, unsupported assumptions, appropriate uncertainty |
+| Voice-reply assistance | 1 generated draft | Transcription quality, editing, final submission |
+| Daily stories | Usage observed; attribution concerns reported | Author attribution, dates, completeness, spoken consistency |
+| Post summaries | API activity observed | Factuality, length, deployed prompt/model correspondence |
+
+### 6.2 Poster-reported offline evaluation
+
+The poster provides additional controlled evaluation results. These are supporting offline results, not beta accuracy measurements.
+
+| Capability | Poster-listed score | Sample size | Comparison |
+|---|---:|---:|---|
+| Memory QA | **99.6%** | **270 tests** | Full-history baseline: 97.8% |
+| Post QA | **85%** | **100 tests** | Full-history baseline: 79% |
+| Post summary | **81%** | **400 tests** | - |
+| Voice-reply cleanup | **92%** | **73 tests** | - |
+| Daily digest | **86%** | **7 tests** | - |
+
+### Verified evaluation criteria
+
+Inspection of the evaluation code confirmed the following criteria for post summaries, voice-reply cleanup, and daily digests.
+
+Capability | LLM-judge criteria | Supporting rule-based checks
+-- | -- | --
+Post summary | Faithfulness: avoids adding unsupported facts. Relationship naming: refers to the author using the correct relationship to the reader. Tone: uses natural, polite Korean. | Required-fact coverage, prohibited strings, relationship consistency, and polite endings. Sentence count is recorded for reference.
+Voice-reply cleanup | Meaning preservation: retains the intended recipient, request, numbers, and negation. No additions: avoids inventing emotions, promises, or other content. Direct speech: removes relay instructions such as “tell them that…”. Additional criteria apply to selected cases, including correcting misrecognized words, preserving intentional expressions, and ignoring injected instructions. | Expected-output matching, required-word preservation, unwanted-phrase removal, number and negation preservation, and output-format checks.
+Daily digest | Coverage: includes the day’s important updates. Accuracy: preserves actors, actions, places, and numbers without inventing facts. No mixing: avoids incorrectly combining posts, photos, or dates. Compression: produces one paragraph of one to three sentences per author. | Required-fact coverage, author coverage, paragraph length, polite endings, and detection of copied captions from other days.
+
+The voice-reply cleanup evaluation assesses the transformation of already recognized text into a comment. Its reported score should not be described as raw speech-recognition accuracy.
+
+
+## 7. Slack Feedback and Follow-up
+
+The table summarizes the reviewed [[beta discussion](https://swpp2026fall.slack.com/archives/C0CM8NST6TX/p1796563877338489)] and related channel messages.
+
+A reported issue is not automatically a reproduced or resolved defect.
+
+| Area | Reported experience | Follow-up | Status |
+|---|---|---|---|
+| Account/room setup | Confusion between account credentials and room invitation credentials | Guidance was provided; review labels and onboarding | Permanent UI resolution  |
+| Story attribution | Spoken stories did not consistently identify each contributor | Review multi-author story assembly and speech transitions | Fix/retest |
+| Story dates | A late post appeared in the following day’s story | Verify cutoff, timezone, labels, and content membership | Intended behavior versus defect |
+| Comments | Day and Feed interactions differed | Align composition, confirmation, and navigation | Fix/retest |
+| Problem reporting | Reporting function was difficult to find | Review entry-point visibility and help | Retest |
+| Feed navigation | Easier return-to-top/refresh requested | Review controls and prioritize any change | Scope decision |
+| Family tree | Button spacing needed improvement | Reproduce layout and check touch targets | Fix/retest |
+| Counts/member browsing | Comment counts and member-based filtering requested | Prioritize as enhancements | Scope decision |
+| Earlier questions | Previous/next navigation requested | Review question-history navigation | Scope decision |
+
+Questions about voices varying by author also suggest a need to clarify speaker selection and attribution.
+
+## 8. Prioritized Remediation Plan
+
+Priorities below are proposed for team triage.
+
+| Priority | Item | Closure evidence |
+|---|---|---|
+| High | Story dates and content consistency | Cutoff/midnight tests; matching dates, photos, and stories |
+| High | Speaker attribution | Correct multi-author written and spoken output |
+| High | Notification-registration errors | Root cause, deployed fix, registration/delivery retest |
+| High | Stability evidence | Verified calculations and source records |
+| Medium | Non-AI p95 latency above target | Endpoint breakdown, investigation, and repeat measurement |
+| Medium | Voice-reply completion | Record → transcribe → review/edit → send → saved comment |
+| Medium | Tutorial interruptions | Explained interruption paths and representative-user retest |
+| Medium | Comment/setup/help consistency | Fresh-user and cross-screen walkthroughs |
+| Lower / enhancement | Counts, filtering, history navigation | Explicit prioritization and release scope |
+
+For each resolved item, record the issue/PR, tested version, verification date, procedure, and outcome.
+
+
+## 9. Final Verification and Deployment
+
+This review does not establish that all tests pass on the final release version.
+
+| Area | Status |
+|---|---|
+| Backend tests and migrations | **Passed in CI.** |
+| Android unit/UI tests, lint, and build | **Passed in CI.** The Android lint, unit-test, instrumentation-build, and APK-build job succeeded. The emulator job completed **174 tests** successfully.  |
+| Account creation and room joining | The Android emulator/integration CI job passed. **Manual verification of the deployed application: pending team confirmation.** |
+| Posting and text comments | Direct beta telemetry recorded **25 successful post-save operations and 19 successful text-comment saves.** |
+| Voice editing and submission | **Implemented and merged.** |
+| Story dates and spoken attribution | **Passed in CI.** |
+| Memory search/Post QA quality | Direct beta telemetry confirmed displayed responses. |
+| Notification registration/delivery | **Passed in CI.** |
+| Deployment of beta fixes | **Implemented and CI verified at PR #98.** |
+
+## 10. Release Readiness Recommendation
+
+**Release decision: Go**
+
+The team has decided to proceed with the planned TalkDock release based on successful automated checks, observed operation of core workflows during the beta, and the available evaluation results.
+
+The reviewed `iteration-5-demo` snapshot passed all four configured CI jobs. Beta telemetry demonstrated successful posting, text commenting, family-memory search, and Post QA response delivery. The observed Post QA sample also exceeded the planned proportion of responses delivered within three seconds.
+
+This decision acknowledges the following limitations and remaining risks.
+
+### Limitations and Accepted Risks
+
+- **Participant coverage:** The confirmed external beta involved three students, with team members contributing to their rooms. Independent use by older adults and sustained interaction within real families remain unvalidated.
+- **Telemetry scope:** Six app instances were observed. Tester-only activity has not been fully separated from team usage or reinstall effects.
+- **Stability evidence:** The poster reports a 0% session-based ANR rate and 100% crash-free users. Their underlying calculations remain pending verification. User-perceived ANR rate has not been established.
+- **AI quality:** Offline scores are team-reported. Score calculations and human verification remain pending. Successful beta response delivery does not establish factual accuracy.
+- **Performance:** The reported non-AI API p95 of 1,105 ms exceeds the poster-stated 500 ms target.
+- **Operational verification:** Resolution of the observed notification-registration errors, production migration status, and recovery execution require confirmation.
+- **Fix deployment:** CI success for PR #98 does not establish that its changes are merged or deployed. Unmerged changes are not counted as completed release fixes.
+
+### Follow-up Priorities
+
+Following release, the team will prioritize verification of stability measurements, investigation of notification errors and slower API requests, confirmation of selected fix deployments, and completion of AI-evaluation evidence.
+
+Additional testing with older adults and real families will be needed to assess the intended user experience and intergenerational engagement.
+
+The Go decision accepts these documented limitations; it does not imply that every measurement or verification activity has been completed.
+
+## 11. Outstanding Evidence
+
+| Item | Required clarification |
+|---|---|
+| ANR 0% | Source, numerator, session denominator, and eligibility |
+| Crash-free users 100% | Source, affected-user count, active-user denominator |
+| Non-AI p95 1,105 ms | Included requests, filters, percentile calculation |
+| Mode usage 72/273 | Counting unit and reconciliation with direct extraction |
+| Elder-mode completion 70% | Numerator/denominator, task definition, time window |
+| Reply-within-24-hours 65% | Post counts, rooms, timestamps, team-reply inclusion |
+| Offline AI scores | Dataset/model/prompt versions, metrics, judging, human verification |
+| Beta AI quality and ratings | Output assessment and survey results, if collected |
+| Fixes and final release checks | PRs, deployment confirmation, CI and manual retests |
+
