@@ -252,11 +252,11 @@ A reported issue is not automatically a reproduced or resolved defect.
 | Account/room setup | Confusion between account credentials and room invitation credentials | Guidance was provided; review labels and onboarding | Permanent UI resolution  |
 | Story attribution | Spoken stories did not consistently identify each contributor | Added plain-language author introductions to the spoken digest while preserving the displayed text. | **Implemented and merged in PR #98.** PR CI passed.  |
 | Story dates | A late post appeared in the following day’s story | Verify cutoff, timezone, labels, and content membership | Intended behavior versus defect |
-| Comments | Day and Feed interactions differed | Introduced shared Android comment bubbles across post details, the feed comment sheet, the elder feed, and Today's Question. | **Implemented and merged in PR #98.** |
-| Problem reporting | Reporting function was difficult to find | Review entry-point visibility and help | Retest pending. |
-| Feed navigation | Easier return-to-top/refresh requested | Review controls and prioritize any change | Scope decision pending. |
-| Family tree | Button spacing needed improvement | Reproduce layout and check touch targets | Fix/retest pending verification. |
-| Comment counts | Comment counts and member-based filtering requested | Added a count inside the standard-feed comment icon, with zero hidden and values above 99 and displayed as 99+. | **Implemented and merged in PR #98.** |
+| Comments | Day and Feed interactions differed | Introduced shared Android comment bubbles across post details, the feed comment sheet, the elder feed, and Today's Question. | **Implemented and merged in PR #98 and #99.** |
+| Problem reporting | Reporting function was difficult to find | Review entry-point visibility and help | **Web implementation merged in PR #99.** |
+| Feed navigation | Easier return-to-top/refresh requested | Review controls and prioritize any change | All configured CI jobs passed on the combined branch. |
+| Family tree | Button spacing needed improvement | Reproduce layout and check touch targets | All configured CI jobs passed on the combined branch. |
+| Comment counts | Comment counts and member-based filtering requested | Added a count inside the standard-feed comment icon, with zero hidden and values above 99 and displayed as 99+. | **Implemented and merged in PR #98 and #99.** |
 | Earlier questions | Previous/next navigation requested | Review question-history navigation | Scope decision pending. |
 
 Feedback also raised questions about voices sounding different between posts. PR #98 adds a fixed TTS seed and optional stability configuration, and includes the voice settings in the speech-cache key. These changes are intended to improve voice consistency; consistent output from the live provider remains subject to manual verification.
@@ -275,8 +275,8 @@ Priorities below are proposed for team triage.
 | Medium | Non-AI p95 latency above target | Endpoint breakdown, investigation, and repeat measurement |
 | Medium | Voice-reply completion | Record → transcribe → review/edit → send → saved comment |
 | Medium | Tutorial interruptions | Explained interruption paths and representative-user retest |
-| Medium | Comment/setup/help consistency | Android comment presentation was standardized in PR #98.  |
-| Lower / enhancement | Counts, filtering, history navigation | Android comment counts were implemented in PR #98. |
+| Medium | Comment/setup/help consistency | Android comment presentation was standardized in PR #98 and #99.  |
+| Lower / enhancement | Counts, filtering, history navigation | Android comment counts were implemented in PR #98 and #99. |
 
 For each resolved item, record the issue/PR, tested version, verification date, procedure, and outcome.
 
@@ -290,11 +290,11 @@ For each resolved item, record the issue/PR, tested version, verification date, 
 | Android unit/UI tests, lint, and build | **Passed in CI.** The Android lint, unit-test, instrumentation-build, and APK-build job succeeded. The emulator job completed **174 tests** successfully.  |
 | Account creation and room joining | The Android emulator/integration CI job passed. **Manual verification of the deployed application: pending team confirmation.** |
 | Posting and text comments | Direct beta telemetry recorded **25 successful post-save operations and 19 successful text-comment saves.** |
-| Voice editing and submission | **Implemented and merged.** |
-| Story dates and spoken attribution | **Spoken author introductions were implemented and merged in PR #98, with PR CI passing.** |
+| Voice editing and submission | **Implemented and merged on Android through PR #92 and on web through PR #99.** |
+| Story dates and spoken attribution | **Spoken author introductions were implemented and merged in PR #98.** |
 | Memory search/Post QA quality | Direct beta telemetry confirmed displayed responses. |
 | Notification registration/delivery | **Automated checks passed.** |
-| Deployment of beta fixes | **Implemented and CI verified at PR #98.** |
+| Deployment of beta fixes | **PR #98 and #99 are merged with pre-merge CI passing.** |
 
 ## 10. Release Readiness Recommendation
 
@@ -314,11 +314,11 @@ This decision acknowledges the following limitations and remaining risks.
 - **AI quality:** Offline scores are team-reported. Score calculations and human verification remain pending. Successful beta response delivery does not establish factual accuracy.
 - **Performance:** The reported non-AI API p95 of 1,105 ms exceeds the poster-stated 500 ms target.
 - **Operational verification:** Resolution of the observed notification-registration errors, production migration status, and recovery execution require confirmation.
-- **Fix deployment:** PR #98 has been merged and its pre-merge CI checks passed. 
+- **Fix deployment:** PR #98 and #99 have been merged with pre-merge CI checks passing. 
 
 ### Follow-up Priorities
 
-Following release, the team will prioritize verification of stability measurements, investigation of notification errors and slower API requests, production verification of the fixes merged in PR #98, completion of AI-evaluation evidence, and resolution of the remaining web follow-up in PR #99.
+Following release, the team will prioritize verification of stability measurements, investigation of notification errors and slower API requests, production verification of the Android and web changes merged through PRs #98 and #99, and completion of AI-evaluation evidence. Member-based filtering and previous-question navigation remain separate enhancement decisions.
 
 ## 11. Outstanding Evidence
 
@@ -332,5 +332,5 @@ Following release, the team will prioritize verification of stability measuremen
 | Reply-within-24-hours 65% | Post counts, rooms, timestamps, team-reply inclusion |
 | Offline AI scores | Dataset/model/prompt versions, metrics, judging, human verification |
 | Beta AI quality and ratings | Output assessment and survey results, if collected |
-| Fixes and final release checks | PR #98 merge is confirmed. |
+| Fixes and final release checks | **PR #98 and #99 merges are confirmed.** |
 
