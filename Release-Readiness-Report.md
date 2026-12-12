@@ -293,7 +293,7 @@ For each resolved item, record the issue/PR, tested version, verification date, 
 | Voice editing and submission | **Implemented and merged.** |
 | Story dates and spoken attribution | **Spoken author introductions were implemented and merged in PR #98, with PR CI passing.** |
 | Memory search/Post QA quality | Direct beta telemetry confirmed displayed responses. |
-| Notification registration/delivery | **Passed in CI.** |
+| Notification registration/delivery | **Automated checks passed.** |
 | Deployment of beta fixes | **Implemented and CI verified at PR #98.** |
 
 ## 10. Release Readiness Recommendation
