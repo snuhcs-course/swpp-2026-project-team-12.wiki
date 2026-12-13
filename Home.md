@@ -60,3 +60,4 @@ Family members can share text and photos, listen to AI explanations that take fa
 | 5.5 | 2026-12-04 | Jangha-Lee | Added the Iteration 5 AI Collaboration Report and prompt entries, including prompt revisions, manual fixes and remaining limitations. |
 | 5.6 | 2026-12-04 | DaehyeopKim | Added Iteration 5 meeting logs covering the test plan, AI evaluation, alpha feedback, beta preparation and iteration closeout. |
 | 6.0 | 2026-12-13 | DaehyeopKim | Refreshed the Overview and added the project poster, reusable visual assets, and wiki editing guidance. Added beta feedback and course documentation guidelines. |
+| 6.1 | 2026-12-13 | DaehyeopKim | Added the December 8, 11 and 13 meeting logs and edited earlier entries for publication. |

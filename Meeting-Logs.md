@@ -1,9 +1,11 @@
 # Meeting Logs
+
 ## Iteration 1
+
 ### September 28, 2026 — Iteration 1 Prototype Planning
 
-**Time:** 22:56–23:58 KST  
-**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
+**Meeting slot:** 22:56–23:58 KST\
+**Team:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
 
 #### Key decisions
 
@@ -25,35 +27,30 @@
 
 ### September 30, 2026 — Iteration 1 Prototype Requirements and Implementation Planning
 
-**Time:** 17:40–18:40 KST  
-**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
+**Meeting slot:** 17:40–18:40 KST\
+**Team:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
 
-### Key decisions
+#### Key decisions
 
 - Family registration will use an invitation link and password. Members will enter their name, date of birth, and relationship to the room owner to populate a family tree.
 - The prototype will support a single family room. Voice and text comments will be visible to all members in that room.
 - Voice recording will use a button toggle: press once to start and again to stop. This accommodates pauses and slower speech among older users.
 - Daily digest generation and notification times will be configurable per room.
-- The interface will use a clean color palette and simple screen transitions. A friendly animal character(12간지?) will provide animated feedback during recording.
+- Use a simple color palette, smooth screen transitions, and an animated animal character to show when recording is in progress.
 
-### Action items
+#### Action items
 
 - **Junha:** Build the database, account creation, and family room creation and joining flows.
 - **Junha:** Finalize wireframes and document detailed UI/UX specifications in Figma.
-That is, Junha should fix the starting point of our project.
 
-### Implementation notes
--
+#### Next check-ins
 
-### Next check-ins
-
-- The next meeting time and implementation deadlines were not recorded.
 - Brief progress check during class on **October 2**.
 
 ### October 2, 2026 — Wireframe Review and Prototype Testing Plan
 
-**Time:** 19:57–20:28 KST 
-**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
+**Meeting slot:** 19:57–20:28 KST\
+**Team:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
 
 #### Key decisions
 
@@ -72,49 +69,47 @@ That is, Junha should fix the starting point of our project.
 
 #### Next check-ins
 
-- Share model test results and prototype feedback over the weekend during light meeting on **October 5**.
+- Review model test results and prototype feedback on **October 5**.
 
 ### October 5, 2026 — Android Prototype Test and UI Review
 
-**Time:** 22:48–23:14 KST 
-**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
+**Meeting slot:** 22:48–23:14 KST\
+**Team:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
 
 #### Key decisions
 
 - Combine each pair of audio controls into a single button that changes state: play/stop for listening and start/stop for voice replies.
 - Defer user-configurable daily digest delivery times to the next iteration.
-- Consider an LLM correction step for names that STT transcribes incorrectly. The team has not yet confirmed this as an implemented fix.
-- For more feedback, refer to [First Demo Feedback](https://app.notion.com/p/3e4171a1e39380db9f82cdce7b794798?p=3f0171a1e39380dbab6ecb93e7952dab&pm=s)
+- Explore whether an LLM can correct names that speech recognition gets wrong.
 
 #### Implementation notes
 
 - Voice reply tests produced inconsistent results across devices and microphone setups. Camera capture worked after adjusting the emulator camera setting.
 - An image test showed that the app did not reliably identify a person in a photo.
-- The team checked the database and confirmed that the tested posts were scheduled for the next midnight digest. Digest generation still needed to be checked at that time. $\to$ we checked it!
+- The database showed that the test posts were scheduled for the midnight digest.
 
 #### Action items
 
 - **Jeongah:** Draft the design implementation document from the requirements and specification by the evening of **October 6**.
 - **Junha:** Send Jeongah the source documents and add sample images and related entries to the project schedule.
 - **Daehyeop:** Clean up and push the current code.
-- **Daehyeop, Junha:** Check whether the daily digest generates at midnight. $\to$ we checked it!
+- **Daehyeop, Junha:** Checked digest generation at midnight after the meeting.
 
 #### Next check-ins
 
-- Verify the midnight digest after this meeting. $\to$ we checked it!
-- Prepare for the TA meeting **Wednes day, October 7**
+- Prepare for the TA meeting on **Wednesday, October 7**.
 - Prepare the design implementation submission due **Friday, October 9**.
 
 ### October 9, 2026 — Iteration 1 Review and Iteration 2 Planning
 
-**Time:** 21:30–21:55 KST  
-**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
+**Meeting slot:** 21:30–21:55 KST\
+**Team:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
 
 #### Key discussion
 
 - Reviewed the remaining Iteration 1 submissions and GitHub uploads.
 - Agreed that Iteration 2 should identify a main AI feature and evaluate it with a corresponding metric. Improving the accuracy of Korean names in speech transcription was discussed as one possible focus.
-- Discussed testing how additional family context affects AI responses before adding more features. A reusable test bed and the issues collected in the First Demo Feedback were suggested as starting points.
+- Use feedback from the first demo to build repeatable tests for how family context affects AI responses.
 
 #### Action items
 
@@ -130,18 +125,18 @@ That is, Junha should fix the starting point of our project.
 - Investigate context compression and build test cases for the chosen AI feature.
 - Consider weekly and monthly digests, AI prompted replies, and changes based on daily feedback.
 - Revisit the proposal and clarify the project's technical development goals.
-- Since the baseline code refactoring ends, designate a person for each app-focused branches.
+- Assign an owner to each app branch once the team finishes refactoring the shared code.
 
 #### Next check-ins
 
-- Next meeting (iteration 2 kick off) will be  **Sun day, October 11**
+- Kick off Iteration 2 on **Sunday, October 11**.
 
 ## Iteration 2
 
 ### October 11, 2026 — Iteration 2 Kickoff and Family Context Evaluation Planning
 
-**Time:** 17:04–17:48 KST  
-**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
+**Meeting slot:** 17:04–17:48 KST\
+**Team:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
 
 #### Key decisions
 
@@ -165,8 +160,8 @@ That is, Junha should fix the starting point of our project.
 
 ### October 13, 2026 — Graphiti Prototype Review and Iteration 2 Scope
 
-**Time:** 22:05–22:57 KST  
-**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
+**Meeting slot:** 22:05–22:57 KST\
+**Team:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
 
 #### Key decisions
 
@@ -194,8 +189,8 @@ That is, Junha should fix the starting point of our project.
 
 ### October 14, 2026 — AI Worker Architecture and Evaluation Design
 
-**Time:** 15:26–16:03 KST
-**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
+**Meeting slot:** 15:26–16:03 KST\
+**Team:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
 
 #### Key decisions
 
@@ -221,8 +216,8 @@ That is, Junha should fix the starting point of our project.
 
 ### October 15, 2026 — UI Progress, Character Design, and Prompt Evaluation
 
-**Time:** 21:59–22:58 KST 
-**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
+**Meeting slot:** 21:59–22:58 KST\
+**Team:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
 
 #### Key decisions
 
@@ -253,8 +248,8 @@ That is, Junha should fix the starting point of our project.
 
 ### October 16, 2026 — Family Tree Changes, Prompt Selection, and Presentation Planning
 
-**Time:** 19:59–20:44 KST 
-**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
+**Meeting slot:** 19:59–20:44 KST\
+**Team:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
 
 #### Key decisions
 
@@ -284,8 +279,8 @@ That is, Junha should fix the starting point of our project.
 
 ### October 17, 2026 — Retrieval Benchmark Design and Presentation Preparation
 
-**Time:** 17:27–17:55 KST  
-**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
+**Meeting slot:** 17:27–17:55 KST\
+**Team:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
 
 #### Key decisions
 
@@ -309,13 +304,13 @@ That is, Junha should fix the starting point of our project.
 
 #### Next check-ins
 
-- Meet again on **October 24**
+- Meet again on **October 24**.
 - Complete the presentation review before the **October 19 submission deadline**.
 
 ### October 24, 2026 — Iteration 2 Review and Testing Preparation
 
-**Time:** 21:08–21:46 KST  
-**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
+**Meeting slot:** 21:08–21:46 KST\
+**Team:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
 
 #### Key decisions
 
@@ -328,12 +323,12 @@ That is, Junha should fix the starting point of our project.
 
 #### Implementation notes
 
-- A public web deployment was available for ongoing team use and feedback. The team discussed unresolved security concerns around exposing family data and requested a maintenance notice for server updates.
+- The team flagged privacy concerns about family data in the web demo and requested a notice during server maintenance.
 - Defer latency measurements until the search worker and LLM worker have been separated.
 
 #### Action items
 
-- **Junha:** Consolidate the photo database structure, then take on testing after the **October 26** exam.
+- **Junha:** Consolidate the photo database structure and start testing after **October 26**.
 - **Daehyeop, Jangha:** Review and integrate the detailed and user-facing summary flows.
 - **Junha, Jangha:** Run the heuristic evaluation and document the findings in the testing section.
 - **Jeongah:** Refine the app icon, character alignment, and other UI elements, and coordinate family installation and testing.
@@ -344,12 +339,12 @@ That is, Junha should fix the starting point of our project.
 
 - Hold a focused summary-integration discussion on **October 26**, before class.
 - Aim to finish the remaining implementation and readiness checks by **October 28–29** before starting family testing.
-- Adjust the family testing start as needed; **October 30 or later** was discussed as an alternative to the initial October 28 target.
+- If family testing cannot start on October 28, move it to **October 30 or later**.
 
 ### October 26, 2026 — Summary Integration and Bot UI Design
 
-**Time:** 17:00–18:00 KST  
-**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
+**Meeting slot:** 17:00–18:00 KST\
+**Team:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
 
 #### Key decisions
 
@@ -367,8 +362,8 @@ That is, Junha should fix the starting point of our project.
 
 ### October 28, 2026 — Daily Request Feature Planning
 
-**Time:** 17:00–17:40 KST  
-**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
+**Meeting slot:** 17:00–17:40 KST\
+**Team:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
 
 #### Key decisions
 
@@ -393,8 +388,8 @@ That is, Junha should fix the starting point of our project.
 
 ### October 30, 2026 — Daily Request Scope and UI Review
 
-**Time:** 22:28–23:14 KST 
-**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
+**Meeting slot:** 22:28–23:14 KST\
+**Team:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
 
 #### Key decisions
 
@@ -419,8 +414,8 @@ That is, Junha should fix the starting point of our project.
 
 ### November 1, 2026 — Heuristic Evaluation Setup and Navigation Improvements
 
-**Time:** 20:59–21:35 KST 
-**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
+**Meeting slot:** 20:59–21:35 KST\
+**Team:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
 
 #### Key decisions
 
@@ -452,15 +447,15 @@ That is, Junha should fix the starting point of our project.
 
 ### November 2, 2026 — Evaluation Test Beds and Daily Digest Refinement
 
-**Time:** 16:50–17:30 KST (offline) 
-**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
+**Meeting slot:** 16:50–17:30 KST (offline)\
+**Team:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
 
 #### Key decisions
 
 - Group daily digest content by author and combine each person's activities into a coherent summary. Use a name-and-relationship label for each section so the wording does not depend on the LLM choosing the correct term of address or Korean name particle.
 - Improve digest readability with bold section labels and tighter paragraph spacing, and align the calendar and memory-search screens with the rest of the app.
 - Load Jangha's three-generation family scenario and Junha's MemoryQA scenario into separate family rooms on the web server for the heuristic evaluation.
-- Keep the main actions visible and understandable to older users, using text alongside icons. Review the crowded header and unused feed space; retain the bot's memory-search shortcut while reconsidering its role.
+- Pair icons with text for older users. Simplify the crowded header, make better use of the feed space, and keep the memory-search shortcut in the bot.
 - Relax photo upload restrictions that reject images from current phones, and consider downsampling for large images.
 - Re-run the graph-retrieval versus full-history comparison using the latest implementation and prompts, and inspect failed answers before drawing conclusions about retrieval quality.
 
@@ -486,8 +481,8 @@ That is, Junha should fix the starting point of our project.
 
 ### November 4, 2026 — Heuristic Evaluation Feedback and AI Testing Review
 
-**Time:** 16:50–17:30 KST (offline)  
-**Attendees:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
+**Meeting slot:** 16:50–17:30 KST (offline)\
+**Team:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
 
 #### Key discussion
 
@@ -495,7 +490,7 @@ That is, Junha should fix the starting point of our project.
 - Address the family-tree joining flow, where users can miss the next-step control below the visible area, and add photo enlargement. Consider a short tutorial and an example post in new family rooms to introduce the main actions.
 - Discuss interviewing older adults about which apps they use and how they learned them, to guide the balance between onboarding help and an interface they can understand immediately.
 - Improve how detailed descriptions, personalized summaries, and post Q&A connect captions with images and explain unfamiliar expressions. Allow cautious interpretation without inventing events or identities, and reduce repetitive caveats that make useful answers hard to understand.
-- Investigate the gap between benchmark failures and successful manual searches. Worker congestion or timeouts were possible explanations, but the cause was not confirmed; try requests one at a time and inspect the actual answers.
+- Rerun failed benchmark queries one at a time and compare the answers with manual searches. Check for worker congestion and timeouts.
 - Keep unit and integration results distinct from AI module evaluations, and use the existing UAT criteria in the testing document. Consider adding everyday slang and image-caption interpretation cases alongside difficult memory-retrieval cases.
 
 #### Implementation notes
@@ -503,7 +498,7 @@ That is, Junha should fix the starting point of our project.
 - A testable APK had been submitted on **November 3**. Prompt changes and refreshed test data were checked before the evaluation, and memory searches worked in both prepared family rooms during the pre-evaluation checks.
 - Prompt review found that the two-sentence limit and strict fact-only rules could omit useful explanations in personalized summaries. Changes needed to be checked across the detailed-description and user-summary stages, including cached outputs.
 - The team reported digest TTS skipping author labels or repeating content, and the mobile keyboard covering part of the screen.
-- The testing material still contained older coverage figures. Jangha reported that the updated line coverage was around 93%; the figures needed updating separately from pass counts and API-dependent skipped tests.
+- Jangha reported about 93% line coverage. Update the older figure in the testing document and list passed tests and API-dependent skips separately.
 
 #### Action items
 
@@ -762,3 +757,54 @@ That is, Junha should fix the starting point of our project.
 - **Daehyeop:** Consolidate the UAT results and analysis.
 - **Jangha:** Document telemetry in the testing wiki, consolidate the project schedule, and outline the final poster.
 - **Team:** Complete the AI collaboration reports and finish the Iteration 5 submission by **22:00 KST**.
+
+## Iteration 6
+
+### December 8, 2026 — Poster Planning and Demo Preparation
+
+**Meeting slot:** 15:50–16:01 KST\
+**Team:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
+
+#### Key decisions
+
+- Divide the poster into six sections covering motivation and alternatives, key screens, architecture, technical references, test results and improvements, and the demo.
+- Leave space for the beta results until Friday’s review. Use a team build for the live demo.
+
+#### Action items
+
+- **Team:** Send poster sections to Jangha by **noon on December 10** and update the corresponding wiki pages.
+- **Jangha:** Write the testing section and share the assembled poster by **14:00 on December 11** for review at **15:30**.
+- **Jeongah, Junha:** Summarize beta feedback for the report and poster. Jeongah will also compile the product metrics from telemetry.
+- **Daehyeop:** Update the meeting logs, prompt log, and wiki overview.
+
+### December 11, 2026 — Poster Review and Beta Results
+
+**Meeting slot:** 15:30–16:00 KST\
+**Team:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
+
+#### Key discussion
+
+- The motivation section repeated the description of personalized AI explanations. The team suggested using the Daily Question to show how TalkDock helps families start conversations.
+- Junha checked the beta logs. The [95th-percentile response time for non-AI API requests](Release-Readiness-Report) was 1,105 ms, above the 500 ms target. The team also wanted the poster to show what testers asked for alongside the performance figures.
+
+#### Follow-up
+
+- Daehyeop shortened the text to make room for larger type. He and Jangha also checked whether the team had introduced background uploads and family room permissions in response to user acceptance testing (UAT).
+- Jangha shared the final poster PDF that evening for a last check before submission.
+
+### December 13, 2026 — Demo and Final Submission
+
+**Meeting slot:** 12:00–13:00 KST\
+**Team:** Junha Ham, Jangha Lee, Daehyeop Kim, Jeongah Hong
+
+#### Key decisions
+
+- Use the latest Android build to record one demo video showing the main features. Include the release APK and the video in the repository.
+- Merge the demo branch into `main`, then prepare the README and release files on a separate submission branch. Check the wiki against that version of the code.
+- Summarize beta feedback in [Testing Documentation](Testing-Documentation) and keep the release assessment in the [Release Readiness Report](Release-Readiness-Report).
+
+#### Action items
+
+- **Jeongah:** Record the demo using the updated build.
+- **Jangha:** Update the project schedule and shorten the testing page by linking to the relevant acceptance criteria.
+- **Daehyeop:** Prepare the submission branch, update the README and project logs, and add the AI evaluation charts to the wiki.
