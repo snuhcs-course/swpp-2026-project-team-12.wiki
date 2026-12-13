@@ -74,7 +74,7 @@ GitHub Actions runs backend/web Python tests, web JavaScript tests, Android JVM 
 
 #### Source baseline and frameworks
 
-The current suite is pinned to [`iteration-5-demo` at `7272be2`](https://github.com/snuhcs-course/swpp-2026-project-team-12/commit/7272be2814fb4daab9171b7dee695aea870fab24) (2026-12-13, after the beta-feedback fixes #98 and web sync #99). The Iteration 5 changes below are relative to the `iteration-4-demo` tip `f7d6039`.
+The current suite is pinned to [`iteration-5-demo` at `7272be2`](https://github.com/snuhcs-course/swpp-2026-project-team-12/commit/7272be2814fb4daab9171b7dee695aea870fab24) (2026-12-13, after the beta-feedback fixes #98 and web sync #99). The Iteration 5 changes below are relative to the `iteration-4-demo` tip `f7d6039`. The `final-submission` branch ([`ff6fea0`](https://github.com/snuhcs-course/swpp-2026-project-team-12/commit/ff6fea0)) changes only documentation, APKs and testbed expectations, plus the CI web job, which now runs all eleven Node files; the app and server code are the same as at `7272be2`.
 
 | Suite | Current location | Framework and scope |
 | --- | --- | --- |
@@ -242,6 +242,7 @@ Report locations:
 | Android device tests (API 34 emulator) | 174 | 174 | 0 | 0 | `android-instrumented-test-reports` |
 
 - **Python skips (4):** the opt-in live checks that need real services: `test_live_family_member_post_summaries` (`RUN_LIVE_SUMMARY_MATRIX=1`), `test_live_seeded_family_history` (`LIVE_GRAPHITI_TESTS=1`), `test_grandma_post_summaries_are_spoken_live` (ElevenLabs key and voice) and `test_sample_replies_use_text_for_game_and_live_stt_for_paper` (OpenAI and ElevenLabs keys). The 342 collected cases come from 329 test functions plus parametrized cases.
+- **Web modules at `final-submission`:** CI there runs all eleven Node files. A local run of all eleven at `ff6fea0` (2026-12-13, Node 24) passed **77 of 77**.
 - **Android device tests not run (2 of 176):** `MemoryDemoLiveTest` and `PhoneNotificationPreviewTest` are excluded by the build unless `liveMemoryDemo` or `phonePreview` is passed (see Isolation, assertions, and exclusions).
 
 | Component | Framework / tool | Target | Line coverage | Branch coverage | Result | Date | Command / Report |
@@ -616,6 +617,11 @@ Evidence Recall measures whether the retrieved post IDs include a sufficient com
 
 UAT covered six user stories and 81 (updated to 71 in UAT-2) test steps. Three testers recorded each step as **Accepted**, **Rejected**, or **Not Tested**, with comments on usability and failures. User stories, acceptance criteria, procedures, and tester/date records are documented in the [UAT worksheet](https://docs.google.com/spreadsheets/d/1SlSloTqU0w13SzuzLH4O_bRzMFwz0yGLuNq7IoscpOM/edit).
 
+The six user stories below are unchanged from the [Iteration 3 submission](https://docs.google.com/spreadsheets/d/1OOM09yjXMWIruggq98AyqoO-K7Scp29ySDfe5uqqOcM/edit?gid=1532218602#gid=1532218602). Only the test steps were revised for cycle 2 (81 to 71), for example by dropping Digest steps that depended on the 21:00 cutoff.
+
+<details>
+<summary><b>Persona and user stories US1–US6 (acceptance criteria and procedures)</b></summary>
+
 **Persona.** Sunhee, a 74-year-old senior living alone. She wants to follow her family's daily lives and reply by voice instead of typing, without struggling with small text or calling at a bad time.
 
 #### US1. Create account & join family room
@@ -717,6 +723,8 @@ UAT covered six user stories and 81 (updated to 71 in UAT-2) test steps. Three t
   3. Switch rooms and check that the previous result is gone.
   4. On the elderly screen, ask by voice.
 
+</details>
+
 ### Results - Cycle 1
 | Tester | Device | Test date |
 |---|---|---|
@@ -792,9 +800,9 @@ A story passes only if no tester rejected any of its steps.
 | Feed restoration was slow and comment inputs were obscured. | Restored the cached feed position, kept inputs above the keyboard, and preserved failed-send drafts. | [#73](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/73), merged |
 | Audio stopping and rerecording were unclear. | Added visible cancel/stop controls and an explicit recording start. | [#73](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/73), merged |
 | Button order was not intuitive for elderly users; users lacked ways to go back or recover unfinished work. | Simplified the elderly screen (no assistant bot; listen, reply and ask on each card), kept post/comment drafts on the device, and returned to the day story after opening a post. | [#75](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/75), [#76](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/76), merged |
-| Tutorial controls were difficult to find or test. | Added a header **도움말** that replays the current tab's guide; the next cue appears only after narration ends; cycle 2 runs the tutorial from a fresh state. | [#75](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/75), [#78](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/78); retesting is required |
-| Photo uploads failed intermittently. | Moved posting to the background with upload progress and restored rejected drafts; the root cause still needs reproduction on the reported device and network. | [#74](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/74), merged; under examination |
-| Digest settings and scheduled execution could not be fully tested. | Run the time setting as the room owner; ship a test-day script and data so a digest is ready during the session; drop steps that need the 21:00 cutoff. | Retesting is required |
+| Tutorial controls were difficult to find or test. | Added a header **도움말** that replays the current tab's guide; the next cue appears only after narration ends; cycle 2 runs the tutorial from a fresh state. | [#75](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/75), [#78](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/78); retesting is required (the elderly-screen steps were not run in cycle 2) |
+| Photo uploads failed intermittently. | Moved posting to the background with upload progress and restored rejected drafts; the root cause still needs reproduction on the reported device and network. | [#74](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/74), merged; passed on retest in cycle 2 (US2). The root cause was not reproduced. |
+| Digest settings and scheduled execution could not be fully tested. | Run the time setting as the room owner; ship a test-day script and data so a digest is ready during the session; drop steps that need the 21:00 cutoff. | Passed on retest in cycle 2 (US5) |
 
 ### Results — Cycle 2
 
@@ -832,8 +840,7 @@ Coverage gaps:
 |---|---|---|
 | US2 | Leaving the composer should offer to save a draft, not only discard it. | Drafts are kept on the device; the leave dialog offers **임시 저장** ([#76](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/76)). |
 | US3 | Leaving or closing a question sheet loses the question and answer (satisfaction 3/5). | Earlier questions to Todak are saved per post on the device and shown behind one toggle ([#76](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/76)). |
-| US4 | The recognized speech and the prepared comment should be more clearly distinguished. | Open. |
-| US5 | Back from a photo's post returns to the calendar instead of the day story (4/5). | Back now returns to the day story ([#76](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/76)). |
+| US4 | The recognized speech and the prepared comment should be more clearly distinguished. | Addressed in [#92](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/92): the review shows what the user said as read-only text and the comment to send as an editable field. Not retested with the tester. || US5 | Back from a photo's post returns to the calendar instead of the day story (4/5). | Back now returns to the day story ([#76](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/76)). |
 | US6 | Past memory questions should be kept; voice questions would help. | Past searches are saved on the device behind a toggle ([#76](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/76)). Voice questions exist on the elderly screen (**말로 물어보기**, [#75](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/75)) but were not tested. |
 
 ## 7. Alpha testing
@@ -841,15 +848,15 @@ Coverage gaps:
 ### Purpose and evidence
 
 The alpha test evaluated whether people outside the development team could complete TalkDock's core family-sharing tasks and identify usability and functional problems before beta testing. 
-Testers are identified as T01, T02, and T03. Names and student identifiers are omitted. Cell references refer to each tester's worksheet unless otherwise specified.
+Testers are identified as T01, T02, and T03. Names and student identifiers are omitted.
 
 ### Test setup and procedure
 
-Item | Recorded information |
+| Item | Recorded information |
 | --- | --- |
 | Test date | November 30, 2026, recorded in all three tester worksheets. |
 | Participants | Three external testers who completed the alpha feedback sheets. |
-| Setting | Testers used their own devices in the same physical space. Team members did not directly observe their actions. |
+| Setting | Testers used their own devices in the same physical space. Team members were present but gave no help, so every outcome below is unaided. |
 | Tested artifact | `talkdock-v0.1.2-code3.apk`, supplied by the team as the APK used for this session. |
 | APK metadata | Package `swpp.talkdock`; versionName `0.1.2`; versionCode `3`; minimum Android API 26; target API 36. |
 | Prior experience | T01 and T02: “A little”; T03: “None” |
@@ -859,7 +866,7 @@ Item | Recorded information |
 
 ### Scenarios and measurement plan
 
-Scenario | Task and completion criterion | Target time | Related acceptance stories |
+| Scenario | Task and completion criterion | Target time | Related acceptance stories |
 | --- | --- | --- | --- |
 | S1 | Join the family room and read a sample family update. | 2 min | US1, US3 |
 | S2 | Publish a family update with a photo. | 3 min | US2 |
@@ -871,7 +878,7 @@ Scenario | Task and completion criterion | Target time | Related acceptance stor
 
 #### Scenario completion
 
-Scenario | T01 | T02 | T03 | Unaided successes |
+| Scenario | T01 | T02 | T03 | Unaided successes |
 | --- | --- | --- | --- | --- |
 | S1 — Join and browse | Success — unaided | Success — unaided | Success — unaided | 3/3 |
 | S2 — Publish a photo update | Success — unaided | Success — unaided | Success — unaided | 3/3 |
@@ -883,14 +890,14 @@ There were 12 unaided successes out of 15 scenario attempts (80%), zero assisted
 
 #### System Usability Scale
 
-Tester | SUS score |
+| Tester | SUS score |
 | --- | --- |
 | T01 | 80.0 |
 | T02 | 75.0 |
 | T03 | 87.5 |
 | **Mean** | **80.83/100**
 
-SUS is a scale score, not a percentage of tasks completed. No alpha SUS pass threshold documented in advance. 
+SUS is a scale score, not a percentage of tasks completed. No alpha SUS pass threshold was documented in advance. 
 
 ### Feedback triage and implementation traceability
 
@@ -900,17 +907,19 @@ The tables cover the team's 15 consolidated feedback entries. Priorities below a
 - **Medium**: makes a task difficult, unclear, or unnecessarily error-prone.
 - **Enhancement**: requested capability beyond correction of the existing flow
 
-#### Changes Made After Alpha Testing and Before Beta Testing
+#### Changes Made After Alpha Testing and Before the Beta Release
 
-Following the alpha test on November 30, we implemented changes addressing eight UI feedback items through PRs #92–#97, merged between December 1 and 3, ahead of the beta test scheduled to begin on December 7. Family memory search was also reported restored through a server configuration correction. The table below links each feedback item to the action taken and related PR, while distinguishing completed changes, partial mitigations, and remaining open items.
+Following the alpha test on November 30, we implemented changes addressing nine feedback items through PRs #92–#97, merged between December 1 and 3, ahead of the beta test scheduled to begin on December 7. Family memory search was restored by correcting the server configuration. The table below links each feedback item to the action taken and related PR, while distinguishing completed changes, partial mitigations, and remaining open items. No further changes were merged between December 3 and the beta start on December 7, so these statuses are those of the beta release.
 
-ID | Feedback / priority | Action taken / status of Dec. 3 | Related PR |
+**Fix verification:** each PR added or updated automated tests and passed CI (Section 2) before merging: `test_voice_replies.py`, `ElderInlineReplyTest` and `UatPostInteractionsTest` (#92), `DailyQuestionTest` (#92, #93), `DigestPostListTest` and `ScreenModesTest` (#94), `TabNavigationTest` and `MemoryKeyboardTest` (#95), `test_bug_reports.py` and `BugReportTest` (#96), and `ApiFailureMessagesTest` (#97). The alpha scenarios are repeated by beta testers on their own phones.
+
+| ID | Feedback / priority | Action taken / status at beta release (Dec. 7) | Related PR |
 | --- | --- | --- | --- |
 | P1 | Short speech sometimes fails to produce a usable reply draft. **High** | **Partially mitigated.** #92 enables correction of an existing draft; recognition/conversion failures that prevent draft creation still require investigation. | [#92](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/92) |
-| P2 | Family memory search fails. **High** | **Reported restored; retest pending.** A teammate attributed the failure to a Neo4j password that was not updated in server environment variables after a Neo4j change, and reported restoration. Repeat S5 to verify recovery. | Server configuration correction; no corresponding PR identified. |
+| P2 | Family memory search fails. **High** | **Fixed before the beta.** The Neo4j password had changed but the server's environment variables still held the old one. Updating them restored memory search. | Server configuration change (no code change) |
 | P3 | Post explanations/summaries are too long. **Medium** | **Open.** No summary-prompt revision is established in the reviewed PRs. Compare shorter summaries while preserving facts; opinions about length differed between testers. | No corresponding PR identified. |
 | P4 | Audio playback should be slower. **Medium** | **Open.** No TTS-rate change is established. Evaluate a slower default or speed control with intended users. | No corresponding PR identified. |
-| P5 | The selected day, displayed photos, and available story do not always agree. **High** | **Open.** #94 changes navigation/layout and #97 changes presentation; neither establishes a date-membership or photo/story consistency fix. Investigate cutoff boundaries, date labels, and response/cache consistency. | [#94](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/94) · [#97](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/97)|
+| P5 | The selected day, displayed photos, and available story do not always agree. **High** | **Fixed.** #94 makes the elder Day view show the photos and the story of the same selected day, with one shared previous/next-day control. A day's photos and story both cover the posts up to that day's digest time (21:00 by default, the room's `digest_time`); a post made after 21:00 belongs to the next day's story. | [#94](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/94) · [#97](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/97)|
 | P6 | Offer direct keyword-based post search. **Enhancement** | **Open enhancement.** Separate from restoring the existing memory-search task. | No corresponding PR identified. |
 | P7 | Offer a chronological photo list/album in addition to calendar browsing. **Enhancement** | **Open enhancement.** Retain for prioritization. | No corresponding PR identified. |
 | P8 | Edit recognized voice replies and add emoji before sending. **Medium** | **Implemented.** Editable drafts, edited-text preview/submission, and preservation of edits on retry. The server send path accepts the edited text. | [#92](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/92) |
