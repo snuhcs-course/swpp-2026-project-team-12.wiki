@@ -22,6 +22,7 @@ Family members can share text and photos, listen to AI explanations that take fa
 | [Requirements and Specifications](Requirements-and-Specifications) | User stories, acceptance criteria, interface flows and non-functional targets. |
 | [Design Documentation](Design-Documentation) | Architecture, data/API contracts, AI/memory paths, clients and runtime constraints. |
 | [Testing Documentation](Testing-Documentation) | Test plans/results and their execution conditions. |
+| [Release Readiness Report](Release-Readiness-Report) | Beta evidence, release decision and remaining risks. |
 | [Meeting Logs](Meeting-Logs) | Team discussions and decisions. |
 | [AI Collaboration Report](AI-Collaboration-Report) | How the team used AI during development. |
 | [Prompt Log](Prompt-Log) | Recorded development prompts and interactions. |
@@ -76,5 +77,6 @@ Family members can share text and photos, listen to AI explanations that take fa
 | 6.10 | 2026-12-13 | DaehyeopKim | Restored section headings for wiki navigation and removed nested toggles across the reports and logs. Updated the editing guide to cover per-page revision histories. |
 | 6.11 | 2026-12-13 | DaehyeopKim | Linked the [AI testing evidence](Testing-Documentation#4-ai-module-testing) and recorded the evaluation criteria. |
 | 6.12 | 2026-12-13 | DaehyeopKim | Masked machine-specific paths in the prompt log and removed an editor trace from the AI collaboration report. |
+| 6.13 | 2026-12-13 | DaehyeopKim | Added [beta results](Testing-Documentation#8-beta-testing) for the three course testers and restored the standalone release assessment. |
 
 </details>
