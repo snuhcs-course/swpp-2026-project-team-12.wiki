@@ -686,7 +686,18 @@ The [final submission (8e7cfbc)](https://github.com/snuhcs-course/swpp-2026-proj
 
 ## 6. Non-functional Requirements
 
-The following values remain engineering acceptance targets, not values lowered to match the current implementation. Android-only units and reference-device conditions do not automatically apply to desktop browsers. Browser/QA/history end-to-end latency budgets still require explicit agreement and measurement. Measured results belong in Testing Documentation; the targets below do not represent completed performance or user testing.
+**Key acceptance targets**
+
+| Area | Target | Details |
+| --- | --- | --- |
+| Accessibility | **At least 4 of 5 adults aged 60+** listen to a post, review a spoken reply and send it within **3 minutes** without typing or help after setup. | [NFR-02](#62-acceptance-targets) |
+| Meaning preservation | Across 30 outputs, preserve **100% of critical facts** and **at least 95%** of other annotated meaning units. Add **0 unsupported factual claims**. | [NFR-01](#62-acceptance-targets) |
+| Family privacy | Disclose **no protected content in 50 unauthorized attempts**. | [NFR-04](#62-acceptance-targets) |
+| Korean speech recognition | Keep the aggregate character error rate **at or below 15%** across 30 real Korean recordings of 5–15 seconds each. | [NFR-07](#62-acceptance-targets) |
+| Response time | For each operation, **at least 19 of 20 trials** must meet its time limit at each applicable load level. | [NFR-03 and latency limits](#64-operation-specific-latency-limits) |
+| Android beta stability | **Fewer than 1% of eligible sessions** have at least one Application Not Responding (ANR) event. | [Session calculation](#65-beta-telemetry-and-anr-target) |
+
+The full criteria below apply under the [measurement conditions](#61-measurement-conditions). Desktop web, post questions and family memory search still need separate end-to-end latency budgets. See [Testing Documentation](Testing-Documentation) for measured results.
 
 ### 6.1 Measurement conditions
 
@@ -752,11 +763,20 @@ Reading a ready explanation and listening are separate actions. If Listen is req
 
 ### 6.5 Beta telemetry and ANR target
 
-For the Android beta, record crashes, ANRs, feature usage, and response times. Link event definitions, measurement windows, and results to the [Beta Testing Plan](Testing-Documentation#8-beta-testing-plan).
+Track Android crashes, ANRs, feature usage and response times during the beta. **The Crashlytics ANR session rate must be below 1%.**
 
-| Metric | Beta target and measurement |
+**ANR session rate (%) = 100 × affected sessions ÷ eligible sessions**
+
+| Count | Definition |
 | --- | --- |
-| Crashlytics ANR session rate | **Below 1%.** Divide the number of eligible sessions with at least one Crashlytics ANR by the total eligible sessions, then multiply by 100. Use the beta testing window in KST and the designated beta build. Include sessions with Crashlytics collection enabled on Android 11 or later. Count each affected session once and report both counts with the percentage. If there are no eligible sessions, report insufficient data. See [ANR query](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/deploy/telemetry/sql/anr.sql) for the session calculation. |
+| Eligible sessions (denominator) | Count distinct sessions that started during the beta window (KST) on the designated beta build, on Android 11 or later, with Crashlytics collection enabled. |
+| Affected sessions (numerator) | Count eligible sessions with at least one Crashlytics ANR matched by session ID. Multiple ANRs in one session count once. Separate sessions from the same user count independently. |
+
+Report both counts and the percentage. Compare the unrounded rate with the target. If there are no eligible sessions, report **insufficient data**.
+
+The [reference query](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/8e7cfbc2f6fa2b291bbbba44a51f9aed195f0c08/deploy/telemetry/sql/anr.sql) defaults to the last seven complete days in Korea and includes all builds. Set the beta dates and filter for the designated build before reporting this rate.
+
+The [Beta Testing Plan](Testing-Documentation#8-beta-testing-plan) separately defines a user-based rate using active users as the denominator. [NFR-09](#62-acceptance-targets) requires **zero ANRs** during the controlled 30-minute load test. Evaluate these measures separately.
 
 Automatic telemetry collects controlled diagnostic metadata, including feature, stage, outcome, and duration. Explicit problem reports can include a description and a screenshot selected by the user. Report access, retention, and deletion remain separate policy decisions.
 
