@@ -9,8 +9,8 @@ Family members can share text and photos, listen to AI explanations that take fa
 ## Project Poster
 
 <p align="center">
-  <a href="./images/talkdock-poster.png" title="Open the full-size poster">
-    <img src="./images/talkdock-poster.png" width="680" alt="TalkDock project poster with app screenshots, family memory search, system architecture, and testing results">
+  <a href="./images/team12-final-poster.pdf" title="Open the full-size poster PDF">
+    <img src="./images/team12-final-poster.png" width="680" alt="TalkDock final project poster with app screenshots, family memory search, system architecture, and testing results">
   </a>
 </p>
 
