@@ -18,7 +18,7 @@ These poster-reported results extend the available evidence. However, their calc
 
 The poster’s non-AI latency result exceeds its stated 500 ms target and should be recorded as a performance gap.
 
-Slack feedback identified continuing concerns involving account setup, daily-story attribution and date boundaries, comment-interface consistency, and feature discoverability.
+Beta feedback identified concerns involving account and family-room setup, spoken contributor attribution, feed date grouping, problem-reporting discoverability, comment counts and interface consistency, family-tree spacing, and navigation enhancements.
 
 **Release recommendation**: Go. The team will proceed with the planned release while accepting the documented limitations and prioritizing the follow-up actions in Sections 8 and 10.
 
@@ -35,7 +35,7 @@ Slack feedback identified continuing concerns involving account setup, daily-sto
 | Confirmed external participants | **3 course-assigned students** |
 | Interaction setting | Separate family rooms with team members contributing posts or replies |
 | Quantitative sources | Firebase Analytics and Firebase Sessions exported to BigQuery; additional poster-reported aggregates |
-| Qualitative source | Beta feedback and support discussions in Slack |
+| Qualitative source | The `beta_result` Wiki page and its linked Slack feedback and support discussions |
 
 The analyzed version was identified from telemetry.
 
@@ -213,7 +213,7 @@ Technical response delivery was observed for family-memory search and Post QA, b
 | Family-memory search | 16 displayed results | Relevance, factual support, omissions, incorrect associations |
 | Post QA | 4 displayed responses | Correctness, unsupported assumptions, appropriate uncertainty |
 | Voice-reply assistance | 1 generated draft | Transcription quality, editing, final submission |
-| Daily stories | Usage observed; attribution concerns reported | Author attribution, dates, completeness, spoken consistency |
+| Daily stories | Usage observed; spoken contributor-attribution concerns reported | Contributor identification, completeness, and spoken consistency. The separately reported Feed date-grouping issue requires its own verification. |
 | Post summaries | API activity observed | Factuality, length, deployed prompt/model correspondence |
 
 ### 6.2 Poster-reported offline evaluation
@@ -240,46 +240,46 @@ Daily digest | Coverage: includes the day’s important updates. Accuracy: pr
 
 The voice-reply cleanup evaluation assesses the transformation of already recognized text into a comment. Its reported score should not be described as raw speech-recognition accuracy.
 
+## 7. Beta Feedback and Follow-up
 
-## 7. Slack Feedback and Follow-up
+The table follows the feedback and priorities documented in [TalkDock Beta Testing Results](https://github.com/snuhcs-course/swpp-2026-project-team-12/wiki/beta_result). Implementation updates are recorded separately from the original reports and proposed actions.
 
-The table summarizes the reviewed [[beta discussion](https://swpp2026fall.slack.com/archives/C0CM8NST6TX/p1796563877338489)] and related channel messages.
+A merged change or passing CI run does not, by itself, establish that an issue has been resolved in the distributed application.
 
-A reported issue is not automatically a reproduced or resolved defect.
+Priority | Area | Reported experience | Follow-up and current status
+-- | -- | -- | --
+P1 | Spoken author attribution | Testers could not consistently identify whose update was being read. | PR #98 adds author introductions to spoken Daily Digests while preserving the displayed text. It also adds TTS consistency settings. Implementation merged; deployment and listening verification remain pending.
+P1 | Account and family-room setup | Testers confused account credentials with the invitation code and room password, or needed clarification on field order. | The team provided guidance in Slack, and a follow-up confirmed that a tester joined successfully. Clearer onboarding and separate labels remain follow-up items; a permanent UI resolution has not been established.
+P1 | Problem-reporting discoverability | A tester could not find “Report a Problem” in Settings. | Verify visibility and accessibility in the distributed ONE Store Android build. PR #99 adds web problem reporting, but this does not establish resolution of the reported Android discoverability issue.
+P2 | Feed date grouping | A December 7 post appeared under December 8 in the feed. The tester asked whether posts after 9 p.m. belong to the following day. | Pending verification. Reproduce the example and check timestamps, timezone conversion, displayed dates, and the intended grouping rule. The feedback does not establish that this is intended behavior or a Daily Digest defect.
+P2 | Comment counts and interface consistency | Comment counts were missing from the feed, and comment interfaces differed between the Day and Feed tabs. | PR #98 standardizes Android comment presentation and adds standard-feed comment counts. PR #99 aligns web comment presentation and counts. Implementation merged; cross-tab checks in the distributed clients remain pending.
+P2 | Family-tree controls | Controls below the tree were crowded. | Add spacing around “View All” and “Cancel Add,” then verify layout and touch targets. Resolution has not been established.
+P3 | Feed return-to-top | Tapping the active Feed tab could provide an easier way to return to the top. | Consider scrolling to the top when the active tab is tapped, with refresh as a separate behavior decision. Enhancement pending prioritization.
+P3 | Browsing by family member | A tester requested easier access to an individual member’s updates. | Consider opening a member’s profile or posts from Settings → Our Family. Separate enhancement; implemented comment counts do not resolve this request.
+P3 | Previous daily questions | Past questions were difficult to browse. | Consider previous-day and next-day navigation. Enhancement pending prioritization.
 
-| Area | Reported experience | Follow-up | Status |
-|---|---|---|---|
-| Account/room setup | Confusion between account credentials and room invitation credentials | Guidance was provided; review labels and onboarding | Permanent UI resolution  |
-| Story attribution | Spoken stories did not consistently identify each contributor | Added plain-language author introductions to the spoken digest while preserving the displayed text. | **Implemented and merged in PR #98.** PR CI passed.  |
-| Story dates | A late post appeared in the following day’s story | Verify cutoff, timezone, labels, and content membership | Intended behavior |
-| Comments | Day and Feed interactions differed | Introduced shared Android comment bubbles across post details, the feed comment sheet, the elder feed, and Today's Question. | **Implemented and merged in PR #98 and #99.** |
-| Problem reporting | Reporting function was difficult to find | Review entry-point visibility and help | **Web implementation merged in PR #99.** |
-| Feed navigation | Easier return-to-top/refresh requested | Review controls and prioritize any change | All configured CI jobs passed on the combined branch. |
-| Family tree | Button spacing needed improvement | Reproduce layout and check touch targets | All configured CI jobs passed on the combined branch. |
-| Comment counts | Comment counts and member-based filtering requested | Added a count inside the standard-feed comment icon, with zero hidden and values above 99 and displayed as 99+. | **Implemented and merged in PR #98 and #99.** |
-| Earlier questions | Previous/next navigation requested | Review question-history navigation | Scope decision pending. |
-
-Feedback also raised questions about voices sounding different between posts. PR #98 adds a fixed TTS seed and optional stability configuration, and includes the voice settings in the speech-cache key. These changes are intended to improve voice consistency; consistent output from the live provider remains subject to manual verification.
+The beta feedback page explicitly leaves the Android problem-reporting menu and feed date behavior awaiting app-level verification. These remain open until checked in an identified distributed build.
 
 
-## 8. Prioritized Remediation Plan
+##8. Prioritized Remediation Plan
 
-Priorities below are proposed for team triage.
+Beta-feedback priorities follow `beta_result`. Additional operational and measurement follow-ups come from the telemetry and evaluation evidence discussed earlier in this report.
 
-| Priority | Item | Closure evidence |
-|---|---|---|
-| High | Story dates and content consistency | Verify cutoff/midnight tests; matching dates, photos, and stories |
-| High | Speaker attribution | The implementation was merged in PR #98 and passed PR CI. |
-| High | Notification-registration errors | Root cause, deployed fix, registration/delivery retest |
-| High | Stability evidence | Verified calculations and source records |
-| Medium | Non-AI p95 latency above target | Produce an endpoint breakdown, investigation, and repeat measurement |
-| Medium | Voice-reply completion | Merged on PR #92. Deployed flow: Record → transcribe → review/edit → send → saved comment |
-| Medium | Tutorial interruptions | Explained interruption paths and representative-user retest |
-| Medium | Comment/setup/help consistency | Android comment presentation was standardized in PR #98 and #99.  |
-| Lower / enhancement | Counts, filtering, history navigation | Android comment counts were implemented in PR #98 and #99. |
+Priority / source | Item | Remaining work and closure evidence
+-- | -- | --
+P1 — Beta feedback | Spoken author attribution | Verify deployment of PR #98 and listen to a multi-author Digest. Confirm that each contributor is identifiable and that the selected reading voice behaves consistently.
+P1 — Beta feedback | Account and room setup | Clearly distinguish account creation, sign-in, invitation code, and room password. Recheck onboarding without supplementary team instructions.
+P1 — Beta feedback | Problem-reporting discoverability | Confirm that “Report a Problem” is visible and usable in the distributed ONE Store Android build. Verify the web reporting flow from PR #99 separately.
+P2 — Beta feedback | Feed date grouping | Reproduce the December 7/8 example and document whether the behavior is a defect or an intended grouping rule. Verify timestamps, timezone conversion, and displayed labels.
+P2 — Beta feedback | Comment counts and presentation | Verify the merged Android and web changes across the Feed, Day, and post-detail entry points, including count updates after a comment is saved.
+P2 — Beta feedback | Family-tree spacing | Adjust spacing where necessary and verify that the tree and its controls remain readable and easy to tap.
+P3 — Beta feedback | Navigation enhancements | Prioritize active-tab return-to-top, browsing posts by family member, and previous/next daily-question navigation as separate enhancements.
+High — Operational follow-up | Notification-registration errors | Establish the cause of the observed HTTP 500 responses and verify registration and delivery after any fix.
+High — Evidence follow-up | Stability measurements | Verify ANR and crash-free calculations, including source records, scope, numerators, and denominators.
+Medium — Performance follow-up | Non-AI API latency | Investigate the reported p95 of 1,105 ms, identify slower endpoints, and repeat the measurement with documented filters.
+Medium — Workflow follow-up | Voice replies and tutorial interruptions | Verify edited voice-reply submission in the distributed clients, investigate tutorial interruption paths, and retest representative tasks.
 
-For each resolved item, record the issue/PR, tested version, verification date, procedure, and outcome.
-
+For each closed item, record the relevant issue or PR, tested build, verification date, procedure, and outcome. Passing CI supports regression confidence but does not replace verification of a reported usability issue in the distributed application.
 
 ## 9. Final Verification and Deployment
 
@@ -291,11 +291,13 @@ For each resolved item, record the issue/PR, tested version, verification date, 
 | Web module tests | The post-merge web module CI job passed **63 tests with zero failures**, including the shared comment-display and bug-report module checks. |
 | Account creation and room joining | The Android emulator/integration CI job passed. |
 | Posting and text comments | Direct beta telemetry recorded **25 successful post-save operations and 19 successful text-comment saves.** |
-| Voice editing and submission | **Implemented and merged on Android through PR #92 and on web through PR #99.** |
-| Story dates and spoken attribution | **Spoken author introductions were implemented and merged in PR #98.** |
+| Voice editing and submission | Implemented and merged on Android through PR #92 and on web through PR #99. |
+| Spoken Digest attribution | Author introductions were implemented and merged in PR #98. Verification in the distributed application remains pending. |
+| Feed date grouping | beta_result records a December 7 post appearing under December 8. Reproduction and confirmation of the intended grouping rule remain pending. |
 | Memory search/Post QA quality | Direct beta telemetry confirmed displayed responses. |
 | Notification registration/delivery | **Automated checks passed.** |
 | Deployment of beta fixes | **PR #98 and #99 are merged with pre-merge CI passing.** |
+| Problem-reporting accessibility | Web reporting was implemented and merged in PR #99. Visibility and accessibility of the Android reporting menu in the distributed ONE Store build remain pending verification. |
 
 ## 10. Release Readiness Recommendation
 
@@ -318,7 +320,9 @@ The reviewed iteration-5-demo snapshot, including merged PRs #98 and #99, passed
 
 ### Follow-up Priorities
 
-Following release, the team will prioritize verification of stability measurements, investigation of notification-registration errors and slower API requests, confirmation of production deployment, and smoke testing of the Android and web changes merged through PRs #98 and #99. Production checks should cover edited voice-reply submission, comment presentation and count updates, spoken contributor attribution, and web problem-report submission. Story date/cutoff behavior and the remaining AI-evaluation evidence also require verification. Member-based filtering and previous-question navigation remain separate enhancement decisions.
+Following release, the team will prioritize the P1 beta findings: spoken contributor identification, clearer account and family-room onboarding, and problem-reporting discoverability in the distributed Android build. P2 follow-ups cover Feed date grouping, consistent comment presentation and counts, and family-tree control spacing. Return-to-top behavior, browsing posts by family member, and previous-question navigation remain P3 enhancements.
+
+Operational follow-ups include verifying stability calculations, investigating notification-registration errors and slower API requests, and confirming deployment and smoke testing of the changes merged through PRs #98 and #99. Verification should cover edited voice-reply submission, comment presentation and count updates, spoken contributor attribution, and web problem-report submission. Remaining AI-quality evidence and tutorial interruption paths also require review.
 
 ## 11. Outstanding Evidence
 
@@ -333,4 +337,5 @@ Following release, the team will prioritize verification of stability measuremen
 | Offline AI scores | Dataset/model/prompt versions, metrics, judging, human verification |
 | Beta AI quality and ratings | Output assessment and survey results, if collected |
 | Fixes and final release checks | **PR #98 and #99 merges are confirmed.** |
+| Beta feedback closure | Verify the Android reporting-menu visibility and Feed date-grouping behavior explicitly left open in `beta_result`. Record app-level checks for merged fixes and distinguish unresolved enhancements from completed changes. |
 
