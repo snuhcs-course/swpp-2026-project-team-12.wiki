@@ -54,38 +54,83 @@ Talk Dock addresses family communication and older adults' access to everyday up
 
 ## 5. Functional Requirements
 
+[Story overview](#52-user-story-overview) · [Acceptance criteria](#53-user-stories-and-acceptance-criteria) · [Final enhancements](#54-additional-features-and-enhancements)
+
 ### 5.1 Scope and terminology
+
+TalkDock supports **Android 8.0+ and desktop web** in Korean. Both clients let members share posts, ask private questions, reply to relatives and revisit family news in the selected room.
+
+| Area | What members can do |
+| --- | --- |
+| Accounts and family rooms | Manage a profile, select a reading voice, join multiple rooms and add relatives to the family tree. Relationship labels reflect the viewer’s place in the tree. |
+| Posts and comments | Post text alone or share up to five photos in order. Review a dictated caption, open full photos and type or dictate a comment. |
+| Reading and listening | Choose standard or elderly mode, follow guided help, listen to a post explanation or catch up with the Daily Digest. |
+| Questions and memories | Ask privately about a post, discuss Today’s Question with the family or search past updates and open cited sources. |
+| Android | Switch saved accounts, receive activity alerts and daily question reminders, and optionally attach a screenshot to a problem report. |
+| Desktop web | Restore text drafts and recent questions in the same browser, account and room. Sign-in lasts for the tab session. Problem reports include no screenshot. |
+
+Sharing and AI features require a connection to the service. Speech and AI features depend on their providers. Browser recording requires microphone access and HTTPS or localhost. Scheduled Digests require the scheduler. Tests must use fresh photos, text and recordings so the service processes each input.
+
+<details>
+<summary>Glossary of family, post and conversation terms</summary>
 
 | Term | Meaning |
 | --- | --- |
 | Account | A person's login identity, displayed name, and personal password. It persists independently of this device's saved session. |
 | Family room | A private space for a family's members, posts/comments, questions and Digests. An account may join multiple rooms and explicitly select the room being viewed. |
 | Room creator | The member who creates the room and controls its Daily Digest time. The creator begins the tree and chooses the shared invitation password; changing/resetting that password is not implemented. |
-| Family-tree person | A person linked by parent/child or spouse relationships, independently of an account. An unclaimed person may be selected during joining; one person can be claimed by one member in that room. |
-| Post / update | A published text update, a set of one to five photos with optional text, or both text and photos. |
+| Family-tree person | A relative linked by parent, child or spouse relationships. Each person in the tree can be claimed by one member of that room. |
+| Post / update | A text update or one to five photos with an optional caption. |
 | Spoken update | A generated explanation of a post, shown as text and available to listen to. |
 | Voice comment | Text prepared from a member's speech, reviewed by that member, and published under a post for the entire room. The original recording is not published. |
 | Daily Digest | A cutoff-dated collection of news, with one shared paragraph per author, viewer-relative relationship/name labels, original source posts and listening. |
 | Post question | A private interaction with the assistant about the selected news post, distinct from a published family comment. |
 | Family memory | An answer retrieved from earlier family records, optionally accompanied by its cited original news posts. Newly published news may not yet be searchable. |
 | Daily question | One conversation prompt per room/Korean day, separate from news, with one editable answer per member and shared comments. |
-| Saved account | An account previously signed in on Android. Choosing it changes identity; choosing a room within that identity is a separate action. Browser login is scoped to its tab session. |
+| Saved account | An account previously used on Android. Switching accounts changes identity. Choosing a different room keeps the same identity. |
 
-| Scope | Features |
-| --- | --- |
-| Current functional baseline | Personal accounts/name/password editing and TTS voice selection, multiple rooms, append-only family-tree invitations and viewer-relative relationships, text and ordered multi-photo sharing with reviewed voice captions, standard and elderly feeds with guided help, original photo browsing, typed and reviewed voice comments with editable Android drafts, post questions and cited family memories, daily conversation questions, cutoff-based Daily Digests, Android activity and question reminders, Android problem reporting, desktop web with local drafts and recent question history, and recoverable maintenance notices. |
-| Outside the current baseline | Video, Weekly/Monthly Digests, browser push, Digest notifications, voice cloning, full voice navigation, external calendar integration, freely editing existing family-tree links, room leaving, post edit/delete, original-audio replies, password reset, cross-device drafts and youth-slang rewriting. |
-| Review/validation still needed | Password/recovery policy; retained slot-database conversion; draft recovery and uncertain-upload duplicates; processing notice/retention/deletion; physical-device/older-adult acceptance and final UAT freeze record. See Appendix A. |
+</details>
 
-The native platform is Android 8.0 or later; a desktop browser is also supported through the same service. Browser recording requires HTTPS or localhost and microphone support. The interface, explanations, transcription, and speech playback are initially in Korean. This document is in English. Sharing, generation, and speech processing require a connection to the configured service and, where applicable, available external speech/AI services. Scheduled Digests also require the scheduling service to be running. Installing an APK alone does not supply these services. Newly supplied photos, text, and recordings must be processed; prepared sample responses do not replace the real workflow.
+<details>
+<summary>Scope limits and open questions</summary>
 
-These requirements describe user-visible behavior. Implementation details belong in Design Documentation. Numerical limits describe the current baseline or explicitly labeled acceptance targets. The following stories and criteria describe the current Iteration 5 behavior. For earlier UAT runs, see the [prior specification](https://github.com/snuhcs-course/swpp-2026-project-team-12/wiki/Requirements-and-Specifications/e9414af1238b036c1e10e7a5f13609538d270275#52-user-stories) and [Testing Documentation](Testing-Documentation#6-acceptance-testing) for the scenarios, criteria, and results recorded at the time.
+- **Accounts and rooms** · Password reset, leaving a room, changing existing tree links and syncing drafts across devices are outside scope.
+- **Posts and speech** · Video, editing or deleting posts, publishing original audio replies, voice cloning, full voice navigation and slang rewriting are outside scope.
+- **Scheduling and alerts** · Weekly and monthly Digests, Digest notifications, browser push and external calendar integration are outside scope.
+- **Recovery and validation** · Members can retry after a maintenance notice. Open questions include account recovery, migration of older family records, draft recovery, duplicate uploads, processing notices, data retention and deletion. See [Appendix A](#appendix-a-review-decisions-and-remaining-gaps) for outstanding checks on physical devices and with older adults.
 
-### 5.2 User Stories
+</details>
+
+<a name="52-user-stories"></a>
+
+### 5.2 User Story Overview
+
+The **11 product stories** below use different IDs from the **six user acceptance testing (UAT) scenarios**. Select a story for its criteria or a UAT link for the corresponding test procedure.
+
+| Product story | Member goal | Related UAT scenario |
+| --- | --- | --- |
+| [1. Family rooms](#user-story-1-create-join-and-select-family-rooms) | Create or join a room, claim a place in the family tree and switch rooms. | [US1 · Setup](Testing-Documentation#us1-create-account--join-family-room) |
+| [2. Publish an update](#user-story-2-publish-a-text-or-photo-update) | Share a short message, photos or both. | [US2 · Publishing](Testing-Documentation#us2-publish-an-update) |
+| [3. Browse the feed](#user-story-3-browse-and-understand-family-posts) | Use guided help, open a post and read or listen to its explanation. | [US3 · Browsing and help](Testing-Documentation#us3-browse-understand-and-learn-to-use-family-posts) |
+| [4. Comments](#user-story-4-write-and-read-family-comments) | Type a reply or review a spoken draft before sending it. | [US4 · Conversation](Testing-Documentation#us4-converse-with-family) |
+| [5. Daily Digest](#user-story-5-read-or-listen-to-the-nightly-daily-digest) | Read or listen to the day’s news and revisit earlier dates. | [US5 · Daily Digest](Testing-Documentation#us5-daily-digest) |
+| [6. Account and profile](#user-story-6-manage-my-account-and-return-to-my-family) | Sign in, update account details and return to the same family. | [US1 · Setup](Testing-Documentation#us1-create-account--join-family-room) |
+| [7. Post questions](#user-story-7-ask-about-the-current-family-post) | Ask privately about a photo, unfamiliar expression or family reference. | [US3 · Browsing and help](Testing-Documentation#us3-browse-understand-and-learn-to-use-family-posts) |
+| [8. Family memories](#user-story-8-find-family-memories-and-open-their-sources) | Ask about an earlier event and open the posts behind the answer. | [US6 · Memory search](Testing-Documentation#us6-family-memory-search) |
+| [9. Today’s Question](#user-story-9-participate-in-daily-family-conversation) | Share or edit an answer and discuss it with relatives. | [US4 · Conversation](Testing-Documentation#us4-converse-with-family) |
+| [10. Android notifications](#user-story-10-receive-family-activity-and-daily-question-notifications-on-android) | Open a family activity alert or a reminder to answer today’s question. | Outside core UAT |
+| [11. Android problem reports](#user-story-11-report-a-problem-on-android) | Report a problem even when sign-in fails. See [web reporting](#54-additional-features-and-enhancements) for desktop. | Outside core UAT |
+
+### 5.3 User Stories and Acceptance Criteria
+
+Expand a story’s criteria to see its scenarios and notes. The [UAT record](Testing-Documentation#6-acceptance-testing) preserves the original test stories, criteria and results. The [earlier specification](https://github.com/snuhcs-course/swpp-2026-project-team-12/wiki/Requirements-and-Specifications/e9414af1238b036c1e10e7a5f13609538d270275#52-user-stories) provides the context for those runs.
 
 #### User Story 1: Create, join and select family rooms
 
 **As a** signed-in family member, **I want** to create/join rooms, claim my place in each family tree and choose which room to visit, **so that** I can communicate with several family groups under one identity.
+
+<details>
+<summary>Acceptance criteria (9 checks)</summary>
 
 **Acceptance Criteria:**
 
@@ -130,9 +175,14 @@ These requirements describe user-visible behavior. Implementation details belong
 
 The tree supports up to 200 append-only additions per join and at most two parents per person. Child additions are limited to ten per parent, counting each linked parent's existing children. Larger existing families remain viewable. No age is collected, so age-dependent kinship uses neutral wording. Room leaving and old slot-schema import are not part of this flow. A personal password remains distinct from a room invitation password.
 
+</details>
+
 #### User Story 2: Publish a text or photo update
 
 **As a** family member, **I want** to write a short update and optionally attach photos, **so that** I can share everyday moments even when I have no photo.
+
+<details>
+<summary>Acceptance criteria (12 checks)</summary>
 
 **Acceptance Criteria:**
 
@@ -189,9 +239,14 @@ The tree supports up to 200 append-only additions per join and at most two paren
 
 The first selected photo is the representative photo, while every accepted photo remains part of the post. The detail/full-photo viewer preserves proportions; feed/evidence covers and small thumbnails intentionally crop previews without changing stored images. Standard feed captions use More for longer text. Elderly cards show full captions. Retry retention does not guarantee recovery after clearing app data, changing devices, or every interruption. Duplicate prevention after an uncertain upload result remains open. Video is outside this baseline.
 
+</details>
+
 #### User Story 3: Browse and understand family posts
 
 **As a** family member, **I want** to browse family posts and read or listen to explanations of them, **so that** I can understand my relatives’ daily updates in a way that is comfortable for me.
+
+<details>
+<summary>Acceptance criteria (10 checks)</summary>
 
 **Acceptance Criteria:**
 
@@ -242,9 +297,14 @@ Relationship labels derive from the confirmed person graph. The question sheet s
 
 A presentation photo captioned “오늘 발표 끝 ㅋㅋ” supports saying the author finished a presentation. It does not establish that they won an award or received a good evaluation. These are meaning-based criteria, not exact required sentences. Generated-output correctness still requires evaluation.
 
+</details>
+
 #### User Story 4: Write and read family comments
 
 **As a** family member, **I want** to write a comment or draft one by speaking, review and correct a prepared voice comment before sending it, and read comments from relatives, **so that** I can participate in family conversations using the input method I prefer.
+
+<details>
+<summary>Acceptance criteria (11 checks)</summary>
 
 **Acceptance Criteria:**
 
@@ -298,9 +358,14 @@ A presentation photo captioned “오늘 발표 끝 ㅋㅋ” supports saying th
 
 “대협이 고생했다고 전해줘” may become “대협아 수고 많았다”; “올 수 있으면 와” must not become “꼭 와”. Exact phrasing may vary while meaning stays intact. The current flow publishes text, not the original recording. Android allows the prepared reply to be edited before sending. The dedicated review shows the original transcription separately. Web ordinary replies permit correction of the transcription before requesting a rewrite, then require review/confirmation of the final draft. Browser recording has a two-minute/5 MiB boundary; the 60-second criteria above describe Android. Recognized speech used for preparation is limited to 2,000 characters. Typed comments and text/photo uploads do not yet have the same confirmed duplicate-prevention behavior as a repeated send of one voice draft.
 
+</details>
+
 #### User Story 5: Read or listen to the nightly Daily Digest
 
 **As a** family member, **I want** a Daily Digest to be prepared at my room’s daily time, **so that** I can catch up on family updates without opening every post.
+
+<details>
+<summary>Acceptance criteria (11 checks)</summary>
 
 **Acceptance Criteria:**
 
@@ -355,9 +420,14 @@ The daily time can be set outside evening hours for testing or family preference
 
 In elderly Android mode, the Day preview shows the selected date’s photos or text-only tiles above the read and listen actions. The preview can show news from the selected Korean calendar day while the Digest is being prepared. The completed story’s sources follow the configured cutoff interval.
 
+</details>
+
 #### User Story 6: Manage my account and return to my family
 
 **As a** family member, **I want** to sign in with my own account and update my displayed name or password, **so that** I can return to the same family identity and keep my account information current.
+
+<details>
+<summary>Acceptance criteria (13 checks)</summary>
 
 **Acceptance Criteria:**
 
@@ -418,9 +488,14 @@ In elderly Android mode, the Day preview shows the selected date’s photos or t
 
 A personal password is different from the shared family invitation password. Registration confirms the password before submission and can offer optional reading-voice selection/preview; existing accounts can change voice from account settings. Unavailable previews must not appear playable, and a removed voice preference uses the default. Changing voice does not publish a post or comment. Lost-password reset, username changes, relationship-position correction, and changing the account's relationship-wording preference after registration are outside the current baseline. Signing in again on another device is supported; transferring an unsent draft or a device-specific larger-text preference is not promised. Changing the debug service address clears saved account sessions and requires login to the selected service.
 
+</details>
+
 #### User Story 7: Ask about the current family post
 
 **As a** family member, **I want** to ask a private question about a selected post, **so that** I can understand expressions, photos, or family context.
+
+<details>
+<summary>Acceptance criteria (6 checks)</summary>
 
 **Acceptance Criteria:**
 
@@ -449,9 +524,14 @@ A personal password is different from the shared family invitation password. Reg
     - **When** I revisit that post in the same browser, account, and family room
     - **Then** recent questions and answers for that post are available from its local history. Logout clears the account’s local history.
 
+</details>
+
 #### User Story 8: Find family memories and open their sources
 
 **As a** family member, **I want** to ask about past family updates and inspect the original posts behind an answer, **so that** I can recall events and check their source.
+
+<details>
+<summary>Acceptance criteria (8 checks)</summary>
 
 **Acceptance Criteria:**
 
@@ -488,9 +568,14 @@ A personal password is different from the shared family invitation password. Reg
     - **When** I choose a recent question in the same browser, account, and family room
     - **Then** the browser shows the saved answer and locally retained source cards without repeating the search. Logout clears this account’s recent searches on that browser.
 
+</details>
+
 #### User Story 9: Participate in daily family conversation
 
 **As a** family member, **I want** a small daily question, editable personal answers and shared discussion, **so that** I can start a conversation even without news or photos to post.
+
+<details>
+<summary>Acceptance criteria (12 checks)</summary>
 
 **Acceptance Criteria:**
 
@@ -547,9 +632,14 @@ A personal password is different from the shared family invitation password. Reg
 
 Question definitions come from a curated rotation or editorial date override. Published title/options remain stable. Draft restoration is local to the matching question context. Android alerts for question activity and unanswered prompts follow Story 10.
 
+</details>
+
 #### User Story 10: Receive family activity and daily question notifications on Android
 
 **As an** Android member, **I want** notifications for family activity and unanswered daily questions, **so that** I can open the relevant conversation when I return to the app.
+
+<details>
+<summary>Acceptance criteria (3 checks)</summary>
 
 - **Scenario 1: Receive family activity**
     - **Given** notifications are allowed for my active Android account and delivery is configured
@@ -564,9 +654,14 @@ Question definitions come from a curated rotation or editorial date override. Pu
     - **When** I tap it
     - **Then** the app verifies the destination and opens the related post, its comments or the exact question, including in another joined room. Android provides separate settings for family activity and reminders. Account switches clear displayed notifications and prevent old-account alerts from opening protected content.
 
+</details>
+
 #### User Story 11: Report a problem on Android
 
 **As an** Android user, **I want** to report a problem from the app, **so that** the team can investigate it even when I cannot sign in.
+
+<details>
+<summary>Acceptance criteria (4 checks)</summary>
 
 **Acceptance Criteria**
 
@@ -574,6 +669,20 @@ Question definitions come from a curated rotation or editorial date override. Pu
 - **Choose whether to attach the current screen.** Given a screenshot is available, when I open the form, then the screenshot option is off by default. The attachment is sent only if I select the option.
 - **Send and confirm.** Given the service accepts a valid report, when I send it, then the app closes the form and confirms that the report was sent. I can submit from the sign-in screen without an active session.
 - **Recover from failure.** Given sending fails, when the error is shown, then the form keeps my description and lets me retry.
+
+</details>
+
+### 5.4 Additional Features and Enhancements
+
+The [final submission (8e7cfbc)](https://github.com/snuhcs-course/swpp-2026-project-team-12/commit/8e7cfbc2f6fa2b291bbbba44a51f9aed195f0c08) includes these updates after UAT. They leave the original acceptance criteria unchanged. See [beta feedback and follow-up](Release-Readiness-Report#7-beta-feedback-and-follow-up) for checks still pending on distributed builds.
+
+| Feature | What changed | Stories |
+| --- | --- | --- |
+| Comment counts and authors · [#98](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/98), [#99](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/99) | In standard mode on Android and web, the feed icon shows no badge for zero comments, the count for 1–99 and **99+** above 99. Post and daily question comments show the author and applicable relationship above the message. | 3, 4, 9 |
+| Spoken Daily Digest · [#98](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/98) | Each paragraph identifies its author aloud. Listeners hear **내 소식이에요.** for their own news. For relatives, they hear the relationship and name, as in **손녀 정아의 소식이에요.**, or the name alone if the relationship is unknown. | 5 |
+| Android Settings · [#98](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/98) | Settings explains that elderly mode uses larger text and buttons. It also highlights the Listen and Comment actions on each post. | 3 |
+| Web voice replies · [#99](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/99) | In both screen modes, members can compare the transcript with the prepared reply, edit the wording or add emoji, then select **가족에게 보내기** to send the reviewed text. | 4 |
+| Web problem reports · [#99](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/99) | Users can report a problem from sign-in or a supported error screen. The form requires a description of 1–2,000 characters and sends browser and screen details. Only Android offers an optional screenshot. | 11 |
 
 ## 6. Non-functional Requirements
 
