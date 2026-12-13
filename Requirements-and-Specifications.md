@@ -15,19 +15,25 @@
 9. [Acceptance Test Data](#appendix-b-acceptance-test-data)
 10. [Revision Sources and Traceability](#appendix-c-revision-sources-and-traceability)
 
-## 1. Document Revision History
+<a name="1-document-revision-history"></a>
 
-| Version | Date | Changes |
-| --- | --- | --- |
-| v1.1 | 2026-09-30 | Defined the initial requirements with five user stories and Given-When-Then acceptance criteria. |
-| v1.2 | 2026-10-09 | Updated requirements to reflect the prototype; added CLOVA CareCall, color wireframe flows, and measurable NFR targets. |
-| v1.3 | 2026-10-22 | Updated the Iteration 2 baseline for personal accounts and profile changes, text-only and multi-photo posts, ordered photo selection, aspect-ratio-aware viewing, one recording control, separate waiting/success feedback, feed refresh, simplified settings, and current-family consistency. Added account acceptance criteria and revised wireframes, test inputs, and remaining gaps. |
-| v1.4 | 2026-11-06 | Reconciled Iteration 3 at `ed296d4`: multiple rooms and versioned family trees, Android photo-letter/assistant UI, desktop web, post questions and cited family memories, daily questions/answers, TTS voice choice, updated media limits and viewer-labelled author Digests. Preserved story IDs 1-6; added stories 7-9 and revised flows, acceptance inputs and remaining gaps. |
-| v1.5 | 2026-11-20 | Updated for Iteration 4 at `f7d6039`: standard and elderly modes, guided help, additive photo attachments, reviewed voice captions, tree/account/post usability fixes and Android notifications. |
-| v1.6 | 2026-12-04 | Updated for Iteration 5 at `3062f6e`. Documented Android and web changes after UAT and alpha testing, added Android problem reporting, and defined the beta ANR target. |
-| v1.7 | 2026-12-04 | Aligned product stories and acceptance criteria with the Iteration 5 build at `3062f6e`. |
-| v1.8 | 2026-12-13 | Updated customers, mapped 11 stories to the UAT scenarios and clarified session-based ANR measurement. Added final UI changes, problem reporting, beta follow-ups and regression checks for [ff6fea0](https://github.com/snuhcs-course/swpp-2026-project-team-12/commit/ff6fea02f78b5b52b42ed8c6eb252e3082d8bb51). |
-| v1.9 | 2026-12-13 | Illustrated eight user flows with Android screenshots from the final build in [§7.1](#71-wireframes-and-transition-sequences). |
+<details>
+<summary><b>1. Document Revision History</b></summary>
+
+| Version | Date | Username | Key Changes |
+| --- | --- | --- | --- |
+| 1.1 | 2026-09-30 | — | Defined the initial requirements with five user stories and Given-When-Then acceptance criteria. |
+| 1.2 | 2026-10-09 | junhaham | Updated requirements to reflect the prototype; added CLOVA CareCall, color wireframe flows, and measurable NFR targets. |
+| 1.3 | 2026-10-22 | Jeongahhh | Updated the Iteration 2 baseline for personal accounts and profile changes, text-only and multi-photo posts, ordered photo selection, aspect-ratio-aware viewing, one recording control, separate waiting/success feedback, feed refresh, simplified settings, and current-family consistency. Added account acceptance criteria and revised wireframes, test inputs, and remaining gaps. |
+| 1.4 | 2026-11-06 | DaehyeopKim | Reconciled Iteration 3 at `ed296d4`: multiple rooms and versioned family trees, Android photo-letter/assistant UI, desktop web, post questions and cited family memories, daily questions/answers, TTS voice choice, updated media limits and viewer-labelled author Digests. Preserved story IDs 1-6; added stories 7-9 and revised flows, acceptance inputs and remaining gaps. |
+| 1.5 | 2026-11-20 | DaehyeopKim | Updated for Iteration 4 at `f7d6039`: standard and elderly modes, guided help, additive photo attachments, reviewed voice captions, tree/account/post usability fixes and Android notifications. |
+| 1.6 | 2026-12-04 | junhaham | Updated for Iteration 5 at `3062f6e`. Documented Android and web changes after UAT and alpha testing, added Android problem reporting, and defined the beta ANR target. |
+| 1.7 | 2026-12-04 | junhaham | Aligned product stories and acceptance criteria with the Iteration 5 build at `3062f6e`. |
+| 1.8 | 2026-12-13 | junhaham | Updated customers, mapped 11 stories to the UAT scenarios and clarified session-based ANR measurement. Added final UI changes, problem reporting, beta follow-ups and regression checks for [ff6fea0](https://github.com/snuhcs-course/swpp-2026-project-team-12/commit/ff6fea02f78b5b52b42ed8c6eb252e3082d8bb51). |
+| 1.9 | 2026-12-13 | junhaham | Illustrated eight user flows with Android screenshots from the final build in [§7.1](#71-wireframes-and-transition-sequences). |
+| 2.0 | 2026-12-13 | DaehyeopKim | Made the revision history, non-functional requirements and appendices collapsible. Added author names to the revision history. |
+
+</details>
 
 ## 2. Project Abstract
 
@@ -687,7 +693,10 @@ The [final submission (8e7cfbc)](https://github.com/snuhcs-course/swpp-2026-proj
 | Web voice replies · [#99](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/99) | In both screen modes, members can compare the transcript with the prepared reply, edit the wording or add emoji, then select **가족에게 보내기** to send the reviewed text. | 4 |
 | Web problem reports · [#99](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/99) | Users can report a problem from sign-in or a supported error screen. The form requires a description of 1–2,000 characters and sends browser and screen details. Only Android offers an optional screenshot. | 11 |
 
-## 6. Non-functional Requirements
+<a name="6-non-functional-requirements"></a>
+
+<details>
+<summary><b>6. Non-functional Requirements</b></summary>
 
 **Key acceptance targets**
 
@@ -782,6 +791,8 @@ The [reference query](https://github.com/snuhcs-course/swpp-2026-project-team-12
 The [Beta Testing Plan](Testing-Documentation#8-beta-testing-plan) separately defines a user-based rate using active users as the denominator. [NFR-09](#62-acceptance-targets) requires **zero ANRs** during the controlled 30-minute load test. Evaluate these measures separately.
 
 Automatic telemetry collects controlled diagnostic metadata, including feature, stage, outcome, and duration. Explicit problem reports can include a description and a screenshot selected by the user. Report access, retention, and deletion remain separate policy decisions.
+
+</details>
 
 ## 7. User Interface Requirements
 
@@ -1173,7 +1184,10 @@ Standard Android has **소식 / 하루 / 추억** tabs. Elderly Android has larg
 
 Joining uses parent/child and explicit spouse links. Pan, zoom, fit and undo support contextual additions while the join action stays visible below the tree. Occupied people show registered identities and cannot be reclaimed. Additions are append-only, generation-consistent and committed atomically with a person claim. Multiple children and siblings are supported, with child additions capped at ten per parent. Settings shows a read-only tree and highlights the viewer. Labels use confirmed viewer-relative paths with neutral fallbacks; Digest prefixes use the viewer's relationship and the current author name.
 
-## Appendix A Review Decisions and Remaining Gaps
+<a name="appendix-a-review-decisions-and-remaining-gaps"></a>
+
+<details>
+<summary><b>Appendix A Review Decisions and Remaining Gaps</b></summary>
 
 ### Beta follow-up
 
@@ -1218,7 +1232,12 @@ Other requests include returning to the top of the feed, browsing one member’s
 
 See [Testing Documentation](Testing-Documentation) for measured results and target-user acceptance evidence.
 
-## Appendix B Acceptance Test Data
+</details>
+
+<a name="appendix-b-acceptance-test-data"></a>
+
+<details>
+<summary><b>Appendix B Acceptance Test Data</b></summary>
 
 [Iteration 5 checks](#iteration-5-regression-checks) · [Final submission checks](#final-submission-regression-checks)
 
@@ -1285,7 +1304,12 @@ Run these checks on the intended builds. Record the client, build, screen mode a
 | Use separate account and room passwords. Join from a small phone, add a relative and cancel the addition. | The tester can distinguish the credentials and use View All and Cancel Add separately without an accidental selection. |
 | Publish around 21:00 and midnight KST. Compare the feed date, Day preview and completed Digest. | The feed date follows the Korean publication date. Check completed Digest membership against the room’s cutoff interval separately. |
 
-## Appendix C Revision Sources and Traceability
+</details>
+
+<a name="appendix-c-revision-sources-and-traceability"></a>
+
+<details>
+<summary><b>Appendix C Revision Sources and Traceability</b></summary>
 
 ### Final submission
 
@@ -1330,3 +1354,5 @@ Revision v1.6 uses [`iteration-5-demo` at `3062f6e`](https://github.com/snuhcs-c
 | Desktop local storage | [Browser storage](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/web/assets/local-drafts.js) |
 | Android problem reporting | [PR #96](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/96) |
 | Beta ANR measurement | [ANR SQL](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/3062f6e03a7f2c7c13a62b074e2b24137ab05094/deploy/telemetry/sql/anr.sql), [Beta Testing Plan](Testing-Documentation#8-beta-testing-plan) |
+
+</details>

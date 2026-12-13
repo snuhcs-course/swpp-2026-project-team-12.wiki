@@ -27,7 +27,11 @@ Family members can share text and photos, listen to AI explanations that take fa
 | [Prompt Log](Prompt-Log) | Recorded development prompts and interactions. |
 
 ***
-## Document Revision History
+
+<a name="document-revision-history"></a>
+
+<details>
+<summary><b>Document Revision History</b></summary>
 
 | Version | Date | Username | Key Changes |
 | --- | --- | --- | --- |
@@ -63,3 +67,5 @@ Family members can share text and photos, listen to AI explanations that take fa
 | 6.1 | 2026-12-13 | DaehyeopKim | Added the December 8, 11 and 13 meeting logs and edited earlier entries for publication. |
 | 6.2 | 2026-12-13 | junhaham | Updated [Requirements and Specifications](Requirements-and-Specifications) for the final build. Linked product stories to UAT, clarified ANR measurement and added UI flows, beta follow-ups and regression checks. |
 | 6.3 | 2026-12-13 | junhaham | Added 24 Android screenshots in eight walkthroughs to [R&S §7.1](Requirements-and-Specifications#71-wireframes-and-transition-sequences), alongside the existing transition diagrams. |
+
+</details>

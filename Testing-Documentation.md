@@ -1,23 +1,34 @@
 # Team12 - Testing documentation
-## Document Revision History
 
-| Version | Date | Key changes |
-| --- | --- | --- |
-| Rev 1.0 | 2026-10-23 | Initial version |
-| Rev 1.1 | 2026-11-06 | Add heuristic evaluation |
-| Rev 1.2 | 2026-11-06 | Add AI module testing for Iteration 3 and Post QA improvement results |
-| Rev 1.3 | 2026-11-06 | Refresh unit/integration test suites, CI commands, and current versus historical verification evidence |
-| Rev 1.4 | 2026-11-06 | Record completed backend/web pytest run, expected live-test skips, and fresh coverage results |
-| Rev 1.5 | 2026-11-06 | Add Family History Search comparison across history sizes, evaluation metrics, failure cases, and interpretation limits |
-| Rev 1.6 | 2026-11-20 | Add Iteration 4 acceptance testing results and UAT follow-up actions |
-| Rev 1.7 | 2026-11-20 | Record Iteration 4 regression coverage, CI changes and verification at `f7d6039`. |
-| Rev 1.8 | 2026-11-24 | Record UAT results and update user stories. |
-| Rev 1.9 | 2026-11-25 | Re-run AI module evaluation after Post QA 5+5 memory selection and summary naming rules; add majority-vote judging and earlier-thread context for digest |
-| Rev 2.0 | 2026-11-29 | Add Beta testing plan (can change later) |
-| Rev 2.1 | 2026-12-03 | Add Alpha testing results and feedbacks |
-| Rev 2.2 | 2026-12-13 | Update test responsibility, suites, CI and commands to Iteration 5, add Iteration 5 regression coverage, test results and backend/Android coverage, and fold earlier iterations' records into toggles |
+<a name="document-revision-history"></a>
 
-## 1. Test Responsibility & Schedule
+<details>
+<summary><b>Document Revision History</b></summary>
+
+| Version | Date | Username | Key Changes |
+| --- | --- | --- | --- |
+| 1.0 | 2026-10-23 | Jeongahhh, Jangha-Lee | Published the test plan, responsibilities and initial test suites. |
+| 1.1 | 2026-11-06 | Jeongahhh | Added the heuristic evaluation method, findings and follow-up actions. |
+| 1.2 | 2026-11-06 | DaehyeopKim | Documented Iteration 3 AI module tests and Post QA improvements. |
+| 1.3 | 2026-11-06 | DaehyeopKim | Updated unit and integration suites, CI commands and verification evidence. |
+| 1.4 | 2026-11-06 | DaehyeopKim | Recorded backend and web pytest results, expected live-test skips and coverage. |
+| 1.5 | 2026-11-06 | DaehyeopKim | Compared Family History Search across history sizes and documented metrics, failures and limitations. |
+| 1.6 | 2026-11-20 | junhaham | Added Iteration 4 acceptance results and UAT follow-up actions. |
+| 1.7 | 2026-11-20 | DaehyeopKim | Recorded Iteration 4 regression coverage, CI changes and verification at `f7d6039`. |
+| 1.8 | 2026-11-24 | Jangha-Lee | Updated user stories and recorded UAT results. |
+| 1.9 | 2026-11-25 | Jangha-Lee | Re-ran AI tests with 5+5 Post QA memory selection and revised naming rules. Added majority voting and earlier thread context for Digests. |
+| 2.0 | 2026-11-29 | Jangha-Lee | Added the beta testing plan and participant recruitment strategy. |
+| 2.1 | 2026-12-03 | Jeongahhh | Documented alpha test results and participant feedback. |
+| 2.2 | 2026-12-13 | Jangha-Lee | Updated test ownership, suites, CI commands and regression results for Iteration 5. Added backend and Android coverage and collapsed earlier test records. |
+| 2.3 | 2026-12-13 | Jangha-Lee | Recorded 77 passing web tests across 11 files at `ff6fea0`. Linked nine alpha feedback items to fixes and open issues, and grouped the US1–US6 procedures. |
+| 2.4 | 2026-12-13 | DaehyeopKim | Made the main testing sections collapsible and added author names to the revision history. |
+
+</details>
+
+<a name="1-test-responsibility--schedule"></a>
+
+<details>
+<summary><b>1. Test Responsibility &amp; Schedule</b></summary>
 
 ### Test Responsibility
 
@@ -68,7 +79,12 @@ GitHub Actions runs backend/web Python tests, web JavaScript tests, Android JVM 
 
 </details>
 
-## 2. Unit Testing & Integration Testing
+</details>
+
+<a name="2-unit-testing--integration-testing"></a>
+
+<details>
+<summary><b>2. Unit Testing &amp; Integration Testing</b></summary>
 
 ### Plan
 
@@ -358,7 +374,13 @@ The **2026-10-23** run at `f487eec7281304887f4919c304ea31048e47f959` on branch `
 
 </details>
 
-## 3. Heuristic evaluation
+</details>
+
+<a name="3-heuristic-evaluation"></a>
+
+<details>
+<summary><b>3. Heuristic evaluation</b></summary>
+
 ### Method and Follow-up Plan
 We reviewed the peer feedback collected in the **Week 10 Heuristic Evaluation Sheet** using the ten usability heuristics provided in the worksheet.
 
@@ -398,7 +420,12 @@ Prototype checks confirmed guided scrolling, practice comments, listening, calen
 
 The peer feedback is a heuristic review, not evidence of completed older-adult UAT. No post-change peer ratings or before/after usability measurements are available yet. Final closure requires application-level verification and a follow-up review.
 
-## 4. AI Module Testing (Iteration 3, re-run in Iteration 5)
+</details>
+
+<a name="4-ai-module-testing-iteration-3-re-run-in-iteration-5"></a>
+
+<details>
+<summary><b>4. AI Module Testing (Iteration 3, re-run in Iteration 5)</b></summary>
 
 **Scope:**
 
@@ -567,7 +594,12 @@ The original `select_budget()` passed 5 memory items in total across Facts (extr
 
 **C was adopted in the application** ([`ed74f47`](https://github.com/snuhcs-course/swpp-2026-project-team-12/commit/ed74f47bea9d5716a4b89164382f80cded7deeda)). The Iteration 5 end-to-end re-run reproduced the experiment: accuracy 68% and required recall 93% (see Results). Increasing the budget alone cannot fix posts missing from retrieval candidates or answers that state an older record as current; these remaining failures are tracked in the Iteration 5 Failure Analysis.
 
-## 5. Family History Search
+</details>
+
+<a name="5-family-history-search"></a>
+
+<details>
+<summary><b>5. Family History Search</b></summary>
 
 ### Experiment Setup
 
@@ -611,7 +643,12 @@ Evidence Recall measures whether the retrieved post IDs include a sufficient com
 - The same Luna Fast judge was used for scoring; independent human review has not yet been performed. **Interpretation of Memory Update Error is deferred because false negatives were found in automated judgments.** Answers that deferred the applicability of time information remain borderline cases; the raw scores were not adjusted.
 - The evaluation uses one synthetic family and does not report scores on the original MemoryQA benchmark. The graphs for the three history sizes were constructed independently, so the comparison also includes variation in Fact extraction.
 
-## 6. Acceptance Testing
+</details>
+
+<a name="6-acceptance-testing"></a>
+
+<details>
+<summary><b>6. Acceptance Testing</b></summary>
 
 ### Plan
 
@@ -843,7 +880,12 @@ Coverage gaps:
 | US4 | The recognized speech and the prepared comment should be more clearly distinguished. | Addressed in [#92](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/92): the review shows what the user said as read-only text and the comment to send as an editable field. Not retested with the tester. || US5 | Back from a photo's post returns to the calendar instead of the day story (4/5). | Back now returns to the day story ([#76](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/76)). |
 | US6 | Past memory questions should be kept; voice questions would help. | Past searches are saved on the device behind a toggle ([#76](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/76)). Voice questions exist on the elderly screen (**말로 물어보기**, [#75](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/75)) but were not tested. |
 
-## 7. Alpha testing
+</details>
+
+<a name="7-alpha-testing"></a>
+
+<details>
+<summary><b>7. Alpha testing</b></summary>
 
 ### Purpose and evidence
 
@@ -938,7 +980,12 @@ Following the alpha test on November 30, we implemented changes addressing nine 
 Testers appreciated smooth posting, the family-oriented concept, and elder-focused assistance. Further suggestions included more engaging daily questions, clearer gallery wording, support for installation and initial learning, more accurate AI-loading messages during date selection, and clearer benefits compared with KakaoTalk and phone calls. 
 
 
-## 8. Beta Testing Plan
+</details>
+
+<a name="8-beta-testing-plan"></a>
+
+<details>
+<summary><b>8. Beta Testing Plan</b></summary>
 
 TalkDock's beta asks whether real families, including grandparents using elder mode, keep the family loop going on their own phones without our help. Testers install the ONE store build (`swpp.talkdock`, v0.1.2) and use their family room for 5 days, from 12/7 to 12/11.
 
@@ -1074,3 +1121,5 @@ Bugs come in through KakaoTalk (families) and Slack (in-class testers), are trac
 4. Ask the reporter to confirm, then close the issue. For crashes, confirm the Crashlytics issue stops recurring on the new version.
 
 **Server outage:** follow the failover plan. The main admin's laptop takes over the same URL, the app shows the maintenance notice, and we post the notice in each family's KakaoTalk chat and the Slack tester channel.
+
+</details>

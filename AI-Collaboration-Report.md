@@ -1,6 +1,9 @@
 # Team 12 AI Collaboration Report
 
-# Iteration 1
+<a name="iteration-1"></a>
+
+<details>
+<summary><b>Iteration 1</b></summary>
 
 **Written by:** Junha Ham | **Contributors:** Junha Ham, Daehyeop Kim, Jeongah Hong, Jangha Lee  
 **Tools used:** OpenAI Codex (GPT 6 sol recorded for Design); ChatGPT (export labels: `gpt-6-astra-wm`, `gpt-5.6-terra-wm`).
@@ -76,8 +79,12 @@ Full prompts and source notes: [Prompt Log – Iteration 1](Prompt-Log#iteration
 - Record the prompt, reviewer, test result, and any manual edit with each adopted feature.
 - Supply target files and a shared repository commit before requesting documentation or cross-file changes.
 
-----------------
-# Iteration 2
+</details>
+
+<a name="iteration-2"></a>
+
+<details>
+<summary><b>Iteration 2</b></summary>
 
 **Written by:** Jeongah Hong | **Contributors:** Jeongah Hong, Daehyeop Kim, Jangha Lee, Junha Ham
 **Tools used:** OpenAI Codex(gpt-5.6-sol, gpt-5.6-terra)
@@ -139,7 +146,12 @@ Original wording and typos are preserved.
 - Record tool/model, original inputs, failure evidence, and manual-edit reasons alongside each adopted change.
 - Review the full relevant sessions before finalizing team findings; check resource lifetimes and UI transitions against the code.
 
-# Iteration 3
+</details>
+
+<a name="iteration-3"></a>
+
+<details>
+<summary><b>Iteration 3</b></summary>
 
 **Written by:** Team 12 | **Contributors:** Jeongah Hong, Junha Ham, Jangha Lee, Daehyeop Kim  
 **Tools used:** ChatGPT Codex (Jeongah, Junha, Daehyeop); Claude Code (Jangha).
@@ -216,9 +228,12 @@ The selected requests cover UI simplification and onboarding, fixed-condition ex
 - Measure retrieval before and after evidence selection, and distinguish dependency failures, search failures, and answer hallucinations before revising prompts.
 - Use explicit Git verbs and reserve publication operations for human control. Continue pairing screenshots and failure examples with the prompt, reviewer decision, and validation result.
 
----
+</details>
 
-# Iteration 4
+<a name="iteration-4"></a>
+
+<details>
+<summary><b>Iteration 4</b></summary>
 
 **Written by:** Team 12 | **Contributors:** Jeongah Hong, Jangha Lee, Daehyeop Kim, Junha Ham
 
@@ -286,7 +301,12 @@ Completed with input: {
   "path": "C:\\Users\\jangh\\AppData\\Roaming\\Code\\agentSessionData\\4d0024ce-411d-4894-8a95-8899b99601ca\\attachments\\c8592425-e138-4871-9646-d8b5c489740f\\Pasted text #1.txt"
 }
 
-# Iteration 5
+</details>
+
+<a name="iteration-5"></a>
+
+<details>
+<summary><b>Iteration 5</b></summary>
 
 **Written by:** Team 12  
 **Contributors:** Jeongah Hong, Junha Ham, Daehyeop Kim, Jangha Lee
@@ -389,3 +409,5 @@ The Iteration 5 prompts covered Android UI and navigation, editable voice commen
 - Preserve frozen UAT criteria; record later UI changes separately and verify them with regression tests.
 - Confirm runtime configuration in the actual shell and environment, especially after changing Neo4j settings.
 - Define performance and reliability targets with an explicit data source, time window, and denominator.
+
+</details>

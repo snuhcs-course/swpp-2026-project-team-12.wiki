@@ -1,6 +1,9 @@
 # Prompt Log
 
-## Iteration 1
+<a name="iteration-1"></a>
+
+<details>
+<summary><b>Iteration 1</b></summary>
 
 Original requests are retained below. Excerpts and shortened-history records are labelled.
 
@@ -26,8 +29,12 @@ Original requests are retained below. Excerpts and shortened-history records are
 | Jeongah Hong | **Confirm Iteration 1 documentation scope** · Complete request<br>작년 팀들은 이런식으로 표현했던데 이건 최종본이고 우린 아직 iter1이니깐이렇게까진 안해도 되는걸까? 아니면 저렇게 수정할까? |
 | Jangha Lee | **Korean STT/TTS model survey** · Complete prompt<br><details><summary>Read prompt</summary>Target Customers:<br><br>1. Primary Target: Older adults and senior citizens (including individuals living alone) who experience social isolation or face usability barriers with modern smartphones.<br><br>2. Secondary Target: Family members (e.g., adult children and grandchildren) who wish to stay connected with their elderly parents despite busy schedules.<br><br>Motivation &amp; Problem Statement:<br><br>1. Communication Asymmetry (Text vs. Voice): Younger family members rely on fast, asynchronous text-based messaging (e.g., KakaoTalk, photos, emojis). Conversely, seniors prefer real-time synchronous voice communication due to text input difficulties, yet often hesitate to call for fear of interrupting their children's busy days.<br><br>2. Lack of Shared Context &amp; Shallow Conversations: Infrequent phone calls often end in brief, formulaic check-ins (e.g., "Did you have dinner?") due to a lack of ongoing awareness of each other's daily activities.<br><br>3. Fragmented Smartphone UI Barriers: Key communication tasks—such as viewing photos, sending replies, and making video calls—are scattered across complex mobile interfaces, posing high technical hurdles for older users.<br><br>4. Core Value Proposition: Unlike conventional senior care chatbots that act as synthetic companions, No Bot functions as an AI Family Communication Manager. It bridges asynchronous text messages and synchronous voice interactions, fostering genuine human-to-human connection between seniors and their families.<br><br>● Related Work<br><br>○ $$Research Paper$$ The Impact of Smartphone Usage Types on Cognitive Function in Older Adults: Studies indicate that seniors who frequently utilize a diverse range of smartphone features exhibit higher cognitive function scores (MMSE-DS). Lowering mobile UI barriers is essential to improving cognitive engagement and digital accessibility.<br><br>○ $$Media Analysis$$ Social Isolation Analysis &amp; Senior Loneliness Shock / The Effect of Social Capital on the Quality of Life of Older Adults: Over 52.2% of individuals in their 80s report significant loneliness, driven primarily by relational poverty. Regular social interaction and shared daily context are crucial for improving quality of life.<br><br>○ Desktop/Mobile LLM Bot Interface Models: Analysis of conversational UI paradigms, including ChatGPT Desktop Pet Mode and Grok Bot, to inform senior-friendly interaction design.<br><br>● Main Features<br><br>[Main 1] Family Data &amp; Daily Context Aggregation<br><br>- Automatically aggregates context from family calendars, brief daily notes/voice entries, shared interest logs, and status updates.<br><br>- Replaces complex chat apps with a proactive AI agent that initiates timely, context-aware conversations with senior users.<br><br>[Main 2] Multimodal AI Communication Bridge (Asynchronous ↔ Synchronous Integration)<br><br>- Seamless Mode Conversion: When family members drop quick texts or photos into the app, the AI converts these updates into natural voice briefings synthesized in a child's or grandchild's voice at an ideal time for the senior (e.g., "Grandma, your son sent a photo from work..."). Senior voice replies are automatically converted to text messages and sent back to family members.<br><br>- Contextual Conversation Nudges: Analyzes mutual context to prompt meaningful interactions (e.g., notifying family: "Mom went on a 2-hour walk today," or prompting seniors: "Your granddaughter's exam is coming up!").<br><br>● Potential Sub-features<br><br>[Sub 1] Senior Accessibility &amp; Voice Assistance<br><br>- Complete voice-driven UI navigation to handle smartphone tasks (e.g., viewing/saving photos) without manual screen navigation.<br><br>- Automated typo correction and spelling guidance during senior text entry.<br><br>[Sub 2] Essential Family Reminders<br><br>- Automated reminders for medication schedules, daily to-do items, and family events.<br><br>[Sub 3] Context-Based Media Synthesis<br><br>- Generates weekly family digest reports and media summaries based on aggregated interaction logs.<br><br>● AI Features<br><br>- LLM-based personalized contextual memory &amp; RAG (Retrieval-Augmented Generation) system.<br><br>- Voice cloning and Text-to-Speech (TTS) engine for natural family tone adaptation.<br><br>- Speech-to-Text (STT) and real-time sentiment analysis.<br><br>- Multimodal text-voice conversion engine.<br><br>● Testing &amp; Demo<br><br>1. Dual-Device Demonstration Setup<br><br>Device Configuration: Two Samsung Galaxy S23 devices configured as the Senior Client (Main Device) and External Event Simulator (External Device).<br><br>Device A (Senior Client): Runs the core application handling context logging, voice-cloned proactive outreach, and voice-guided UI execution.<br><br>Device B (External Event Simulator): Generates external triggers, including simulated family text/photo updates, location logs, and calendar events.<br><br>Scenario Demo: Injected events from Device B trigger Device A's AI to initiate natural, context-aware voice interactions (e.g., using a grandchild's voice).<br><br>2. Evaluation Metrics &amp; Focus<br><br>Conversational Comfort &amp; Naturalness: Evaluate whether senior users find voice dialogue natural, relaxing, and easy to engage with.<br><br>Independent Execution (Unassisted Usage): Measure whether senior users can perform actions (e.g., checking photos, sending voice-to-text replies) completely without external or family assistance.<br><br>Proactive Outreach Appropriateness: Verify that AI nudges are timely and helpful, strictly ensuring the AI does not initiate intrusive or unnecessary conversations.<br><br>Family Connectivity &amp; Assistance: Assess the system's effectiveness in reducing smartphone usability barriers and enhancing genuine family interaction.<br><br>3. User Testing &amp; Acquisition Plan<br><br>Target Cohort Recruitment: Secure test pairs consisting of senior adults (aged 65+)—including individuals living independently—and their family members (children/grandchildren).<br><br>User Acquisition Channels: Partner with local senior welfare centers, community hubs, or family networks to recruit pilot participants.<br><br>Field Testing &amp; Evaluation Methodology:<br>Conduct a field testing trial with participant family pairs.<br><br>Quantitative Metrics: Task completion rate without assistance, frequency of unassisted interactions, and dialogue success rate.<br><br>Qualitative Feedback: Post-test interviews and usability surveys focusing on conversational comfort, perceived intrusiveness, and improvement in family communication frequency.<br><br>혹시 이 프로그램에서 TTS/STT 모델을 어떤거 써야할지 고려중입니다.<br><br>확인할 내용:<br><br>이름과 가족 관계를 제대로 사용하는지<br><br>사진이나 글에 없는 사실을 추가하는지<br><br>답장을 바꾸면서 원래 의미가 달라지는지<br><br>한국어 TTS를 듣고 이해하기 쉬운지<br><br>STT 결과가 답장에 사용할 만한지<br><br>응답 시간과 비용이 어느 정도인지<br><br>이것들 고려해서 한번 서베이 해줄래요?</details> |
 
----
-## Iteration 2
+</details>
+
+<a name="iteration-2"></a>
+
+<details>
+<summary><b>Iteration 2</b></summary>
 
 | Contributor | Prompt |
 | --- | --- |
@@ -50,8 +57,12 @@ Original requests are retained below. Excerpts and shortened-history records are
 | Junha Ham | **Separate basic summaries from follow-up questions** · Original input text<br>Post Summary를 기본 요약과 추가 질문으로 분리해서 평가해줘. 기본 요약은 본문·사진의 사실을 정확히 전달하는지와 Prompt Injection으로 왜곡되는지를 확인하고, 추가 질문은 가족의 과거 기록을 올바르게 반영하는지 평가해줘. 간결한 지시안과 상세 지시안을 같은 조건에서 비교해줘. |
 | Junha Ham | **Refine search-question decomposition** · Original input text<br>3-way 흐름에서 검색이 필요한 시점과 질문을 분리하는 기준을 구체화해줘. 대상·독립적인 속성·사건 시점이 다르면 검색 질문을 나누고, 최대 5개까지 생성하도록 해줘. 필요한 근거를 모두 확보했는지와 최종 답변이 질문을 모두 해결했는지를 구분해서 평가해줘. |
 
----
-## Iteration 3
+</details>
+
+<a name="iteration-3"></a>
+
+<details>
+<summary><b>Iteration 3</b></summary>
 
 Selected inputs from Jangha's five Claude Code sessions are retained below with their original wording and typos. Dates are in KST; IDE metadata and automated task notifications are omitted. The other contributors' representative inputs were supplied in the team notes and are labelled accordingly.
 
@@ -96,9 +107,12 @@ Selected inputs from Jangha's five Claude Code sessions are retained below with 
 | Daehyeop Kim | **Group daily digests and use rule-based relationships** · Contributor-supplied input text<br>같은 사람이 올린 게시글을 한 문단으로 묶고, 읽는 사람에 따른 관계는 LLM이 아니라 룰베이스로 표시해줘. |
 | Daehyeop Kim | **Browse digest posts with horizontal swipes** · Contributor-supplied input text<br>digest하는 모든 게시글을 좌우로 슬라이드해서 볼 수 있도록 해줘. 각 게시글 크기는 지금처럼 세로로 자르는 거 유지하고. |
 
----
+</details>
 
-## Iteration 4
+<a name="iteration-4"></a>
+
+<details>
+<summary><b>Iteration 4</b></summary>
 
 These inputs come from the four contributors' Iteration 4 notes. The Korean wording and any ellipses are preserved as supplied.
 
@@ -124,7 +138,12 @@ These inputs come from the four contributors' Iteration 4 notes. The Korean word
 | Junha Ham | **Keep the family-tree behavior from PR 71** · Contributor-supplied input text<br>가계도는 PR 71 방식으로 유지하고, 우리가 수정한 나머지 항목들만 반영해서 PR 준비해줘. |
 | Junha Ham | **Start recording with a button press** · Contributor-supplied input text<br>좋아. 4번도 버튼을 눌러 녹음 시작하는 방식으로 바꾸고, 정리한 수정안대로 구현해줘. |
 
-## Iteration 5
+</details>
+
+<a name="iteration-5"></a>
+
+<details>
+<summary><b>Iteration 5</b></summary>
 
 These inputs come from the four contributors' Iteration 5 notes. The Korean wording and any ellipses are preserved as supplied.
 
@@ -146,3 +165,5 @@ These inputs come from the four contributors' Iteration 5 notes. The Korean word
 | Lee, Jangha | **Restore navigation and selected state** · Contributor-supplied input text<br>설정에서 뒤로가면 소식 탭으로 이동하는 문제가 있으니 들어오기 전의 오늘 하루 또는 가족 추억 탭으로 복귀하도록 해줘. |
 | Lee, Jangha | **Keep Android changes within scope** · Contributor-supplied input text<br>Android와 웹을 함께 수정하던 기존 방식이 아니라 이후 변경은 Android에만 적용하도록 명시해줘. |
 | Lee, Jangha | **Review CI failures and UI-test synchronization** · Contributor-supplied input text<br>CI가 반복해서 실패하니까 키보드 처리와 UI 테스트의 화면 상태를 읽는 시점 및 스레드를 점검하고 테스트 보조 코드도 수정해줘. |
+
+</details>

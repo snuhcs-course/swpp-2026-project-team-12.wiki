@@ -12,18 +12,29 @@
 8. [Design Patterns](#8-design-patterns)
 9. [Implementation References](#9-implementation-references)
 
-## 1. Document Revision History
+<a name="1-document-revision-history"></a>
 
-| Version | Date | Key changes |
-| --- | --- | --- |
-| Rev 1.0 | 2026-10-06 | Initial Iteration 1 design. |
-| Rev 1.1 | 2026-10-22 | Reconciled the Iteration 2 architecture and code: personal accounts and profile changes, canonical family membership, text-only/multi-photo posts, gallery selection and bounded image loading, sequential publication feedback, feed refresh, updated UI, direct post summaries, family-scoped memory construction/retrieval, and current API/data models. Added diagrams, runtime dependencies, explicit limitations and two current pattern examples. |
-| Rev 1.2 | 2026-11-06 | Reconciled Iteration 3: Android photo-letter UI/assistant, desktop web, multiple family rooms, versioned family trees, JSON images, post QA, cited memories, daily questions, account TTS voices, author-grouped Digests, persistent search workers, episode retrieval and Nginx deployment. |
-| Rev 1.3 | 2026-11-20 | Updated for Iteration 4: screen modes and guided help, Android push delivery, voice post composition, additive photo selection, family-tree layout and kinship, and account and post interaction fixes. |
-| Rev 1.4 | 2026-12-04 | Reconciled the Iteration 5 implementation: automatic construction supervision, bounded Post QA evidence selection, Android navigation and accessibility updates, editable voice replies, saved-answer/comment feedback, telemetry, diagnostic reports, and standby snapshot replication. Updated design patterns and implementation references. |
-| Rev 1.5 | 2026-12-13 | Reconciled the implementation through PRs #98 and #99: separate display and spoken Digest text, configurable TTS consistency settings and cache identity, shared comment presentation, in-icon comment counts, editable final voice replies on web, and web diagnostic reporting. |
+<details>
+<summary><b>1. Document Revision History</b></summary>
 
-## 2. Purpose and Design Scope
+| Version | Date | Username | Key Changes |
+| --- | --- | --- | --- |
+| Draft | 2026-09-30 | DaehyeopKim | Created the design page with the initial meeting notes. |
+| 1.0 | 2026-10-06 | — | Recorded the initial Iteration 1 design. |
+| 1.0.1 | 2026-10-09 | junhaham | Published the Iteration 1 architecture, UI design, limitations and design patterns. |
+| 1.1 | 2026-10-22 | Jeongahhh | Reconciled the Iteration 2 architecture and code: personal accounts and profile changes, canonical family membership, text-only/multi-photo posts, gallery selection and bounded image loading, sequential publication feedback, feed refresh, updated UI, direct post summaries, family-scoped memory construction/retrieval, and current API/data models. Added diagrams, runtime dependencies, explicit limitations and two current pattern examples. |
+| 1.2 | 2026-11-06 | DaehyeopKim | Reconciled Iteration 3: Android photo-letter UI/assistant, desktop web, multiple family rooms, versioned family trees, JSON images, post QA, cited memories, daily questions, account TTS voices, author-grouped Digests, persistent search workers, episode retrieval and Nginx deployment. |
+| 1.3 | 2026-11-20 | DaehyeopKim | Updated for Iteration 4: screen modes and guided help, Android push delivery, voice post composition, additive photo selection, family-tree layout and kinship, and account and post interaction fixes. |
+| 1.4 | 2026-12-04 | Jeongahhh | Reconciled the Iteration 5 implementation: automatic construction supervision, bounded Post QA evidence selection, Android navigation and accessibility updates, editable voice replies, saved-answer/comment feedback, telemetry, diagnostic reports, and standby snapshot replication. Updated design patterns and implementation references. |
+| 1.5 | 2026-12-13 | Jeongahhh | Reconciled the implementation through PRs #98 and #99: separate display and spoken Digest text, configurable TTS consistency settings and cache identity, shared comment presentation, in-icon comment counts, editable final voice replies on web, and web diagnostic reporting. |
+| 1.6 | 2026-12-13 | DaehyeopKim | Made each design section collapsible and added author names to the revision history. |
+
+</details>
+
+<a name="2-purpose-and-design-scope"></a>
+
+<details>
+<summary><b>2. Purpose and Design Scope</b></summary>
 
 Talk Dock (토닥) supports asynchronous family communication in Korean through an Android app and a desktop web client. Members share text/photos, listen to explanations, prepare reviewed voice comments, ask about posts or family memories, answer daily conversation questions, and catch up through Daily Digests.
 
@@ -31,7 +42,12 @@ This document describes the merged iteration-5-demo implementation through PRs #
 
 Iteration 5 extends the existing standard and elderly modes with clearer navigation, keyboard-safe comments, editable voice-reply drafts, explicit save feedback, and consistent Day navigation. Operational additions include construction-worker supervision, correlated telemetry, in-app diagnostic reports, and verified SQLite/media snapshot replication to a standby host. User scenarios remain in [Requirements and Specifications](Requirements-and-Specifications); test plans, alpha feedback, and measured results remain in [Testing Documentation](Testing-Documentation). Video, room leaving, arbitrary editing of existing tree links, password reset, and fully voice-controlled navigation remain outside the implementation.
 
-## 3. System Design
+</details>
+
+<a name="3-system-design"></a>
+
+<details>
+<summary><b>3. System Design</b></summary>
 
 ### 3.1 Architecture and trust boundaries
 
@@ -144,7 +160,12 @@ Paths in the Android rows are under `client/app/src/main/java/kr/talkdock/app/`;
 | Supervised local construction workers | Discover new family rooms and restart stopped workers without requiring an operator to launch one command for each room. | Ownership remains host-local and lock-based; supervision is not a distributed durable task queue. |
 | Verified standby snapshots | Preserve recoverable relational data and referenced files without introducing a distributed primary database. | Replication is periodic and may lag; traffic switching, process promotion, and Neo4j recovery remain separate responsibilities. |
 
-## 4. Design Details
+</details>
+
+<a name="4-design-details"></a>
+
+<details>
+<summary><b>4. Design Details</b></summary>
 
 ### 4.1 Android state, navigation and device adapters
 
@@ -483,7 +504,12 @@ Diagnostic reports are a separate explicit submission. `BugReportDialog` collect
 
 Web diagnostic reports use the same POST /api/reports/ endpoint through a JSON payload. They include the required user description and bounded context identifying the screen, entry-point source, web client, browser/platform, elderly-mode state, and controlled failure category. Raw error messages are not copied into the diagnostic context. Web reports do not attach screenshots or the Android client’s recent-event history. The description remains user-provided content and requires the same restricted operational handling as other reports.
 
-## 5. UI and Accessibility Design
+</details>
+
+<a name="5-ui-and-accessibility-design"></a>
+
+<details>
+<summary><b>5. UI and Accessibility Design</b></summary>
 
 Both screen modes use white paper, warm coral and peach, beige supporting panels, photo cards and the child mascot.
 
@@ -507,7 +533,12 @@ Web adapts navigation/panels to browser widths, keyboard and reduced-motion sett
 
 Android and web use shared comment-presentation rules across post details, feed comment sheets, elderly feed cards, and Today’s Question. A comment bubble places the author label above the comment text, using a relationship label where appropriate without duplicating an identical name and relationship. Comment sections use a single 댓글 N heading, with 댓글 남기기 as the composer hint. In the standard feed, the count appears inside the comment icon: zero is hidden, values from 1 to 99 are shown directly, and larger counts appear as 99+. Counts update after successful commenting. Elderly mode retains larger text and labelled controls.
 
-## 6. Runtime and Deployment
+</details>
+
+<a name="6-runtime-and-deployment"></a>
+
+<details>
+<summary><b>6. Runtime and Deployment</b></summary>
 
 ### 6.1 Processes and configuration
 
@@ -551,7 +582,12 @@ Family migrations start directly with the tree schema, without old slot-data imp
 
 Iteration 5 adds telemetry and report migrations. Run migrations before serving endpoints that use these tables. A reproducible deployment record identifies the source commit, effective server configuration revision, and APK application ID/versionCode/versionName/hash. A source merge does not update an installed APK or restart the backend, and a version label alone does not establish which fixes are present.
 
-## 7. Limitations and Implementation Roadmap
+</details>
+
+<a name="7-limitations-and-implementation-roadmap"></a>
+
+<details>
+<summary><b>7. Limitations and Implementation Roadmap</b></summary>
 
 | Current design limit | Work boundary / next implementation decision |
 | --- | --- |
@@ -569,7 +605,12 @@ Iteration 5 adds telemetry and report migrations. Run migrations before serving 
 
 The developer boundaries above are an implementation roadmap, not assignments to named teammates or a schedule. Coordination points include the post `images` response, personal-vs-room authentication, family selection, generated-text states and graph source identity. Performance results and test plans belong in Testing Documentation.
 
-## 8. Design Patterns
+</details>
+
+<a name="8-design-patterns"></a>
+
+<details>
+<summary><b>8. Design Patterns</b></summary>
 
 The reviewed implementation uses Decorator and Facade structures at the API and client-network boundaries. The following records identify their concrete roles, motivating problems, alternatives, benefits, and core implementation excerpts. These patterns describe the current code; they do not imply that the Android app has been refactored into MVVM or a full repository architecture.
 
@@ -631,7 +672,12 @@ fun uploadPost(
         mapOf("caption" to caption), onProgress)
 ```
 
-## 9. Implementation References
+</details>
+
+<a name="9-implementation-references"></a>
+
+<details>
+<summary><b>9. Implementation References</b></summary>
 
 The code links identify the reviewed iteration-5-demo source revision, 7272be2814fb4daab9171b7dee695aea870fab24, including merged PRs #98 and #99. References are pinned to this commit so that subsequent branch changes do not alter the documented snapshot.
 
@@ -700,3 +746,5 @@ Source references establish the reviewed implementation, not the deployed server
 | Replication and service roles | [[Replication worker](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/7272be2814fb4daab9171b7dee695aea870fab24/backend/apps/telemetry/management/commands/run_replication_worker.py)](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/7272be2814fb4daab9171b7dee695aea870fab24/backend/apps/telemetry/management/commands/run_replication_worker.py), [[Receiver](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/7272be2814fb4daab9171b7dee695aea870fab24/backend/integrations/replication_receiver.py)](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/7272be2814fb4daab9171b7dee695aea870fab24/backend/integrations/replication_receiver.py), [[Service wrapper](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/7272be2814fb4daab9171b7dee695aea870fab24/deploy/run-service.sh)](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/7272be2814fb4daab9171b7dee695aea870fab24/deploy/run-service.sh) |
 
 The final reconciliation incorporates [[PR #98](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/98)](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/98), covering spoken Digest attribution, TTS consistency settings, shared Android comments, and comment counts, and [[PR #99](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/99)](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/99), covering corresponding web comment presentation, editable final voice replies, and diagnostic reporting.
+
+</details>

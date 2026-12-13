@@ -1,6 +1,7 @@
 # Meeting Logs
 
-## Iteration 1
+<details>
+<summary><b>Iteration 1</b></summary>
 
 ### September 28, 2026 — Iteration 1 Prototype Planning
 
@@ -131,7 +132,10 @@
 
 - Kick off Iteration 2 on **Sunday, October 11**.
 
-## Iteration 2
+</details>
+
+<details>
+<summary><b>Iteration 2</b></summary>
 
 ### October 11, 2026 — Iteration 2 Kickoff and Family Context Evaluation Planning
 
@@ -384,7 +388,10 @@
 
 - Meet again on **October 30**.
 
-## Iteration 3
+</details>
+
+<details>
+<summary><b>Iteration 3</b></summary>
 
 ### October 30, 2026 — Daily Request Scope and UI Review
 
@@ -533,7 +540,10 @@
 - **Daehyeop:** Compare evidence-selection settings and assemble the Iteration 3 submission.
 - **Junha, Jangha, Jeongah:** Collect initial interview feedback for Iteration 4.
 
-## Iteration 4
+</details>
+
+<details>
+<summary><b>Iteration 4</b></summary>
 
 ### November 9, 2026 — Older-Adult Mode and Onboarding
 
@@ -659,7 +669,10 @@
 - Prepare the Android review submission over the weekend.
 - Rerun pending acceptance checks for photo uploads, tutorial access, recording controls, and Daily Digest access on the updated build.
 
-## Iteration 5
+</details>
+
+<details>
+<summary><b>Iteration 5</b></summary>
 
 ### November 24, 2026 — Iteration 5 Kickoff and Testing Plan
 
@@ -758,7 +771,10 @@
 - **Jangha:** Document telemetry in the testing wiki, consolidate the project schedule, and outline the final poster.
 - **Team:** Complete the AI collaboration reports and finish the Iteration 5 submission by **22:00 KST**.
 
-## Iteration 6
+</details>
+
+<details>
+<summary><b>Final Submission</b></summary>
 
 ### December 8, 2026 — Poster Planning and Demo Preparation
 
@@ -808,3 +824,5 @@
 - **Jeongah:** Record the demo using the updated build.
 - **Jangha:** Update the project schedule and shorten the testing page by linking to the relevant acceptance criteria.
 - **Daehyeop:** Prepare the submission branch, update the README and project logs, and add the AI evaluation charts to the wiki.
+
+</details>
