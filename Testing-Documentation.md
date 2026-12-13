@@ -25,6 +25,7 @@
 | 6.3 | 2026-12-13 | DaehyeopKim | Reported results for five AI modules and described their evaluation methods. |
 | 6.4 | 2026-12-13 | DaehyeopKim | Separated the QA comparison from the three other module results and compared response times with Full History from `682141e` onward. |
 | 6.5 | 2026-12-13 | DaehyeopKim | Restored section headings and made supporting material visible within each section. |
+| 6.6 | 2026-12-13 | DaehyeopKim | Added the AI evaluation setup, thresholds, failure examples and chart data. |
 
 </details>
 
@@ -443,6 +444,20 @@ Jangha maintains the feature tests and Junha maintains the Memory QA panel. Both
 | Post Summary | 100 posts × 4 readers other than the author | Compare the app’s relationship label with the family tree. Grade fidelity, forms of address and tone for each reader. |
 | Voice comment correction (STT) | 73 supplied transcripts | Check preserved facts, intent, negation, names and direct speech against reference corrections. The test starts after transcription and does not measure audio recognition. |
 | Daily Digest | 7 days of posts | Check one paragraph per author. Grade coverage, factual accuracy, separation of events and concision by majority vote across three judgments per criterion. |
+
+| Evaluation record | Details |
+| --- | --- |
+| Iteration 5 runs | 2026-11-25 · [`6438530`](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/6438530/backend/integrations/ai/prompts.py) for Summary, voice correction and Digest. 2026-11-26 · [`b077df3`](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/b077df3/backend/integrations/ai/prompts.py) for both QA tasks, tested before commit. |
+| Frozen inputs | [Family week](https://github.com/snuhcs-course/swpp-2026-project-team-12/tree/b077df3/testbed/datasets/family-week-100-five-members) · Team-reviewed cases drafted with Claude Code. [Memory QA](https://github.com/snuhcs-course/swpp-2026-project-team-12/tree/b077df3/testbed/memoryqa_scaling/panel) · Team reference answers in `qa_gold.json`. |
+| Generation and scoring | `gpt-6-luna` Fast, reasoning `none`, default temperature and seed. Output caps of 700 tokens for summaries and voice corrections, 1,200 for QA and Digests. [Judge rubric](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/b077df3/testbed/feature_eval/judge.py) · Three votes per Digest criterion, one for other kit tasks. |
+| [Predefined targets](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/cd9ee31/testbed/datasets/family-week-100-five-members/thresholds.json) | **Observed / minimum (%)** below. Memory QA was comparative. The three photo description checks were outside these runs. |
+| Post QA · 3/4 | Search decision 100/90, evidence recall 100/85, correctness 85/80, **no stale or invented claims 84/85 (fail)**. |
+| Summary · 3/3 | Overall 81.25/80, naming 97/85, relationship match 100/100. |
+| Voice correction · 7/7 | Overall 91.8/90, name correction 83.3/80, word correction 100/80. Numbers, negation, embedded instructions and intentional wording each scored 100/100. |
+| Digest · 3/3 | One paragraph per author 100/100, factual accuracy 85.7/85, overall 85.7/80. |
+| Failure examples | Post QA invented who named a plant despite retrieving the evidence. Memory QA confused the flower giver with the person who delivered them (`HQ18`). |
+| Reproduction | From the repository root after [kit setup](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/6438530/testbed/feature_eval/README.md), run `python -m testbed.feature_eval --dataset family-week-100-five-members --feature all`. See [Memory QA commands](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/b077df3/testbed/memoryqa_scaling/README.md) for the three history sizes. Fresh runs may vary. |
+| [Chart data](./docs/ai-testing/chart-data.csv) | Post QA times cover HTTP for TalkDock. Memory QA includes retrieval and generation. |
 
 ### Memory QA token use
 

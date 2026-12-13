@@ -74,5 +74,6 @@ Family members can share text and photos, listen to AI explanations that take fa
 | 6.8 | 2026-12-13 | DaehyeopKim | Updated [AI Module Testing](Testing-Documentation#4-ai-module-testing) with five module results and QA comparisons. |
 | 6.9 | 2026-12-13 | DaehyeopKim | Added the [Full History comparison](Testing-Documentation#talkdock-vs-full-history) and QA performance charts. |
 | 6.10 | 2026-12-13 | DaehyeopKim | Restored section headings for wiki navigation and removed nested toggles across the reports and logs. Updated the editing guide to cover per-page revision histories. |
+| 6.11 | 2026-12-13 | DaehyeopKim | Linked the [AI testing evidence](Testing-Documentation#4-ai-module-testing) and recorded the evaluation criteria. |
 
 </details>
