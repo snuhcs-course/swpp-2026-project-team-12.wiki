@@ -12,7 +12,7 @@
 
 ## Visuals
 
-- Use a visual when it makes a workflow, architecture, or result easier to understand at a glance. Reuse project artwork from the [asset catalog](./images/assets/README.md) or existing figures in `images/`.
+- Use a visual when it makes a workflow, architecture, or result easier to understand at a glance. Reuse project artwork from the [asset catalog](./images/assets/README.txt) or existing figures in `images/`.
 - Use scripts such as Python for new diagrams and charts. Aim for publication-quality figures with readable labels, a clear reading order, and scales and units where applicable. Do not use generative models to create new visuals for the wiki.
 - Use wiki-relative paths with forward slashes and give images descriptive alt text. Caption screenshots with their platform and screen mode where relevant. Use demo or synthetic data and link to the source of charts or reported measurements.
 
@@ -28,5 +28,5 @@ Before committing wiki changes, update the **Document Revision History** table i
 - [UAT Cycle 1](https://docs.google.com/spreadsheets/d/1SlSloTqU0w13SzuzLH4O_bRzMFwz0yGLuNq7IoscpOM/edit?gid=0#gid=0)
 - [UAT Cycle 2](https://docs.google.com/spreadsheets/d/1OOM09yjXMWIruggq98AyqoO-K7Scp29ySDfe5uqqOcM/edit?gid=1532218602#gid=1532218602)
 - [Alpha Testing](https://docs.google.com/spreadsheets/d/1IO_fcanccy2echywUQdctjlJITr9iifyLwOppCsq8XQ/edit)
-- [Beta Testing Results](./docs/beta_result.md)
+- [Beta Testing Results](./docs/beta_result.txt)
 - [Project Schedule](https://docs.google.com/spreadsheets/d/1RMPERcRnWdphGvunKcetfdBug1icTlRwCE97QlOPsnw/edit?gid=1533464390#gid=1533464390)

@@ -35,7 +35,7 @@ Beta feedback identified concerns involving account and family-room setup, spoke
 | Confirmed external participants | **3 course-assigned students** |
 | Interaction setting | Separate family rooms with team members contributing posts or replies |
 | Quantitative sources | Firebase Analytics and Firebase Sessions exported to BigQuery; additional poster-reported aggregates |
-| Qualitative source | The `beta_result` Wiki page and its linked Slack feedback and support discussions |
+| Qualitative source | `docs/beta_result.txt` and its linked Slack feedback and support discussions |
 
 The analyzed version was identified from telemetry.
 
@@ -242,7 +242,7 @@ The voice-reply cleanup evaluation assesses the transformation of already recogn
 
 ## 7. Beta Feedback and Follow-up
 
-The table follows the feedback and priorities documented in [TalkDock Beta Testing Results](https://github.com/snuhcs-course/swpp-2026-project-team-12/wiki/beta_result). Implementation updates are recorded separately from the original reports and proposed actions.
+The table follows the feedback and priorities documented in [TalkDock Beta Testing Results](./docs/beta_result.txt). Implementation updates are recorded separately from the original reports and proposed actions.
 
 A merged change or passing CI run does not, by itself, establish that an issue has been resolved in the distributed application.
 
@@ -263,7 +263,7 @@ The beta feedback page explicitly leaves the Android problem-reporting menu and 
 
 ##8. Prioritized Remediation Plan
 
-Beta-feedback priorities follow `beta_result`. Additional operational and measurement follow-ups come from the telemetry and evaluation evidence discussed earlier in this report.
+Beta-feedback priorities follow `docs/beta_result.txt`. Additional operational and measurement follow-ups come from the telemetry and evaluation evidence discussed earlier in this report.
 
 Priority / source | Item | Remaining work and closure evidence
 -- | -- | --
@@ -293,7 +293,7 @@ For each closed item, record the relevant issue or PR, tested build, verificatio
 | Posting and text comments | Direct beta telemetry recorded **25 successful post-save operations and 19 successful text-comment saves.** |
 | Voice editing and submission | Implemented and merged on Android through PR #92 and on web through PR #99. |
 | Spoken Digest attribution | Author introductions were implemented and merged in PR #98. Verification in the distributed application remains pending. |
-| Feed date grouping | beta_result records a December 7 post appearing under December 8. Reproduction and confirmation of the intended grouping rule remain pending. |
+| Feed date grouping | `docs/beta_result.txt` records a December 7 post appearing under December 8. Reproduction and confirmation of the intended grouping rule remain pending. |
 | Memory search/Post QA quality | Direct beta telemetry confirmed displayed responses. |
 | Notification registration/delivery | **Automated checks passed.** |
 | Deployment of beta fixes | **PR #98 and #99 are merged with pre-merge CI passing.** |
@@ -337,5 +337,5 @@ Operational follow-ups include verifying stability calculations, investigating n
 | Offline AI scores | Dataset/model/prompt versions, metrics, judging, human verification |
 | Beta AI quality and ratings | Output assessment and survey results, if collected |
 | Fixes and final release checks | **PR #98 and #99 merges are confirmed.** |
-| Beta feedback closure | Verify the Android reporting-menu visibility and Feed date-grouping behavior explicitly left open in `beta_result`. Record app-level checks for merged fixes and distinguish unresolved enhancements from completed changes. |
+| Beta feedback closure | Verify the Android reporting-menu visibility and Feed date-grouping behavior explicitly left open in `docs/beta_result.txt`. Record app-level checks for merged fixes and distinguish unresolved enhancements from completed changes. |
 
