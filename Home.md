@@ -75,5 +75,6 @@ Family members can share text and photos, listen to AI explanations that take fa
 | 6.9 | 2026-12-13 | DaehyeopKim | Added the [Full History comparison](Testing-Documentation#talkdock-vs-full-history) and QA performance charts. |
 | 6.10 | 2026-12-13 | DaehyeopKim | Restored section headings for wiki navigation and removed nested toggles across the reports and logs. Updated the editing guide to cover per-page revision histories. |
 | 6.11 | 2026-12-13 | DaehyeopKim | Linked the [AI testing evidence](Testing-Documentation#4-ai-module-testing) and recorded the evaluation criteria. |
+| 6.12 | 2026-12-13 | DaehyeopKim | Masked machine-specific paths in the prompt log and removed an editor trace from the AI collaboration report. |
 
 </details>

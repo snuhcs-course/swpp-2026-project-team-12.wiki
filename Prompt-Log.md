@@ -1,5 +1,7 @@
 # Prompt Log
 
+Personal and server directory paths are masked as `[project]` and `[server project]`.
+
 ## Iteration 1
 
 <details>
@@ -18,9 +20,9 @@ Original requests are retained below. Excerpts and shortened-history records are
 | Junha Ham | **Debug the Daily Digest schedule** · Complete request<br>이거 23:30으로 Daily Digest를 바꿨는데, 23:30에 안 뜨네.<br>뭐가 문제인지 다시 검사해줄래? |
 | Daehyeop Kim | **Staged backend port** · Complete request<br>지금 private에서 코드를 리팩토링 잘 해서 git 브랜치 및 커밋 잘 정리해서 '설정·모델·마이그레이션 → 가족 가입·인증 → 게시물·댓글 → AI·음성 → 요약·스케줄러 → Android 공통 코드와 화면 → 문서' 순서로 public으로 옮기려고 해. commit 깔끔하게 관리해야하니까 각 기능들 만들때 이후 기능들의 확장성을 고려한 코드로 옮겨야해. git add 및 commit, push는 너가 쓴 코드 읽어보고 내가 할 거야. 먼저 '설정·모델·마이그레이션' 만 진행해줘 |
 | Daehyeop Kim | **Preserve human-written comments** · Complete request<br>관련 주석들도 내가 열심히 쓴 거라서 그것도 적당히 잘 옮겨줘 |
-| Daehyeop Kim | **Sample posts and viewer-specific explanations** · Complete request<br>C:\Users\DaehyeopKim\Desktop\26-2\SWPP\team12_project_public\swpp-2026-project-team-12\backend\developer\samples\sample_img_1.png는 "포챔스에서 독개굴 이로치 잡았다~ 간지 ㅁㅌㅊ?" 내용으로 게시하고, sample image 2 는 "논문 너무 어려워 ㅠㅠ" 로 게시하도록 해줘.<br><br>그리고 C:\Users\DaehyeopKim\Desktop\26-2\SWPP\team12_project_public\swpp-2026-project-team-12\backend\developer\test_codes\test_families.py 에서 만든 가족으로 test_posts.py 에서 포스트 테스트 하도록 하면 돼.<br><br>정아 (본인)이 게시글 두 개를 올리고 각 게시글을 친할머니(경자) 입장에서 요약을 하면 돼. 정아의 게시글 내용과 그게 경자 입장에서 어떻게 요약되는 지 html 시각해서 보여주도록 test를 수정해줘.<br><br>수정 안 해도 될 부분은 하지 말고, 수정해야할 부분만 수정해 |
+| Daehyeop Kim | **Sample posts and viewer-specific explanations** · Complete request<br>[project]/backend/developer/samples/sample_img_1.png는 "포챔스에서 독개굴 이로치 잡았다~ 간지 ㅁㅌㅊ?" 내용으로 게시하고, sample image 2 는 "논문 너무 어려워 ㅠㅠ" 로 게시하도록 해줘.<br><br>그리고 [project]/backend/developer/test_codes/test_families.py 에서 만든 가족으로 test_posts.py 에서 포스트 테스트 하도록 하면 돼.<br><br>정아 (본인)이 게시글 두 개를 올리고 각 게시글을 친할머니(경자) 입장에서 요약을 하면 돼. 정아의 게시글 내용과 그게 경자 입장에서 어떻게 요약되는 지 html 시각해서 보여주도록 test를 수정해줘.<br><br>수정 안 해도 될 부분은 하지 말고, 수정해야할 부분만 수정해 |
 | Daehyeop Kim | **Combine integration results into one HTML report** · Complete request<br>테스트에서 html 여러 개 생성하지 말고, html 하나에서 포스트, 경자 관점 요약, 댓글까지  다 보이게 해줘 |
-| Daehyeop Kim | **Add the Daily Digest to the integration report** · Complete request<br>test 할 때 test의 게시글 두 개에 대한 digest를 C:\Users\DaehyeopKim\Desktop\26-2\SWPP\team12_project_public\swpp-2026-project-team-12\backend\developer\test_media\grandma_report.html 이 html에 보이도록 해줘 |
+| Daehyeop Kim | **Add the Daily Digest to the integration report** · Complete request<br>test 할 때 test의 게시글 두 개에 대한 digest를 [project]/backend/developer/test_media/grandma_report.html 이 html에 보이도록 해줘 |
 | Daehyeop Kim | **Port Android screens to account authentication** · Complete request<br>굿. 이제 frontend만 옮기면 되지? private에서 public으로 frontend 옮기기 ㄱㄱ JVM 21있는데 그거 사용하면 될듯.<br>private에서 약간 바뀐 것들 있어서 그거 맞게 수정하면 됨(e.g. public은 private과 달리 계정의 아이디, 비밀번호를 설정함) |
 | Jeongah Hong | **Design documentation draft** · Shortened-history record<br>Design Documentation guideline에 맞춰 design.md를 작성하려고 해. 내가 작성된 Requirements &amp; Specifications 문서와 현재 구현된 code files를 보내줄 테니, 이를 바탕으로 Iteration 1 수준의 design.md 초안을 작성해줘. 실제 자료에서 확인할 수 있는 구현 내용과 기술만 반영하고, 확인하기 어려운 부분이나 추가로 필요한 파일이 있다면 알려줘. |
 | Jeongah Hong | **Initial Design documentation request** · Verbatim excerpt<br>난 이제 design.md를 작성해야해. 저 pdf가 guideline이고, 작년팀들 예시는 다음 github 주소를 보면 보일거야. 내가 이 다음 채팅에서 보내주는 파일들 바탕으로 design.md 작성해줘. |
@@ -38,7 +40,7 @@ Original requests are retained below. Excerpts and shortened-history records are
 
 | Contributor | Prompt |
 | --- | --- |
-| Daehyeop Kim | **Compare sequential and bulk ingestion** · Original input text<br>지금 C:\Users\DaehyeopKim\Desktop\26-2\SWPP\team12_project_public\swpp-2026-project-team-12\backend\integrations\ai_workers\construction_graphiti.py에서 add_episode 사용하고 있는데, 지금은 sqlite에서 100개 읽어서 episode 한 번에 넣는 거니까 add_episode_bulk가 더 좋으려나? |
+| Daehyeop Kim | **Compare sequential and bulk ingestion** · Original input text<br>지금 [project]/backend/integrations/ai_workers/construction_graphiti.py에서 add_episode 사용하고 있는데, 지금은 sqlite에서 100개 읽어서 episode 한 번에 넣는 거니까 add_episode_bulk가 더 좋으려나? |
 | Jeongah Hong | **Combine recording controls** · Original input text<br>굿. 그리고 여기서 빨간색 버튼이 두개잖아. 그걸 하나로 합쳤으면 좋겠어. 말하기 시작 -&gt; 버튼 누르면 다 말했어요로 바뀌게. |
 | Jeongah Hong | **Show celebration during posting** · Original input text<br>그리고 댓글 남기거나 글올리면 여기서 두번째 손주가 기뻐하는 애니메이션이 잠깐 화면 중앙에 떴으면 좋겠어. 그 로딩하는 시간동안! 지금은 로딩할 때 세번째가 뜨잖아. 근데 댓글이나 글 올린 경우에만 그렇게! |
 | Jeongah Hong | **Separate loading and success feedback** · Original input text<br>흠.. 그럼 잠시만 기다려주세요~ 이거가 나오고 업로드가 완료되면 저 손주가 기뻐하는 애니메이션이 나오면서 글 업로드가 완료됐어요 / 댓글을 달았어요! 이런 멘트가 나오는 건 어때? 지금은 잠시만 기다려주세요랑 저 기뻐하는 애니메이션이 겹쳐서 잘 안보여.
@@ -159,7 +161,7 @@ These inputs come from the four contributors' Iteration 5 notes. The Korean word
 | Ham, Junha | **Preserve UAT criteria while updating the requirements wiki** · Contributor-supplied input text<br>기존 UAT User Story와 Acceptance Criteria는 그대로 두고, 정리한 수정안을 iteration-5-demo 최신 커밋 기준으로 GitHub R&S 위키에 영어로 반영해줘. Beta ANR 목표도 Crashlytics 세션 기준 <1%로 적어줘. |
 | Kim, Daehyeop | **Keep the existing Waitress deployment** · Contributor-supplied input text<br>그러면 Gunicorn 안 한다고 생각하고 명세 수정/보완해줘 |
 | Kim, Daehyeop | **Add standby replication status to the dashboard** · Contributor-supplied input text<br>이제 대시보드(html)에 이중화 잘 되고 있나 (마지막 이중화 시각) 도 보여주게 해줘 |
-| Kim, Daehyeop | **Update the existing operation sheet instead of creating a new document** · Contributor-supplied input text<br>아니 /home/swpp26-13/talkdock/CHEETSHEET.md를 수정하라고 docs 자꾸 추가하지말고 |
+| Kim, Daehyeop | **Update the existing operation sheet instead of creating a new document** · Contributor-supplied input text<br>아니 [server project]/CHEETSHEET.md를 수정하라고 docs 자꾸 추가하지말고 |
 | Kim, Daehyeop | **Visualize response-time distributions** · Contributor-supplied input text<br>reponse time 시각화해줘. 분포좀 보게 |
 | Lee, Jangha | **Improve Android UI feedback and keyboard behavior** · Contributor-supplied input text<br>가족 추억에서 키보드 닫기 버튼을 만들고, 키보드가 내려가도 질문이 유지되도록 해줘. |
 | Lee, Jangha | **Restore navigation and selected state** · Contributor-supplied input text<br>설정에서 뒤로가면 소식 탭으로 이동하는 문제가 있으니 들어오기 전의 오늘 하루 또는 가족 추억 탭으로 복귀하도록 해줘. |
