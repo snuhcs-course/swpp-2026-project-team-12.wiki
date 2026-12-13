@@ -1,7 +1,9 @@
 # Meeting Logs
 
+## Iteration 1
+
 <details>
-<summary><b>Iteration 1</b></summary>
+<summary>View meeting notes</summary>
 
 ### September 28, 2026 — Iteration 1 Prototype Planning
 
@@ -134,8 +136,10 @@
 
 </details>
 
+## Iteration 2
+
 <details>
-<summary><b>Iteration 2</b></summary>
+<summary>View meeting notes</summary>
 
 ### October 11, 2026 — Iteration 2 Kickoff and Family Context Evaluation Planning
 
@@ -390,8 +394,10 @@
 
 </details>
 
+## Iteration 3
+
 <details>
-<summary><b>Iteration 3</b></summary>
+<summary>View meeting notes</summary>
 
 ### October 30, 2026 — Daily Request Scope and UI Review
 
@@ -542,8 +548,10 @@
 
 </details>
 
+## Iteration 4
+
 <details>
-<summary><b>Iteration 4</b></summary>
+<summary>View meeting notes</summary>
 
 ### November 9, 2026 — Older-Adult Mode and Onboarding
 
@@ -671,8 +679,10 @@
 
 </details>
 
+## Iteration 5
+
 <details>
-<summary><b>Iteration 5</b></summary>
+<summary>View meeting notes</summary>
 
 ### November 24, 2026 — Iteration 5 Kickoff and Testing Plan
 
@@ -773,8 +783,10 @@
 
 </details>
 
+## Final Submission
+
 <details>
-<summary><b>Final Submission</b></summary>
+<summary>View meeting notes</summary>
 
 ### December 8, 2026 — Poster Planning and Demo Preparation
 

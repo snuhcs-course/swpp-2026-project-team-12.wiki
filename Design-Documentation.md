@@ -12,29 +12,30 @@
 8. [Design Patterns](#8-design-patterns)
 9. [Implementation References](#9-implementation-references)
 
-<a name="1-document-revision-history"></a>
+## 1. Document Revision History
 
 <details>
-<summary><b>1. Document Revision History</b></summary>
+<summary>View revision history</summary>
 
 | Version | Date | Username | Key Changes |
 | --- | --- | --- | --- |
 | Draft | 2026-09-30 | DaehyeopKim | Created the design page with the initial meeting notes. |
 | 1.0 | 2026-10-06 | — | Recorded the initial Iteration 1 design. |
-| 1.0.1 | 2026-10-09 | junhaham | Published the Iteration 1 architecture, UI design, limitations and design patterns. |
-| 1.1 | 2026-10-22 | Jeongahhh | Reconciled the Iteration 2 architecture and code: personal accounts and profile changes, canonical family membership, text-only/multi-photo posts, gallery selection and bounded image loading, sequential publication feedback, feed refresh, updated UI, direct post summaries, family-scoped memory construction/retrieval, and current API/data models. Added diagrams, runtime dependencies, explicit limitations and two current pattern examples. |
-| 1.2 | 2026-11-06 | DaehyeopKim | Reconciled Iteration 3: Android photo-letter UI/assistant, desktop web, multiple family rooms, versioned family trees, JSON images, post QA, cited memories, daily questions, account TTS voices, author-grouped Digests, persistent search workers, episode retrieval and Nginx deployment. |
-| 1.3 | 2026-11-20 | DaehyeopKim | Updated for Iteration 4: screen modes and guided help, Android push delivery, voice post composition, additive photo selection, family-tree layout and kinship, and account and post interaction fixes. |
-| 1.4 | 2026-12-04 | Jeongahhh | Reconciled the Iteration 5 implementation: automatic construction supervision, bounded Post QA evidence selection, Android navigation and accessibility updates, editable voice replies, saved-answer/comment feedback, telemetry, diagnostic reports, and standby snapshot replication. Updated design patterns and implementation references. |
-| 1.5 | 2026-12-13 | Jeongahhh | Reconciled the implementation through PRs #98 and #99: separate display and spoken Digest text, configurable TTS consistency settings and cache identity, shared comment presentation, in-icon comment counts, editable final voice replies on web, and web diagnostic reporting. |
-| 1.6 | 2026-12-13 | DaehyeopKim | Made each design section collapsible and added author names to the revision history. |
+| 1.1 | 2026-10-09 | junhaham | Published the Iteration 1 architecture, UI design, limitations and design patterns. |
+| 2.0 | 2026-10-22 | Jeongahhh | Reconciled the Iteration 2 architecture and code: personal accounts and profile changes, canonical family membership, text-only/multi-photo posts, gallery selection and bounded image loading, sequential publication feedback, feed refresh, updated UI, direct post summaries, family-scoped memory construction/retrieval, and current API/data models. Added diagrams, runtime dependencies, explicit limitations and two current pattern examples. |
+| 3.0 | 2026-11-06 | DaehyeopKim | Reconciled Iteration 3: Android photo-letter UI/assistant, desktop web, multiple family rooms, versioned family trees, JSON images, post QA, cited memories, daily questions, account TTS voices, author-grouped Digests, persistent search workers, episode retrieval and Nginx deployment. |
+| 4.0 | 2026-11-20 | DaehyeopKim | Updated for Iteration 4: screen modes and guided help, Android push delivery, voice post composition, additive photo selection, family-tree layout and kinship, and account and post interaction fixes. |
+| 5.0 | 2026-12-04 | Jeongahhh | Reconciled the Iteration 5 implementation: automatic construction supervision, bounded Post QA evidence selection, Android navigation and accessibility updates, editable voice replies, saved-answer/comment feedback, telemetry, diagnostic reports, and standby snapshot replication. Updated design patterns and implementation references. |
+| 6.0 | 2026-12-13 | Jeongahhh | Reconciled the implementation through PRs #98 and #99: separate display and spoken Digest text, configurable TTS consistency settings and cache identity, shared comment presentation, in-icon comment counts, editable final voice replies on web, and web diagnostic reporting. |
+| 6.1 | 2026-12-13 | DaehyeopKim | Made each design section collapsible and added author names to the revision history. |
+| 6.2 | 2026-12-13 | DaehyeopKim | Restored design section headings in the wiki outline. |
 
 </details>
 
-<a name="2-purpose-and-design-scope"></a>
+## 2. Purpose and Design Scope
 
 <details>
-<summary><b>2. Purpose and Design Scope</b></summary>
+<summary>View details</summary>
 
 Talk Dock (토닥) supports asynchronous family communication in Korean through an Android app and a desktop web client. Members share text/photos, listen to explanations, prepare reviewed voice comments, ask about posts or family memories, answer daily conversation questions, and catch up through Daily Digests.
 
@@ -44,10 +45,10 @@ Iteration 5 extends the existing standard and elderly modes with clearer navigat
 
 </details>
 
-<a name="3-system-design"></a>
+## 3. System Design
 
 <details>
-<summary><b>3. System Design</b></summary>
+<summary>View details</summary>
 
 ### 3.1 Architecture and trust boundaries
 
@@ -162,10 +163,10 @@ Paths in the Android rows are under `client/app/src/main/java/kr/talkdock/app/`;
 
 </details>
 
-<a name="4-design-details"></a>
+## 4. Design Details
 
 <details>
-<summary><b>4. Design Details</b></summary>
+<summary>View details</summary>
 
 ### 4.1 Android state, navigation and device adapters
 
@@ -362,7 +363,6 @@ Only explicit confirmation reaches `replies/{id}/send/`. The client submits the 
 
 TTS authorizes the selected room and resolves the account’s tts_voice through the server voice catalog. Registration and account editing preload and cache available samples in memory, and discard stale playback when the selection or screen changes. Post audio exposes Cancel during preparation and Stop during playback, with generation checks preventing late playback. Each synthesis request includes the configured seed, which defaults to 1257; stability is sent only when configured. The server cache key is SHA-256 over the room ID, TTS model, voice ID, text, voice settings, and seed. A configuration change therefore selects a different cache entry rather than reusing audio generated with previous settings. A set of 32 in-process locks reduces duplicate same-key work, and MP3 writes use a temporary file followed by os.replace(). The adapter validates audio type and a 16 MiB result limit. Server cache retention remains open.
 
-
 ### 4.8 AI routes and family memory
 
 ```mermaid
@@ -434,12 +434,9 @@ Strict JSON must contain exactly the expected author-ID keys with non-empty para
 
 The Digest API separates display text from spoken text. The text field retains viewer-relative prefixes such as [relationship - author_name]. The speech_text field renders the same stored author paragraphs with plain-language introductions, such as “손자 김대협의 소식이에요.” or “내 소식이에요.” This avoids relying on bracketed labels being pronounced by the speech provider. Android and web prefer speech_text for playback and fall back to text when it is unavailable. This presentation change does not alter the Digest interval, source-post membership, or displayed summary.
 
-
 Android standard mode shows a month calendar, selected-day news tiles, and separate **오늘 이야기 보기** and **오늘 이야기 듣기** actions. The actions have equal 56 dp height and a 12 dp gap; the listen control uses a compact primary presentation. Elderly mode uses previous/next-day controls in both the Day preview and written story, prevents stepping into the future, and places available news tiles above the story actions. The read action uses **오늘 이야기 보기** with consistent prominent text sizing. The written story retains a calendar shortcut, and a chosen date opens that date's story directly. Photo tiles open the source post; text-only tiles identify the author instead of showing an empty image box.
 
 A ready Digest uses its stored cutoff-window sources. Before readiness, the preview can instead use recent posts dated on the selected Korean calendar day. These are different selection rules; the UI changes do not redefine them as equivalent or change the backend interval. The date therefore remains a Digest cutoff label, not an unconditional midnight-to-midnight filter. The desktop web client's calendar-based view remains separately described in Section 4.12.
-
-
 
 ### 4.10 Security, privacy and failure boundaries
 
@@ -506,10 +503,10 @@ Web diagnostic reports use the same POST /api/reports/ endpoint through a JSON p
 
 </details>
 
-<a name="5-ui-and-accessibility-design"></a>
+## 5. UI and Accessibility Design
 
 <details>
-<summary><b>5. UI and Accessibility Design</b></summary>
+<summary>View details</summary>
 
 Both screen modes use white paper, warm coral and peach, beige supporting panels, photo cards and the child mascot.
 
@@ -535,10 +532,10 @@ Android and web use shared comment-presentation rules across post details, feed 
 
 </details>
 
-<a name="6-runtime-and-deployment"></a>
+## 6. Runtime and Deployment
 
 <details>
-<summary><b>6. Runtime and Deployment</b></summary>
+<summary>View details</summary>
 
 ### 6.1 Processes and configuration
 
@@ -584,10 +581,10 @@ Iteration 5 adds telemetry and report migrations. Run migrations before serving 
 
 </details>
 
-<a name="7-limitations-and-implementation-roadmap"></a>
+## 7. Limitations and Implementation Roadmap
 
 <details>
-<summary><b>7. Limitations and Implementation Roadmap</b></summary>
+<summary>View details</summary>
 
 | Current design limit | Work boundary / next implementation decision |
 | --- | --- |
@@ -607,10 +604,10 @@ The developer boundaries above are an implementation roadmap, not assignments to
 
 </details>
 
-<a name="8-design-patterns"></a>
+## 8. Design Patterns
 
 <details>
-<summary><b>8. Design Patterns</b></summary>
+<summary>View details</summary>
 
 The reviewed implementation uses Decorator and Facade structures at the API and client-network boundaries. The following records identify their concrete roles, motivating problems, alternatives, benefits, and core implementation excerpts. These patterns describe the current code; they do not imply that the Android app has been refactored into MVVM or a full repository architecture.
 
@@ -674,10 +671,10 @@ fun uploadPost(
 
 </details>
 
-<a name="9-implementation-references"></a>
+## 9. Implementation References
 
 <details>
-<summary><b>9. Implementation References</b></summary>
+<summary>View details</summary>
 
 The code links identify the reviewed iteration-5-demo source revision, 7272be2814fb4daab9171b7dee695aea870fab24, including merged PRs #98 and #99. References are pinned to this commit so that subsequent branch changes do not alter the documented snapshot.
 

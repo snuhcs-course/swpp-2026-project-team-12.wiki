@@ -28,10 +28,10 @@ Family members can share text and photos, listen to AI explanations that take fa
 
 ***
 
-<a name="document-revision-history"></a>
+## Document Revision History
 
 <details>
-<summary><b>Document Revision History</b></summary>
+<summary>View revision history</summary>
 
 | Version | Date | Username | Key Changes |
 | --- | --- | --- | --- |
@@ -70,5 +70,8 @@ Family members can share text and photos, listen to AI explanations that take fa
 | 6.4 | 2026-12-13 | DaehyeopKim | Updated the [competitive landscape](Requirements-and-Specifications#4-competitive-landscape) with a five-feature comparison and source links. |
 | 6.5 | 2026-12-13 | DaehyeopKim | Made all main sections in [Requirements and Specifications](Requirements-and-Specifications) collapsible. |
 | 6.6 | 2026-12-13 | DaehyeopKim | Condensed [Requirements and Specifications](Requirements-and-Specifications) around final behavior, acceptance criteria and screen flows. |
+| 6.7 | 2026-12-13 | DaehyeopKim | Updated [AI Module Testing](Testing-Documentation#4-ai-module-testing) with five module results and QA comparisons. |
+| 6.8 | 2026-12-13 | DaehyeopKim | Added the [Full History comparison](Testing-Documentation#talkdock-vs-full-history) and QA performance charts. |
+| 6.9 | 2026-12-13 | DaehyeopKim | Restored section headings for wiki navigation and removed nested toggles across the reports and logs. Updated the editing guide to cover per-page revision histories. |
 
 </details>

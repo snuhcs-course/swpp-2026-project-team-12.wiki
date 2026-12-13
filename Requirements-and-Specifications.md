@@ -10,10 +10,10 @@
 6. [Non-functional Requirements](#6-non-functional-requirements)
 7. [User Interface Requirements](#7-user-interface-requirements)
 
-<a name="1-document-revision-history"></a>
+## 1. Document Revision History
 
 <details>
-<summary><b>1. Document Revision History</b></summary>
+<summary>View revision history</summary>
 
 | Version | Date | Username | Key Changes |
 | --- | --- | --- | --- |
@@ -30,22 +30,23 @@
 | 6.3 | 2026-12-13 | DaehyeopKim | Compared five features across four services. |
 | 6.4 | 2026-12-13 | DaehyeopKim | Made all sections collapsible. |
 | 6.5 | 2026-12-13 | DaehyeopKim | Consolidated acceptance criteria, quality targets and UI flows into the final specification. |
+| 6.6 | 2026-12-13 | DaehyeopKim | Grouped stories, criteria and diagrams under visible section headings. |
 
 </details>
 
-<a name="2-project-abstract"></a>
+## 2. Project Abstract
 
 <details>
-<summary><b>2. Project Abstract</b></summary>
+<summary>View details</summary>
 
 **TalkDock (토닥) helps older adults and relatives exchange everyday updates in private family spaces through Android and desktop web.** Each member signs in with a personal account and can join several family rooms by invitation. A family tree lets readers see how each author is related to them. Members can share a short message or up to five photos with an optional caption. **They can listen to explanations, ask the assistant about a post, and search earlier family memories with original posts supporting the answer.** Questions about a post stay private. To reply to the family, members can type or speak, review the draft and edit it before sending. Relatives can read and respond whenever their schedules allow them. Each room also offers a daily question that everyone can answer and discuss. At a time set by the room creator, the Daily Digest groups updates by author. Members can revisit past dates or listen in their preferred reading voice as each author is introduced. Elderly mode offers larger controls and guided help. Android users can receive family activity alerts and reminders to answer the daily question. Both Android and web users can report problems, even when they cannot sign in.
 
 </details>
 
-<a name="3-customer"></a>
+## 3. Customer
 
 <details>
-<summary><b>3. Customer</b></summary>
+<summary>View details</summary>
 
 TalkDock serves families who live apart or keep different schedules. Its primary users are older adults who find small text and smartphone keyboards difficult to use.
 
@@ -57,10 +58,10 @@ TalkDock serves families who live apart or keep different schedules. Its primary
 
 </details>
 
-<a name="4-competitive-landscape"></a>
+## 4. Competitive Landscape
 
 <details>
-<summary><b>4. Competitive Landscape</b></summary>
+<summary>View details</summary>
 
 TalkDock combines family photo sharing with spoken explanations that use the listener’s relationship to the author.
 
@@ -77,10 +78,10 @@ TalkDock combines family photo sharing with spoken explanations that use the lis
 
 </details>
 
-<a name="5-functional-requirements"></a>
+## 5. Functional Requirements
 
 <details>
-<summary><b>5. Functional Requirements</b></summary>
+<summary>View user stories and acceptance criteria</summary>
 
 TalkDock supports Korean on Android 8.0+ and desktop web. Members need a connection to share content or use AI features. Browser recording requires microphone permission and HTTPS or localhost.
 
@@ -104,12 +105,11 @@ The 11 product stories below map to the [six UAT scenarios](Testing-Documentatio
 | [10. Android notifications](#user-story-10-receive-family-activity-and-daily-question-notifications-on-android) | Outside core UAT |
 | [11. Android problem reports](#user-story-11-report-a-problem-on-android) | Outside core UAT |
 
-#### User Story 1: Create, join and select family rooms
+### User Story 1: Create, join and select family rooms
 
 **As a** signed-in family member, **I want** to create/join rooms, claim my place in each family tree and choose which room to visit, **so that** I can communicate with several family groups under one identity.
 
-<details>
-<summary>Acceptance criteria</summary>
+**Acceptance criteria**
 
 | Given | When | Then |
 | --- | --- | --- |
@@ -117,14 +117,11 @@ The 11 product stories below map to the [six UAT scenarios](Testing-Documentatio
 | I have a valid invitation | I select an unclaimed person and confirm | I join the room in that position. If someone claimed it first, the tree reloads without saving partial changes. |
 | I belong to two rooms | I switch rooms | The selected room shows only its own posts and drafts. |
 
-</details>
-
-#### User Story 2: Publish a text or photo update
+### User Story 2: Publish a text or photo update
 
 **As a** family member, **I want** to write a short update and optionally attach photos, **so that** I can share everyday moments even when I have no photo.
 
-<details>
-<summary>Acceptance criteria</summary>
+**Acceptance criteria**
 
 | Given | When | Then |
 | --- | --- | --- |
@@ -132,14 +129,11 @@ The 11 product stories below map to the [six UAT scenarios](Testing-Documentatio
 | I have dictated a caption | I review and edit it | Only the text I approve appears in the composer. |
 | The post is empty, exceeds 2,000 characters or includes an unreadable photo or one over 100 million pixels | I try to publish | I see what to fix. A failed upload keeps the draft for retry. |
 
-</details>
-
-#### User Story 3: Browse and understand family posts
+### User Story 3: Browse and understand family posts
 
 **As a** family member, **I want** to browse family posts and read or listen to explanations of them, **so that** I can understand my relatives’ daily updates in a way that is comfortable for me.
 
-<details>
-<summary>Acceptance criteria</summary>
+**Acceptance criteria**
 
 | Given | When | Then |
 | --- | --- | --- |
@@ -147,14 +141,11 @@ The 11 product stories below map to the [six UAT scenarios](Testing-Documentatio
 | I open a relative’s post | I request an explanation or tap Listen | I can read or hear the update and stop playback. Unknown relationships use neutral wording. |
 | I need help in elderly mode | I tap **도움말** | The app guides me through the available actions. |
 
-</details>
-
-#### User Story 4: Write and read family comments
+### User Story 4: Write and read family comments
 
 **As a** family member, **I want** to write a comment or draft one by speaking, review and correct a prepared voice comment before sending it, and read comments from relatives, **so that** I can participate in family conversations using the input method I prefer.
 
-<details>
-<summary>Acceptance criteria</summary>
+**Acceptance criteria**
 
 | Given | When | Then |
 | --- | --- | --- |
@@ -162,14 +153,11 @@ The 11 product stories below map to the [six UAT scenarios](Testing-Documentatio
 | I finish recording a reply | I compare the transcript and prepared text | I can edit, record again or cancel. Only confirmed text is shared. |
 | I review a voice reply | Sending fails or I retry the same draft | I can retry without losing my text. A successful retry creates only one comment. |
 
-</details>
-
-#### User Story 5: Read or listen to the nightly Daily Digest
+### User Story 5: Read or listen to the nightly Daily Digest
 
 **As a** family member, **I want** a Daily Digest to be prepared at my room’s daily time, **so that** I can catch up on family updates without opening every post.
 
-<details>
-<summary>Acceptance criteria</summary>
+**Acceptance criteria**
 
 | Given | When | Then |
 | --- | --- | --- |
@@ -178,14 +166,11 @@ The 11 product stories below map to the [six UAT scenarios](Testing-Documentatio
 | I select a date | I read or play the Digest | I can open source posts. Playback introduces each author by name and known relationship, or says **내 소식이에요** for my news. |
 | No Digest is ready | I open the date | I can distinguish an empty day from preparation or failure and retry a failed request. |
 
-</details>
-
-#### User Story 6: Manage my account and return to my family
+### User Story 6: Manage my account and return to my family
 
 **As a** family member, **I want** to sign in with my own account and update my displayed name or password, **so that** I can return to the same family identity and keep my account information current.
 
-<details>
-<summary>Acceptance criteria</summary>
+**Acceptance criteria**
 
 | Given | When | Then |
 | --- | --- | --- |
@@ -193,42 +178,33 @@ The 11 product stories below map to the [six UAT scenarios](Testing-Documentatio
 | I sign in on another device | I open my profile | I see my saved name and memberships. Changing my password invalidates prior sessions. |
 | I choose a screen mode | I reopen the app | My chosen mode is remembered for this account on this device. I can preview available voices. |
 
-</details>
-
-#### User Story 7: Ask about the current family post
+### User Story 7: Ask about the current family post
 
 **As a** family member, **I want** to ask a private question about a selected post, **so that** I can understand expressions, photos, or family context.
 
-<details>
-<summary>Acceptance criteria</summary>
+**Acceptance criteria**
 
 | Given | When | Then |
 | --- | --- | --- |
 | I have a post open | I ask a private question of 1–1,000 characters | The assistant uses that post and its family context. Follow-up questions stay with the post. |
 | The answer is unavailable | I retry or close the panel | My question never appears as a family comment. |
 
-</details>
-
-#### User Story 8: Find family memories and open their sources
+### User Story 8: Find family memories and open their sources
 
 **As a** family member, **I want** to ask about past family updates and inspect the original posts behind an answer, **so that** I can recall events and check their source.
 
-<details>
-<summary>Acceptance criteria</summary>
+**Acceptance criteria**
 
 | Given | When | Then |
 | --- | --- | --- |
 | I select a family room | I ask a question of 1–1,000 characters | The answer uses records from that room only. I can open any cited post and return to the results. |
 | No supporting records are available | I search | The response makes the lack of evidence clear and shows no invented sources. |
 
-</details>
-
-#### User Story 9: Participate in daily family conversation
+### User Story 9: Participate in daily family conversation
 
 **As a** family member, **I want** a small daily question, editable personal answers and shared discussion, **so that** I can start a conversation even without news or photos to post.
 
-<details>
-<summary>Acceptance criteria</summary>
+**Acceptance criteria**
 
 | Given | When | Then |
 | --- | --- | --- |
@@ -236,14 +212,11 @@ The 11 product stories below map to the [six UAT scenarios](Testing-Documentatio
 | I type or dictate an answer | I review and save it, then edit it | The question shows one answer under my name. Relatives can comment on the question. |
 | I choose **기타** | I leave its required text blank | The form asks for 1–100 characters. A reason may contain up to 1,000 characters. |
 
-</details>
-
-#### User Story 10: Receive family activity and daily question notifications on Android
+### User Story 10: Receive family activity and daily question notifications on Android
 
 **As an** Android member, **I want** notifications for family activity and unanswered daily questions, **so that** I can open the relevant conversation when I return to the app.
 
-<details>
-<summary>Acceptance criteria</summary>
+**Acceptance criteria**
 
 | Given | When | Then |
 | --- | --- | --- |
@@ -251,14 +224,11 @@ The 11 product stories below map to the [six UAT scenarios](Testing-Documentatio
 | I have not answered today’s question | Reminders run during the 20:00 KST hour | At most one reminder is queued per installation. Answering cancels eligibility and the reminder expires at midnight. |
 | I switch accounts | I try to open an old alert | The previous account’s content stays private. |
 
-</details>
-
-#### User Story 11: Report a problem on Android
+### User Story 11: Report a problem on Android
 
 **As an** Android user, **I want** to report a problem from the app, **so that** the team can investigate it even when I cannot sign in.
 
-<details>
-<summary>Acceptance criteria</summary>
+**Acceptance criteria**
 
 | Given | When | Then |
 | --- | --- | --- |
@@ -267,12 +237,10 @@ The 11 product stories below map to the [six UAT scenarios](Testing-Documentatio
 
 </details>
 
-</details>
-
-<a name="6-non-functional-requirements"></a>
+## 6. Non-functional Requirements
 
 <details>
-<summary><b>6. Non-functional Requirements</b></summary>
+<summary>View details</summary>
 
 These are acceptance targets. See [Testing Documentation](Testing-Documentation) for measured results.
 
@@ -291,8 +259,7 @@ These are acceptance targets. See [Testing Documentation](Testing-Documentation)
 
 **Android stability.** Fewer than 1% of eligible sessions may have an Application Not Responding (ANR) event. Count each affected session once. Include sessions on the designated beta build that start during the beta period in Korea on Android 11+ with Crashlytics enabled. No eligible sessions means insufficient data.
 
-<details>
-<summary>Response time limits and measurement conditions</summary>
+### Response time limits and measurement conditions
 
 Use a physical Android 12+ phone with 4 GiB RAM, a two-core server with 4 GiB RAM and a connection of at least 20 Mbps down and 10 Mbps up with round-trip time ≤100 ms. Test one user and five concurrent users across three rooms with 100 posts and 200 comments each. Include network time and count failures as missed targets.
 
@@ -309,16 +276,14 @@ Use a physical Android 12+ phone with 4 GiB RAM, a two-core server with 4 GiB RA
 
 </details>
 
-</details>
-
-<a name="7-user-interface-requirements"></a>
+## 7. User Interface Requirements
 
 <details>
-<summary><b>7. User Interface Requirements</b></summary>
+<summary>View screens and user flows</summary>
 
 ### 7.1 Wireframes and transition sequences
 
-The screens below come from [the final Android build](https://github.com/snuhcs-course/swpp-2026-project-team-12/commit/ff6fea02f78b5b52b42ed8c6eb252e3082d8bb51) running on an Android 16 emulator. They use fictional accounts, a sample photo and simulated server responses. Expand each diagram for alternate paths and error handling.
+The screens below come from [the final Android build](https://github.com/snuhcs-course/swpp-2026-project-team-12/commit/ff6fea02f78b5b52b42ed8c6eb252e3082d8bb51) running on an Android 16 emulator. They use fictional accounts, a sample photo and simulated server responses. The diagrams show alternate paths and error handling.
 
 [Join a family room](#a-join-a-family-room) · [Share a photo](#b-share-a-photo) · [Understand a family post](#c-understand-a-family-post) · [Reply by voice](#d-reply-by-voice)
 
@@ -332,8 +297,7 @@ The screens below come from [the final Android build](https://github.com/snuhcs-
 
 After signing in, enter the room’s invitation code and password. Select an available place in the family tree to join.
 
-<details>
-<summary>Flow A · Accounts, rooms and family tree (Stories 1 and 6)</summary>
+**Flow A · Accounts, rooms and family tree (Stories 1 and 6)**
 
 ```mermaid
 flowchart TB
@@ -360,8 +324,6 @@ flowchart TB
 
 Members can create or join another room at any time. Switching rooms clears the current view and keeps drafts separate. Changing accounts switches identity. Invalid invitations reveal no family details. The feed opens only after the service verifies membership. Tree changes stay local until the member joins.
 
-</details>
-
 #### B. Share a photo
 
 *Android · Standard mode · Story 2*
@@ -370,8 +332,7 @@ Members can create or join another room at any time. Switching rooms clears the 
 
 Attach a photo and optionally add a caption. Tap **가족에게 전하기** to publish the update to the current room.
 
-<details>
-<summary>Flow B · Compose, select and publish (User Story 2)</summary>
+**Flow B · Compose, select and publish (User Story 2)**
 
 ```mermaid
 flowchart TB
@@ -407,8 +368,6 @@ Enter up to 2,000 characters, attach one to five photos, or do both. A text-only
 
 Correct an empty draft, unreadable photo or invalid input before retrying. On Android, Back lets the member keep writing or discard the draft. Once the service confirms the upload, the success animation and message appear for about three seconds before the feed returns.
 
-</details>
-
 #### C. Understand a family post
 
 *Android · Elderly mode · Stories 3 and 7*
@@ -417,8 +376,7 @@ Correct an empty draft, unreadable photo or invalid input before retrying. On An
 
 Tap **소식 듣기** to hear the summary, then **소식 물어보기** to ask privately what “집콕” means. The answer stays out of the comments.
 
-<details>
-<summary>Flow C · Feed, comments and listening (Stories 3 and 4)</summary>
+**Flow C · Feed, comments and listening (Stories 3 and 4)**
 
 ```mermaid
 flowchart TB
@@ -449,8 +407,6 @@ In standard mode, the comment icon has no badge for zero comments, shows 1–99 
 
 Standard mode offers the assistant. Elderly mode offers listening and replies directly on the card. Feed covers crop previews. Detail preserves photo proportions. Summary alone does not start speech. Cancel during preparation prevents late playback, and Stop ends active playback. The elderly Help button replays guidance on real controls. On first visits to Today and Family Memories in elderly mode, short walkthroughs point to controls for listening or changing days and for using an example search and its answer.
 
-</details>
-
 #### D. Reply by voice
 
 *Android · Elderly mode · Story 4*
@@ -459,8 +415,7 @@ Standard mode offers the assistant. Elderly mode offers listening and replies di
 
 Review the transcript, change the wording or add an emoji, then tap **가족에게 보내기**. The saved reply appears under the post.
 
-<details>
-<summary>Flow D · Record, review and send a voice reply (Story 4)</summary>
+**Flow D · Record, review and send a voice reply (Story 4)**
 
 ```mermaid
 flowchart TB
@@ -492,8 +447,6 @@ On Android and desktop web, compare the transcript with the prepared reply, edit
 
 Android recording stops at 60 seconds. Browser capture is limited to two minutes and 5 MiB. In standard web mode, members can also correct the transcript before requesting a rewrite. Daily question voice input returns to the editable answer or comment field.
 
-</details>
-
 #### E. Read the Daily Digest
 
 *Android · Elderly mode · Story 5*
@@ -502,8 +455,7 @@ Android recording stops at 60 seconds. Browser capture is limited to two minutes
 
 Open **오늘 하루** to preview the photos. Read the story or listen to it. Tap the date to switch days without leaving the story.
 
-<details>
-<summary>Flow E · Daily Digest and profile/settings (Stories 1, 5, 6 and 10)</summary>
+**Flow E · Daily Digest and profile/settings (Stories 1, 5, 6 and 10)**
 
 ```mermaid
 flowchart TB
@@ -533,8 +485,6 @@ Each spoken paragraph introduces its author. The listener hears **내 소식이�
 
 A pending Digest shows the cutoff time. Android Settings also provides invitations, the family tree and the room creator’s Digest time. In Android elderly mode, both Day and the written story offer Previous and Next. The written-story date opens a calendar, and picking a date keeps the written-story view open. A prepared story uses the configured cutoff interval. Back from Settings restores the originating tab within the same account and room, including the selected date or memory state when available. Standard web uses sidebar navigation. Elderly web offers labelled bottom tabs.
 
-</details>
-
 #### F. Find a family memory
 
 *Android · Standard mode · Story 8*
@@ -543,8 +493,7 @@ A pending Digest shows the cutoff time. Android Settings also provides invitatio
 
 Ask for the name of Jiwoo’s cat. The search returns Momo and shows the family post that supports the answer.
 
-<details>
-<summary>Flow F · Post assistant and family memories (Stories 7 and 8)</summary>
+**Flow F · Post assistant and family memories (Stories 7 and 8)**
 
 ```mermaid
 flowchart TB
@@ -565,8 +514,6 @@ flowchart TB
 
 Questioning the assistant does not publish a family comment. Original memory cards resolve to authorized posts in the selected room. Android restores the search answer, draft, and scroll when returning from a source post within the same account/server/room. **키보드 닫기** hides the keyboard without clearing the question or starting a search.
 
-</details>
-
 #### G. Answer today’s question
 
 *Android · Standard mode · Story 9*
@@ -575,8 +522,7 @@ Questioning the assistant does not publish a family comment. Original memory car
 
 Choose a weekend activity and add a short note. Saving closes the editor. Tap **수정** to change the answer.
 
-<details>
-<summary>Flow G · Today's question and discussion (Story 9)</summary>
+**Flow G · Today's question and discussion (Story 9)**
 
 ```mermaid
 flowchart TB
@@ -599,8 +545,6 @@ flowchart TB
 
 A member can choose an option, select a mood, write a short answer or assign all requested grades. Other requires a custom choice separate from any reason. Each member has one editable answer per question. Daily question activity is separate from news, Digests and memory construction. Opening clears the unread marker without forcing participation. On Android, a successful save shows the saved answer and **답변을 남겼어요**. **수정** reopens the editor. A failed save retains the draft for correction. Drafts remain scoped to the same account, room, and question.
 
-</details>
-
 #### H. Report a problem
 
 *Android · Elderly mode · Story 11*
@@ -609,8 +553,7 @@ A member can choose an option, select a mood, write a short answer or assign all
 
 Open **문제 신고하기** in Settings and enter a description. The screenshot option starts unchecked. Sending the report displays a confirmation.
 
-<details>
-<summary>Flow H · Report a problem (Story 11)</summary>
+**Flow H · Report a problem (Story 11)**
 
 ```mermaid
 flowchart TB
@@ -637,8 +580,6 @@ flowchart TB
 Users can report a problem from the sign-in screen without an active session. On Android, **지금 화면을 함께 보내기** is off by default. If a screenshot is available, select the option to preview and attach it. On the web, reports include browser and screen details without a screenshot. Web users can also report room synchronization and page loading errors.
 
 Select **보내기** to submit. The description must contain 1–2,000 characters after trimming. On success, the app confirms **신고를 보냈어요. 고맙습니다!** A failed submission leaves the description available for retry.
-
-</details>
 
 ### 7.2 Screen specification
 

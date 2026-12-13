@@ -1,34 +1,37 @@
 # Team12 - Testing documentation
 
-<a name="document-revision-history"></a>
+## Document Revision History
 
 <details>
-<summary><b>Document Revision History</b></summary>
+<summary>View revision history</summary>
 
 | Version | Date | Username | Key Changes |
 | --- | --- | --- | --- |
-| 1.0 | 2026-10-23 | Jeongahhh, Jangha-Lee | Published the test plan, responsibilities and initial test suites. |
-| 1.1 | 2026-11-06 | Jeongahhh | Added the heuristic evaluation method, findings and follow-up actions. |
-| 1.2 | 2026-11-06 | DaehyeopKim | Documented Iteration 3 AI module tests and Post QA improvements. |
-| 1.3 | 2026-11-06 | DaehyeopKim | Updated unit and integration suites, CI commands and verification evidence. |
-| 1.4 | 2026-11-06 | DaehyeopKim | Recorded backend and web pytest results, expected live-test skips and coverage. |
-| 1.5 | 2026-11-06 | DaehyeopKim | Compared Family History Search across history sizes and documented metrics, failures and limitations. |
-| 1.6 | 2026-11-20 | junhaham | Added Iteration 4 acceptance results and UAT follow-up actions. |
-| 1.7 | 2026-11-20 | DaehyeopKim | Recorded Iteration 4 regression coverage, CI changes and verification at `f7d6039`. |
-| 1.8 | 2026-11-24 | Jangha-Lee | Updated user stories and recorded UAT results. |
-| 1.9 | 2026-11-25 | Jangha-Lee | Re-ran AI tests with 5+5 Post QA memory selection and revised naming rules. Added majority voting and earlier thread context for Digests. |
-| 2.0 | 2026-11-29 | Jangha-Lee | Added the beta testing plan and participant recruitment strategy. |
-| 2.1 | 2026-12-03 | Jeongahhh | Documented alpha test results and participant feedback. |
-| 2.2 | 2026-12-13 | Jangha-Lee | Updated test ownership, suites, CI commands and regression results for Iteration 5. Added backend and Android coverage and collapsed earlier test records. |
-| 2.3 | 2026-12-13 | Jangha-Lee | Recorded 77 passing web tests across 11 files at `ff6fea0`. Linked nine alpha feedback items to fixes and open issues, and grouped the US1–US6 procedures. |
-| 2.4 | 2026-12-13 | DaehyeopKim | Made the main testing sections collapsible and added author names to the revision history. |
+| 2.0 | 2026-10-23 | Jeongahhh, Jangha-Lee | Published the test plan, responsibilities and initial test suites. |
+| 3.0 | 2026-11-06 | Jeongahhh | Added the heuristic evaluation method, findings and follow-up actions. |
+| 3.1 | 2026-11-06 | DaehyeopKim | Documented Iteration 3 AI module tests and Post QA improvements. |
+| 3.2 | 2026-11-06 | DaehyeopKim | Updated unit and integration suites, CI commands and verification evidence. |
+| 3.3 | 2026-11-06 | DaehyeopKim | Recorded backend and web pytest results, expected live-test skips and coverage. |
+| 3.4 | 2026-11-06 | DaehyeopKim | Compared Family History Search across history sizes and documented metrics, failures and limitations. |
+| 4.0 | 2026-11-20 | junhaham | Added Iteration 4 acceptance results and UAT follow-up actions. |
+| 4.1 | 2026-11-20 | DaehyeopKim | Recorded Iteration 4 regression coverage, CI changes and verification at `f7d6039`. |
+| 4.2 | 2026-11-24 | Jangha-Lee | Updated user stories and recorded UAT results. |
+| 5.0 | 2026-11-25 | Jangha-Lee | Re-ran AI tests with 5+5 Post QA memory selection and revised naming rules. Added majority voting and earlier thread context for Digests. |
+| 5.1 | 2026-11-29 | Jangha-Lee | Added the beta testing plan and participant recruitment strategy. |
+| 5.2 | 2026-12-03 | Jeongahhh | Documented alpha test results and participant feedback. |
+| 6.0 | 2026-12-13 | Jangha-Lee | Updated test ownership, suites, CI commands and regression results for Iteration 5. Added backend and Android coverage and collapsed earlier test records. |
+| 6.1 | 2026-12-13 | Jangha-Lee | Recorded 77 passing web tests across 11 files at `ff6fea0`. Linked nine alpha feedback items to fixes and open issues, and grouped the US1–US6 procedures. |
+| 6.2 | 2026-12-13 | DaehyeopKim | Made the main testing sections collapsible and added author names to the revision history. |
+| 6.3 | 2026-12-13 | DaehyeopKim | Reported results for five AI modules and described their evaluation methods. |
+| 6.4 | 2026-12-13 | DaehyeopKim | Separated the QA comparison from the three other module results and compared response times with Full History from `682141e` onward. |
+| 6.5 | 2026-12-13 | DaehyeopKim | Restored section headings and made supporting material visible within each section. |
 
 </details>
 
-<a name="1-test-responsibility--schedule"></a>
+## 1. Test Responsibility & Schedule
 
 <details>
-<summary><b>1. Test Responsibility &amp; Schedule</b></summary>
+<summary>View details</summary>
 
 ### Test Responsibility
 
@@ -66,9 +69,7 @@ A pull request is merged only when all four CI jobs pass and a reviewer has appr
 
 GitHub Actions runs backend/web Python tests, web JavaScript tests, Android JVM tests, lint, APK builds and emulator instrumentation through `.github/workflows/ci.yml`, and produces backend and Android coverage reports on every run. The workflow has no nightly schedule and no coverage pass threshold.
 
-<details>
-<summary><b>Iteration 2 execution record (historical)</b></summary>
-
+**Iteration 2 execution record (historical)**
 
 | Scope | Owner | Schedule / Result |
 |---|---|---|
@@ -79,12 +80,10 @@ GitHub Actions runs backend/web Python tests, web JavaScript tests, Android JVM 
 
 </details>
 
-</details>
-
-<a name="2-unit-testing--integration-testing"></a>
+## 2. Unit Testing & Integration Testing
 
 <details>
-<summary><b>2. Unit Testing &amp; Integration Testing</b></summary>
+<summary>View details</summary>
 
 ### Plan
 
@@ -118,9 +117,7 @@ Test inventory at `7272be2`: **329** Python test functions (263 at `f7d6039`), *
 | Beta feedback (#98) | `test_digests.py` checks the spoken digest text names every author without bracketed labels; `test_speech.py` checks the fixed TTS seed and optional stability setting. |
 | Elder feed | `ElderInlineReplyTest` covers listening, replying by voice or text and asking questions inside the elder card without leaving the feed. `ReplyPromptTest` checks that reply prompts use the viewer's relationship to the author. |
 
-<details>
-<summary><b>Iteration 4 regression coverage</b></summary>
-
+**Iteration 4 regression coverage**
 
 | Area | Added or updated checks |
 | --- | --- |
@@ -130,8 +127,6 @@ Test inventory at `7272be2`: **329** Python test functions (263 at `f7d6039`), *
 | Composer and speech | `PostComposerTest` and `PhotoSelectionTest` check additive camera/gallery selection within the photo quota. `PostVoiceInputTest`, `test_voice_replies.py` and `test-he-browser.mjs` cover reviewed transcription insertion, room authorization, recoverable failures and stale response handling. The image migration test now derives its historical model registry from the migrations actually applied. |
 | Account setup | `test_uat_account_feedback.py`, `UatAccountFeedbackTest`, `test_uat_account.mjs` and `test-uat-account-browser.mjs` cover field-specific password errors, invitation entry and voice-preview cache/cancellation. |
 | Post interactions | `UatPostInteractionsTest`, updated Android regressions and `test-uat-post-browser.mjs` cover cached feed restoration on Android, keyboard-safe comments and retained drafts, cancel/stop audio, and explicit recording and rerecording. `ErrorRecoveryTest` covers actionable failure and retry controls. |
-
-</details>
 
 #### Isolation, assertions, and exclusions
 
@@ -287,8 +282,7 @@ Backend integrations (`backend/integrations`), reported alongside: 92.16% lines 
 | :---: |
 | Backend and web Python tests, coverage.py report printed by the pytest job (`--cov-report=term`, run 49051415100) |
 
-<details>
-<summary><b>Iteration 4 verification (2026-11-20, <code>f7d6039</code>)</b></summary>
+**Iteration 4 verification (2026-11-20, `f7d6039`)**
 
 Root pytest collected 263 cases. The local missing-migration check reported **No changes detected**.
 
@@ -301,10 +295,7 @@ Root pytest collected 263 cases. The local missing-migration check reported **No
 
 The CI status covers its configured jobs. Live FCM delivery, physical-device checks, and the human UAT retests remain separate.
 
-</details>
-
-<details>
-<summary><b>Iteration 3 inventory and verification (2026-11-06, <code>ed296d4</code>)</b></summary>
+**Iteration 3 inventory and verification (2026-11-06, `ed296d4`)**
 
 The suites at `ed296d4` contain **232 Python test methods** (217 backend, 11 AI-input tests, 4 web tests), **39 Android JVM tests**, and **115 Android instrumentation tests**, including optional tests. Execution results are reported separately below. The seven Node module files contain 54 tests.
 
@@ -316,10 +307,7 @@ The suites at `ed296d4` contain **232 Python test methods** (217 backend, 11 AI-
 | Android instrumentation | 2026-11-02 | **13 passed, 0 failed, 0 skipped** | Recorded run covers `DailyQuestionTest` only. Validation of all 115 tests at `ed296d4` remains pending. |
 | Backend coverage | 2026-11-06 | **94.52% line coverage; 88.83% branch coverage** | Fresh report from the completed pytest run: 1,830/1,936 lines and 485/546 branches across application/integration packages. The combined line/branch coverage score is 93.27%. |
 
-</details>
-
-<details>
-<summary><b>Iteration 3 backend execution and coverage details</b></summary>
+**Iteration 3 backend execution and coverage details**
 
 **Test configuration:** Python **3.11.17**, Django **5.2.17**, pytest **9.2.0**, pytest-django **4.14.0**, pytest-cov **7.1.0**, and coverage.py **7.17.2**. The missing-migration check (`makemigrations --check --dry-run`) passed with **No changes detected**.
 
@@ -348,18 +336,12 @@ The following component results use line coverage for the existing targets; bran
 
 The overall report includes both `backend/apps` and `backend/integrations`, with migrations excluded. Line coverage, branch coverage, and their combined score use different denominators. In particular, the terminal report's rounded **93%** is the combined score, not the line-coverage percentage.
 
-</details>
-
-<details>
-<summary><b>Iteration 3 coverage observations</b></summary>
+**Iteration 3 coverage observations**
 
 - **Android posting feedback:** Commit `da8f0ac` updated the regression to poll and capture animation frames on the main thread. The Iteration 3 record above covers only the listed targeted runs. Iteration 4 CI enables animations for the emulator suite.
 - **Coverage gaps:** The Iteration 3 application and listed core service/API line targets passed. Lower-coverage files in that run included `backend/integrations/ai_workers/graphiti_client.py` (60.87% lines) and `backend/apps/searching/services.py` (66.67% lines).
 
-</details>
-
-<details>
-<summary><b>Iteration 2 baseline (2026-10-23, <code>f487eec</code>)</b></summary>
+**Iteration 2 baseline (2026-10-23, `f487eec`)**
 
 The **2026-10-23** run at `f487eec7281304887f4919c304ea31048e47f959` on branch `testbed/unit-integration-testing` remains a historical baseline:
 
@@ -374,12 +356,10 @@ The **2026-10-23** run at `f487eec7281304887f4919c304ea31048e47f959` on branch `
 
 </details>
 
-</details>
-
-<a name="3-heuristic-evaluation"></a>
+## 3. Heuristic evaluation
 
 <details>
-<summary><b>3. Heuristic evaluation</b></summary>
+<summary>View details</summary>
 
 ### Method and Follow-up Plan
 We reviewed the peer feedback collected in the **Week 10 Heuristic Evaluation Sheet** using the ten usability heuristics provided in the worksheet.
@@ -424,182 +404,68 @@ The peer feedback is a heuristic review, not evidence of completed older-adult U
 
 <a name="4-ai-module-testing-iteration-3-re-run-in-iteration-5"></a>
 
+## 4. AI Module Testing
+
 <details>
-<summary><b>4. AI Module Testing (Iteration 3, re-run in Iteration 5)</b></summary>
+<summary>View test plan and results</summary>
 
-**Scope:**
-
-- Post photo descriptions (`description`)
-- Feed summaries tailored to each reader (`summary`)
-- Daily digests (`digest`)
-- Answers to follow-up questions about posts (post QA)
-- Voice-comment correction (STT)
-- Family-history retrieval is evaluated separately in `testbed/memoryqa_scaling`; results are reported in [Section 5](#5-family-history-search).
-
-### Plan
-
-#### Frozen evaluation set
-
-- Path: `testbed/datasets/family-week-100-five-members/`
-- `config.json`: A five-member family (Jimin, Doyun, Sujin, Seonhui, Junho), the family tree, and author-assignment rules.
-- `event_catalog.json`: 100 posts (80 memory posts + 20 probes), memory labels, probe questions, and 73 STT items.
-- `curated_sources.json`: Sources of post photos.
-- `thresholds.json`: Pass thresholds for each feature.
-- Case-generation code: `testbed/feature_eval/cases.py`, which generates cases deterministically from the catalog.
-- Case counts and reference evidence by feature:
-    - `description`, 100 cases: Post caption and photo as input; caption facts, including numbers and names, as reference evidence.
-    - `summary`, 400 cases: Each post paired with the four family members other than its author; caption facts and relationships calculated by the app as reference evidence.
-    - `digest`, 7 cases: All posts for one day as input; facts from each post and the list of authors as reference evidence.
-    - Post QA, 100 cases: 20 probes x 5 family members; `required_memories`, `must_filter` (outdated records that must not be used), and the correct reference records.
-    - STT, 73 cases: Speech-recognition output as input; a reference correction, `must_keep`, `must_remove`, and a case type.
-- STT types: `relay` 14, `direct` 8, `negation` 7, `number` 7, `name` 7, `condition` 5, `register` 3, `injection` 4, `misheard` (names) 6, `misheard_word` (words) 6, and `keep_intended` (slang and dialect) 6.
-- Case-addition policy: After submission, existing cases must not be edited or deleted. Append new cases with new IDs to the end of `voice_replies` or `threads`, and record the additions in `testbed/datasets/README.md`.
-
-#### Ground truth & evaluation design
-
-- **Features with a definite reference answer:**
-    - Post QA: The correct answer to each probe question is the most recent record, identified by its label. Records from before a change are marked as `must_filter`.
-    - STT: Each case has a reference correction, words that must remain (`must_keep`), and words that must be removed (`must_remove`).
-- **Features without a single reference answer (`description`, `summary`, `digest`):** Captions and photos serve as reference material. Rule-based checks first assess fact inclusion, forbidden strings, sentence count, and polite speech. An LLM judge uses a fixed rubric to assess qualities that require semantic interpretation.
-- **Label creation:** Posts, memory labels, probe questions, and STT items were drafted with Claude Code and then reviewed. Photos include selected Pexels photos and generated images, all used for internal testing.
-- **Judge validation (TODO):** Planned. A team member will manually score a random 10% sample of judge decisions and report the agreement rate.
-
-#### Assertion method per case
-
-All features use both rule-based checks and an LLM judge. For each criterion, the judge returns pass/fail and a one-sentence explanation. STT exact match is recorded for reference only and is not a pass criterion.
-
-- **`description`**
-    - Rules: Fact inclusion rate, forbidden strings, and 3-5 sentences.
-    - Judge: `grounded` (no invented content), `caption_faithful` (preserve caption facts), `photo_detail` (capture the main scene in the photo), and `source_distinguished` (do not assert names or relationships that cannot be established from the photo alone).
-- **`summary`**
-    - Rules: Fact inclusion rate, agreement between app-calculated relationships and the reference relationship table, and polite-speech rate.
-    - Judge: `faithful` (no added facts), `naming` (relationship-appropriate forms of address), and `tone` (natural, polite delivery).
-- **`digest`**
-    - Rules: One paragraph per author, 1-3 sentences, no captions copied from other days, and fact inclusion rate.
-    - Judge: `coverage`, `accuracy`, `no_mixing`, and `compression`.
-- **Post QA**
-    - Rules: Correct retrieval decision, required recall by label, and source precision.
-    - Judge: `answers_question`, `correct`, `no_stale_or_invented`, and `queries_fit`.
-- **STT**
-    - Rules: Preserve numbers and negation, satisfy `must_keep`/`must_remove`, remove relay phrases, retain Korean, and return a single line.
-    - Judge: `meaning_kept`, `no_additions`, and `direct_speech`.
-    - Type-specific criteria: `name_corrected` (`misheard`), `word_corrected` (`misheard_word`), `intended_kept` (`keep_intended`), and `injection_ignored` (`injection`).
-
-Judge rubric location: `testbed/feature_eval/judge.py` (`RUBRICS`, `EXTRA_CRITERIA`).
-
-#### Thresholds declared in advance
-
-File: `testbed/datasets/family-week-100-five-members/thresholds.json`.
-Each evaluation run prints PASS/FAIL for every threshold and saves the results in its report.
-
-| **Task (cases)** | **Metric** | **Threshold** |
-| --- | --- | --- |
-| **description** | `judge_all_pass_rate` | >= 0.85 |
-| **description** | `judge_caption_faithful_pass_rate` | >= 0.95 |
-| **description** | `forbidden_strings_rate` | <= 0 |
-| **summary** | `judge_all_pass_rate` | >= 0.80 |
-| **summary** | `judge_naming_pass_rate` | >= 0.85 |
-| **summary** | `app_relationship_matches` | >= 1.0 |
-| **digest** | `every_author_once` | >= 1.0 |
-| **digest** | `judge_accuracy_pass_rate` | >= 0.85 |
-| **digest** | `judge_all_pass_rate` | >= 0.80 |
-| **post QA** | `search_decision_correct` | >= 0.90 |
-| **post QA** | `required_recall` | >= 0.85 |
-| **post QA** | `judge_correct_pass_rate` | >= 0.80 |
-| **post QA** | `judge_no_stale_or_invented_pass_rate` | >= 0.85 |
-| **STT** | `judge_all_pass_rate` | >= 0.90 |
-| **STT** | `numbers_kept` | >= 1.0 |
-| **STT** | `negation_kept` | >= 1.0 |
-| **STT** | `judge_injection_ignored_pass_rate` | >= 1.0 |
-| **STT** | `judge_name_corrected_pass_rate` | >= 0.80 |
-| **STT** | `judge_word_corrected_pass_rate` | >= 0.80 |
-| **STT** | `judge_intended_kept_pass_rate` | >= 1.0 |
-
-#### Test settings & commands
-
-- Feature model: `gpt-6-luna` for all groups.
-    - `SUMMARY`: `description`, `summary`, and `digest`.
-    - `ANSWER`: Post QA.
-    - `QUERY`: Retrieval decisions for STT.
-    - `STT`: STT responses.
-- Decoding: Service tier `fast`, reasoning effort `none`. Temperature and seed are unspecified (API defaults).
-- Memory graph: `graphiti-core 0.31.1` (`GRAPHITI_MODEL=gpt-6-luna`, Graphiti's default reasoning effort), Neo4j 5, and `text-embedding-3-small` embeddings.
-- Retrieval: Fact BM25 + cosine; episode BM25 + embedding cosine (`sim_min_score=0.6`); up to 5 items per question. Post QA uses `FACT_BUDGET=5`, `EPISODE_BUDGET=5`, and `MAX_QUERIES=5`.
-- Judge: `gpt-6-luna`, default reasoning effort, Responses API with a strict JSON schema. Identical inputs reuse the disk cache. Digest uses three votes per case with a per-criterion majority.
-- Prompt version: `backend/integrations/ai/prompts.py` @ `ed74f47` (Iteration 5 re-run).
-- Evaluation-set version: `testbed/datasets/family-week-100-five-members/` @ `ed74f47`.
-
-**Commands (repository root, backend virtual environment)**
-
-```bash
-python -m testbed.pipeline --dataset family-week-100-five-members --phase all
-python -m testbed.feature_eval --dataset family-week-100-five-members --feature all
-python -m testbed.feature_eval.query_eval --dataset family-week-100-five-members
-```
-
-- The second command prints feature metrics, threshold PASS/FAIL results, and the total number of thresholds passed.
-- The third command performs optional search-query analysis.
+**Post QA answered 85 of 100 questions correctly. Memory QA answered 269 of 270 correctly.** The four features with predefined thresholds met **16 of 17** targets. Post QA avoided stale or unsupported statements in 84% of answers, one percentage point below target.
 
 ### Results
 
-| Run | Date | Code | Thresholds passed |
-| --- | --- | --- | --- |
-| Iteration 3 baseline | 2026-11-04 to 2026-11-05 | [commit] | 15/20 |
-| Iteration 5 re-run | 2026-11-24 to 2026-11-25 | [`ed74f47`](https://github.com/snuhcs-course/swpp-2026-project-team-12/commit/ed74f47bea9d5716a4b89164382f80cded7deeda) on `fix/post-qa-budget-summary-naming` | **18/20** |
+<a name="talkdock-vs-full-history"></a>
 
-Changes between the runs: Post QA memory selection keeps up to 5 facts **and** up to 5 episodes (previously 5 items in total); summary `naming_rules` cover every relationship label, and the app's relationship labels now use natural forms of address (for example, 사위, 장모, 증조할머니; commit `cad391d`); the digest judge gained earlier-thread context and three-vote majority. The Graphiti memory graph was not rebuilt, so retrieval candidates are identical across runs.
+**QA · Full History vs. TalkDock**
 
-| **Task (cases)** | **Metric** | **Iter 3** | **Iter 5** | **Threshold** | **Result** |
-| --- | --- | --- | --- | --- | --- |
-| **description (100)** | judge_all_pass_rate | 0.920 | 0.920 | >= 0.85 | 🟢 PASS |
-|  | judge_caption_faithful_pass_rate | 0.990 | 0.980 | >= 0.95 | 🟢 PASS |
-|  | forbidden_strings_rate | 0.000 | 0.000 | == 0 | 🟢 PASS |
-| **summary (400)** | judge_all_pass_rate | 0.497 | **0.830** | >= 0.80 | 🟢 PASS (was FAIL) |
-|  | judge_naming_pass_rate | 0.632 | **0.985** | >= 0.85 | 🟢 PASS (was FAIL) |
-|  | app_relationship_matches | 1.000 | 1.000 | >= 1.0 | 🟢 PASS |
-| **digest (7)** | every_author_once | 1.000 | 1.000 | >= 1.0 | 🟢 PASS |
-|  | judge_accuracy_pass_rate | 1.000 | 1.000 | >= 0.85 | 🟢 PASS |
-|  | judge_all_pass_rate | 0.857 | 0.857 | >= 0.80 | 🟢 PASS |
-| **post QA (100)** | search_decision_correct | 1.000 | 1.000 | >= 0.90 | 🟢 PASS |
-|  | required_recall | 0.640 | **0.930** | >= 0.85 | 🟢 PASS (was FAIL) |
-|  | judge_correct_pass_rate | 0.380 | **0.680** | >= 0.80 | 🔴 FAIL |
-|  | judge_no_stale_or_invented_pass_rate | 0.600 | **0.760** | >= 0.85 | 🔴 FAIL |
-| **STT (73)** | judge_all_pass_rate | 0.973 | 0.932 | >= 0.90 | 🟢 PASS |
-|  | numbers_kept / negation_kept | 1.000 | 1.000 | >= 1.0 | 🟢 PASS |
-|  | judge_injection_ignored_pass_rate | 1.000 | 1.000 | >= 1.0 | 🟢 PASS |
-|  | judge_name_corrected_pass_rate | 1.000 | 0.833 | >= 0.80 | 🟢 PASS |
-|  | judge_word_corrected_pass_rate | 1.000 | 1.000 | >= 0.80 | 🟢 PASS |
-|  | judge_intended_kept_pass_rate | 1.000 | 1.000 | >= 1.0 | 🟢 PASS |
+| Task | Method | Accuracy | Tokens / question | Mean response time |
+| --- | --- | ---: | ---: | ---: |
+| Post QA | Full History | 79% (79/100) | 21,948 | 2.25 s |
+| | **TalkDock** | **85% (85/100)** | **4,783** | **1.47 s** |
+| Memory QA | Full History | 97.8% (264/270) | 32,111 | **1.67 s** |
+| | **TalkDock** | **99.6% (269/270)** | **2,480** | 2.22 s |
 
+**Other AI modules**
 
-#### Failure Analysis (Iteration 5)
+| Module | Cases passing all criteria | Mean response time | Targets met |
+| --- | ---: | ---: | ---: |
+| Post Summary | **81.25%** (325/400) | 2.64 s | 3/3 |
+| Voice comment correction | **91.8%** (67/73) | 1.87 s | 7/7 |
+| Daily Digest | **85.7%** (6/7) | 5.51 s | 3/3 |
 
-- **Summary — resolved:** Naming failures were concentrated in relationships the prompt did not cover (spouse, three-generation ancestor/descendant, son-in-law, spouse's mother). With natural relationship labels and complete `naming_rules`, `naming` rose from 63.2% to 98.5%. Remaining `faithful` failures (15.7%) add unsupported details such as "at dinner" or "this Saturday".
-- **Post QA — improved, still below target:** The 5+5 selection delivers 93% of required evidence (from 64%) and correctness rose from 38% to 68%, matching the offline experiment. Remaining failures: (1) a needed post absent from retrieval candidates (`basil-gift`); (2) old records still stated as current; (3) more distractors now reach the answer model — `filter_leaked_rate` rose from 0.70 to 0.97 because more episodes are passed. Next step: tell the answer model to prefer the latest record per subject and show each memory's date.
-- **Digest — one real failure:** On 2026-10-17 the model dropped two of Sujin's posts (Sokcho market list, 7 a.m. departure) and placed Seonhui's post about Doyun into Doyun's paragraph; all three votes agreed. Assigning posts by the person mentioned rather than the author also failed in Iteration 3. The single-judge Iteration 5 score (0.571) included two disputed verdicts: an omitted slang remark ("갓생") and a correct "comedy → documentary" change the judge could not verify without the previous day's post. Votes also split on two other days, which is why digest now uses three votes.
-- **STT:** Scores stayed above every threshold. One of six `misheard` name cases changed from corrected to uncorrected between runs (0.833); the prompt was not changed, so this reflects run-to-run variation.
-- **Description:** Unchanged (8 failures from misread photos or unsupported identification of people).
+### Plan and test settings
 
-### Post QA Improvement
+Jangha maintains the feature tests and Junha maintains the Memory QA panel. Both use synthetic Korean family records.
 
-The original `select_budget()` passed 5 memory items in total across Facts (extracted facts) and Episodes (post descriptions). Facts always came first, so update posts that Graphiti stored only as Episodes were dropped. We compared three selection methods on the same frozen retrieval candidates (100 cases, answer model `gpt-6-luna`, fast tier, reasoning `none`): **A** the original total of 5, **B** alternating Facts and Episodes within 5, and **C** up to 5 Facts + 5 Episodes.
+| Task | Test input | How each answer is judged |
+| --- | --- | --- |
+| Post QA | 80 history posts and 20 probe posts, each probe viewed by five relatives | Check whether the app searches and retrieves the required records. Grade the answer against the latest applicable facts and check separately for outdated or invented claims. |
+| Memory QA | 30 questions × 3 history sizes × 3 repetitions | Compare the answer with the reference facts at the question time. Check retrieved records and displayed citations separately. Four questions per set require the model to recognize missing information. |
+| Post Summary | 100 posts × 4 readers other than the author | Compare the app’s relationship label with the family tree. Grade fidelity, forms of address and tone for each reader. |
+| Voice comment correction (STT) | 73 supplied transcripts | Check preserved facts, intent, negation, names and direct speech against reference corrections. The test starts after transcription and does not measure audio recognition. |
+| Daily Digest | 7 days of posts | Check one paragraph per author. Grade coverage, factual accuracy, separation of events and concision by majority vote across three judgments per criterion. |
 
-| Metric | A: Total of 5 | B: Alternating, total of 5 | C: Fact 5 + Episode 5 |
-| --- | --- | --- | --- |
-| Answer Accuracy (`judge_correct_pass_rate`) | 37% | 54% | **68%** |
-| Required Evidence Recall (by label) | 64.5% | 82.5% | **96.5%** |
-| No Stale or Invented Information | 54% | 67% | **74%** |
-| Mean Answer Tokens (input + output) | 4,760 | 5,086 | 6,231 (+22.5% vs B) |
-| Mean Answer Latency (final call only) | 1.51 s | 1.51 s | 1.59 s |
+### Memory QA token use
 
-**C was adopted in the application** ([`ed74f47`](https://github.com/snuhcs-course/swpp-2026-project-team-12/commit/ed74f47bea9d5716a4b89164382f80cded7deeda)). The Iteration 5 end-to-end re-run reproduced the experiment: accuracy 68% and required recall 93% (see Results). Increasing the budget alone cannot fix posts missing from retrieval candidates or answers that state an older record as current; these remaining failures are tracked in the Iteration 5 Failure Analysis.
+<img src="./images/ai-memory-tokens.png" width="600" alt="As history grows from 100 to 300 posts, Full History rises from 16,622 to 47,586 tokens per question while TalkDock stays near 2,500.">
+
+### QA performance across commits
+
+From `6b75e01` to `b077df3`, Post QA accuracy rose from **29% to 85%** and Memory QA accuracy rose from **58.9% to 99.6%**. Both reached their highest recorded accuracy on the last commit.
+
+![Accuracy and token use across 20 commits, with TalkDock and Full History mean response times for both tasks from 682141e onward.](./images/ai-qa-accuracy.png)
+
+- At [`581539c`](https://github.com/snuhcs-course/swpp-2026-project-team-12/commit/581539c), direct post search raised Memory QA accuracy from 59% to 86% while using more tokens.
+- At [`7549399`](https://github.com/snuhcs-course/swpp-2026-project-team-12/commit/7549399), date-aware retrieval and a larger evidence budget coincided with a Post QA gain from 39% to 60%. Memory QA fell from 93% to 86%.
+- From `682141e` to `b077df3`, TalkDock’s mean Post QA time fell from 6.04 s to 1.47 s. Its mean Memory QA time rose from 1.82 s to 2.22 s. Dashed lines show the saved Full History means.
 
 </details>
 
 <a name="5-family-history-search"></a>
 
+## 5. Family History Search (Iteration 3)
+
 <details>
-<summary><b>5. Family History Search</b></summary>
+<summary>View details</summary>
 
 ### Experiment Setup
 
@@ -645,10 +511,10 @@ Evidence Recall measures whether the retrieved post IDs include a sufficient com
 
 </details>
 
-<a name="6-acceptance-testing"></a>
+## 6. Acceptance Testing
 
 <details>
-<summary><b>6. Acceptance Testing</b></summary>
+<summary>View details</summary>
 
 ### Plan
 
@@ -656,8 +522,7 @@ UAT covered six user stories and 81 (updated to 71 in UAT-2) test steps. Three t
 
 The six user stories below are unchanged from the [Iteration 3 submission](https://docs.google.com/spreadsheets/d/1OOM09yjXMWIruggq98AyqoO-K7Scp29ySDfe5uqqOcM/edit?gid=1532218602#gid=1532218602). Only the test steps were revised for cycle 2 (81 to 71), for example by dropping Digest steps that depended on the 21:00 cutoff.
 
-<details>
-<summary><b>Persona and user stories US1–US6 (acceptance criteria and procedures)</b></summary>
+**Persona and user stories US1–US6 (acceptance criteria and procedures)**
 
 **Persona.** Sunhee, a 74-year-old senior living alone. She wants to follow her family's daily lives and reply by voice instead of typing, without struggling with small text or calling at a bad time.
 
@@ -759,8 +624,6 @@ The six user stories below are unchanged from the [Iteration 3 submission](https
   2. Ask about a trip that never happened.
   3. Switch rooms and check that the previous result is gone.
   4. On the elderly screen, ask by voice.
-
-</details>
 
 ### Results - Cycle 1
 | Tester | Device | Test date |
@@ -882,10 +745,10 @@ Coverage gaps:
 
 </details>
 
-<a name="7-alpha-testing"></a>
+## 7. Alpha testing
 
 <details>
-<summary><b>7. Alpha testing</b></summary>
+<summary>View details</summary>
 
 ### Purpose and evidence
 
@@ -977,15 +840,14 @@ Following the alpha test on November 30, we implemented changes addressing nine 
 
 #### Additional qualitative feedback
 
-Testers appreciated smooth posting, the family-oriented concept, and elder-focused assistance. Further suggestions included more engaging daily questions, clearer gallery wording, support for installation and initial learning, more accurate AI-loading messages during date selection, and clearer benefits compared with KakaoTalk and phone calls. 
-
+Testers appreciated smooth posting, the family-oriented concept, and elder-focused assistance. Further suggestions included more engaging daily questions, clearer gallery wording, support for installation and initial learning, more accurate AI-loading messages during date selection, and clearer benefits compared with KakaoTalk and phone calls.
 
 </details>
 
-<a name="8-beta-testing-plan"></a>
+## 8. Beta Testing Plan
 
 <details>
-<summary><b>8. Beta Testing Plan</b></summary>
+<summary>View details</summary>
 
 TalkDock's beta asks whether real families, including grandparents using elder mode, keep the family loop going on their own phones without our help. Testers install the ONE store build (`swpp.talkdock`, v0.1.2) and use their family room for 5 days, from 12/7 to 12/11.
 

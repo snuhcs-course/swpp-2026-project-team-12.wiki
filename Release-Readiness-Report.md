@@ -1,24 +1,25 @@
 # Team12 - Testing documentation
 
-<a name="document-revision-history"></a>
+## Document Revision History
 
 <details>
-<summary><b>Document Revision History</b></summary>
+<summary>View revision history</summary>
 
 | Version | Date | Username | Key Changes |
 | --- | --- | --- | --- |
-| 1.0 | 2026-12-12 | Jeongahhh | Created the release assessment with beta usage, reliability, AI quality, feedback, verification and the release recommendation. |
-| 1.1 | 2026-12-13 | Jeongahhh | Clarified beta feedback, remaining risks and follow-up checks for story dates, latency and reporting. |
-| 1.2 | 2026-12-13 | DaehyeopKim | Updated feedback references to point to `docs/beta_result.txt`. |
-| 2.3 | 2026-12-13 | Jangha-Lee | Reorganized the report around [Testing Documentation](Testing-Documentation#document-revision-history) through version 2.2. Revised the beta plan for build v0.1.3, recorded the change in recruitment and added beta results. |
-| 2.4 | 2026-12-13 | DaehyeopKim | Made the main sections collapsible and separated the report history from the testing history. |
+| 6.0 | 2026-12-12 | Jeongahhh | Created the release assessment with beta usage, reliability, AI quality, feedback, verification and the release recommendation. |
+| 6.1 | 2026-12-13 | Jeongahhh | Clarified beta feedback, remaining risks and follow-up checks for story dates, latency and reporting. |
+| 6.2 | 2026-12-13 | DaehyeopKim | Updated feedback references to point to `docs/beta_result.txt`. |
+| 6.3 | 2026-12-13 | Jangha-Lee | Reorganized the report around [Testing Documentation](Testing-Documentation#document-revision-history) through the Iteration 5 regression results. Revised the beta plan for build v0.1.3, recorded the change in recruitment and added beta results. |
+| 6.4 | 2026-12-13 | DaehyeopKim | Made the main sections collapsible and separated the report history from the testing history. |
+| 6.5 | 2026-12-13 | DaehyeopKim | Restored section headings and made supporting material visible within each section. |
 
 </details>
 
-<a name="1-test-responsibility--schedule"></a>
+## 1. Test Responsibility & Schedule
 
 <details>
-<summary><b>1. Test Responsibility &amp; Schedule</b></summary>
+<summary>View details</summary>
 
 ### Test Responsibility
 
@@ -56,9 +57,7 @@ A pull request is merged only when all four CI jobs pass and a reviewer has appr
 
 GitHub Actions runs backend/web Python tests, web JavaScript tests, Android JVM tests, lint, APK builds and emulator instrumentation through `.github/workflows/ci.yml`, and produces backend and Android coverage reports on every run. The workflow has no nightly schedule and no coverage pass threshold.
 
-<details>
-<summary><b>Iteration 2 execution record (historical)</b></summary>
-
+**Iteration 2 execution record (historical)**
 
 | Scope | Owner | Schedule / Result |
 |---|---|---|
@@ -69,12 +68,10 @@ GitHub Actions runs backend/web Python tests, web JavaScript tests, Android JVM 
 
 </details>
 
-</details>
-
-<a name="2-unit-testing--integration-testing"></a>
+## 2. Unit Testing & Integration Testing
 
 <details>
-<summary><b>2. Unit Testing &amp; Integration Testing</b></summary>
+<summary>View details</summary>
 
 ### Plan
 
@@ -108,9 +105,7 @@ Test inventory at `7272be2`: **329** Python test functions (263 at `f7d6039`), *
 | Beta feedback (#98) | `test_digests.py` checks the spoken digest text names every author without bracketed labels; `test_speech.py` checks the fixed TTS seed and optional stability setting. |
 | Elder feed | `ElderInlineReplyTest` covers listening, replying by voice or text and asking questions inside the elder card without leaving the feed. `ReplyPromptTest` checks that reply prompts use the viewer's relationship to the author. |
 
-<details>
-<summary><b>Iteration 4 regression coverage</b></summary>
-
+**Iteration 4 regression coverage**
 
 | Area | Added or updated checks |
 | --- | --- |
@@ -120,8 +115,6 @@ Test inventory at `7272be2`: **329** Python test functions (263 at `f7d6039`), *
 | Composer and speech | `PostComposerTest` and `PhotoSelectionTest` check additive camera/gallery selection within the photo quota. `PostVoiceInputTest`, `test_voice_replies.py` and `test-he-browser.mjs` cover reviewed transcription insertion, room authorization, recoverable failures and stale response handling. The image migration test now derives its historical model registry from the migrations actually applied. |
 | Account setup | `test_uat_account_feedback.py`, `UatAccountFeedbackTest`, `test_uat_account.mjs` and `test-uat-account-browser.mjs` cover field-specific password errors, invitation entry and voice-preview cache/cancellation. |
 | Post interactions | `UatPostInteractionsTest`, updated Android regressions and `test-uat-post-browser.mjs` cover cached feed restoration on Android, keyboard-safe comments and retained drafts, cancel/stop audio, and explicit recording and rerecording. `ErrorRecoveryTest` covers actionable failure and retry controls. |
-
-</details>
 
 #### Isolation, assertions, and exclusions
 
@@ -275,8 +268,7 @@ Backend integrations (`backend/integrations`), reported alongside: 92.16% lines 
 | :---: |
 | Backend and web Python tests, coverage.py report printed by the pytest job (`--cov-report=term`, run 49051415100) |
 
-<details>
-<summary><b>Iteration 4 verification (2026-11-20, <code>f7d6039</code>)</b></summary>
+**Iteration 4 verification (2026-11-20, `f7d6039`)**
 
 Root pytest collected 263 cases. The local missing-migration check reported **No changes detected**.
 
@@ -289,10 +281,7 @@ Root pytest collected 263 cases. The local missing-migration check reported **No
 
 The CI status covers its configured jobs. Live FCM delivery, physical-device checks, and the human UAT retests remain separate.
 
-</details>
-
-<details>
-<summary><b>Iteration 3 verification (2026-11-06, <code>ed296d4</code>)</b></summary>
+**Iteration 3 verification (2026-11-06, `ed296d4`)**
 
 The suites at `ed296d4` contain **232 Python test methods** (217 backend, 11 AI-input tests, 4 web tests), **39 Android JVM tests**, and **115 Android instrumentation tests**, including optional tests. The seven Node module files contain 54 tests.
 
@@ -318,10 +307,7 @@ Backend run: Python 3.11.17, Django 5.2.17, pytest 9.2.0, pytest-cov 7.1.0; the 
 
 The terminal report's rounded **93%** was the combined line-and-branch score.
 
-</details>
-
-<details>
-<summary><b>Iteration 2 baseline (2026-10-23, <code>f487eec</code>)</b></summary>
+**Iteration 2 baseline (2026-10-23, `f487eec`)**
 
 The **2026-10-23** run at `f487eec7281304887f4919c304ea31048e47f959` on branch `testbed/unit-integration-testing` remains a historical baseline:
 
@@ -336,12 +322,10 @@ The **2026-10-23** run at `f487eec7281304887f4919c304ea31048e47f959` on branch `
 
 </details>
 
-</details>
-
-<a name="3-heuristic-evaluation"></a>
+## 3. Heuristic evaluation
 
 <details>
-<summary><b>3. Heuristic evaluation</b></summary>
+<summary>View details</summary>
 
 ### Method
 We reviewed the peer feedback collected in the **Week 10 Heuristic Evaluation Sheet** (Iteration 3) using the ten usability heuristics provided in the worksheet.
@@ -380,10 +364,10 @@ Where findings are grouped, the highest associated rating is shown.
 
 </details>
 
-<a name="4-ai-module-testing-iteration-3-re-run-in-iteration-5"></a>
+## 4. AI Module Testing (Iteration 3, re-run in Iteration 5)
 
 <details>
-<summary><b>4. AI Module Testing (Iteration 3, re-run in Iteration 5)</b></summary>
+<summary>View test plan and results</summary>
 
 **Scope:**
 
@@ -529,7 +513,6 @@ Changes between the runs: Post QA memory selection keeps up to 5 facts **and** u
 |  | judge_word_corrected_pass_rate | 1.000 | 1.000 | >= 0.80 | 🟢 PASS |
 |  | judge_intended_kept_pass_rate | 1.000 | 1.000 | >= 1.0 | 🟢 PASS |
 
-
 #### Failure Analysis (Iteration 5)
 
 - **Summary — resolved:** Naming failures were concentrated in relationships the prompt did not cover (spouse, three-generation ancestor/descendant, son-in-law, spouse's mother). With natural relationship labels and complete `naming_rules`, `naming` rose from 63.2% to 98.5%. Remaining `faithful` failures (15.7%) add unsupported details such as "at dinner" or "this Saturday".
@@ -554,10 +537,10 @@ The original `select_budget()` passed 5 memory items in total across Facts (extr
 
 </details>
 
-<a name="5-family-history-search"></a>
+## 5. Family History Search
 
 <details>
-<summary><b>5. Family History Search</b></summary>
+<summary>View details</summary>
 
 ### Experiment Setup
 
@@ -603,10 +586,10 @@ Evidence Recall measures whether the retrieved post IDs include a sufficient com
 
 </details>
 
-<a name="6-acceptance-testing"></a>
+## 6. Acceptance Testing
 
 <details>
-<summary><b>6. Acceptance Testing</b></summary>
+<summary>View details</summary>
 
 ### Plan
 
@@ -614,8 +597,7 @@ UAT covered six user stories, with 81 test steps in cycle 1 and 71 in cycle 2. T
 
 The six user stories below are unchanged from the [Iteration 3 submission](https://docs.google.com/spreadsheets/d/1OOM09yjXMWIruggq98AyqoO-K7Scp29ySDfe5uqqOcM/edit?gid=1532218602#gid=1532218602). Only the test steps were revised for cycle 2, for example by dropping Digest steps that depended on the 21:00 cutoff.
 
-<details>
-<summary><b>Persona and user stories US1–US6 (acceptance criteria and procedures)</b></summary>
+**Persona and user stories US1–US6 (acceptance criteria and procedures)**
 
 **Persona.** Sunhee, a 74-year-old senior living alone. She wants to follow her family's daily lives and reply by voice instead of typing, without struggling with small text or calling at a bad time.
 
@@ -717,8 +699,6 @@ The six user stories below are unchanged from the [Iteration 3 submission](https
   2. Ask about a trip that never happened.
   3. Switch rooms and check that the previous result is gone.
   4. On the elderly screen, ask by voice.
-
-</details>
 
 ### Results — Cycle 1
 | Tester | Device | Test date |
@@ -841,10 +821,10 @@ Coverage gaps:
 
 </details>
 
-<a name="7-alpha-testing"></a>
+## 7. Alpha Testing
 
 <details>
-<summary><b>7. Alpha Testing</b></summary>
+<summary>View details</summary>
 
 ### Plan
 
@@ -939,15 +919,14 @@ Following the alpha test on November 30, we implemented changes addressing nine 
 
 #### Additional Qualitative Feedback
 
-Testers appreciated smooth posting, the family-oriented concept, and elder-focused assistance. Further suggestions included more engaging daily questions, clearer gallery wording, support for installation and initial learning, more accurate AI-loading messages during date selection, and clearer benefits compared with KakaoTalk and phone calls. 
-
+Testers appreciated smooth posting, the family-oriented concept, and elder-focused assistance. Further suggestions included more engaging daily questions, clearer gallery wording, support for installation and initial learning, more accurate AI-loading messages during date selection, and clearer benefits compared with KakaoTalk and phone calls.
 
 </details>
 
-<a name="8-beta-testing"></a>
+## 8. Beta Testing
 
 <details>
-<summary><b>8. Beta Testing</b></summary>
+<summary>View details</summary>
 
 ### Plan
 

@@ -18,7 +18,7 @@
 
 ## Revision history
 
-Before committing wiki changes, update the **Document Revision History** table in [Overview](Overview). Follow the `n.x` versioning pattern for Iteration `n`, and record the date, contributor, and a brief summary of the changes.
+Before committing wiki changes, update the **Document Revision History** table in [Overview](Overview) and for each documents if it has its own revision history. Follow the `n.x` versioning pattern for Iteration `n`, and record the date, contributor, and a brief summary of the changes. If there is wrong revision history, fix it.
 
 * After finishing iteration-5, then $n=6$.
 
