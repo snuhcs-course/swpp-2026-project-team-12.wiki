@@ -27,6 +27,7 @@
 | v1.6 | 2026-12-04 | Updated for Iteration 5 at `3062f6e`. Documented Android and web changes after UAT and alpha testing, added Android problem reporting, and defined the beta ANR target. |
 | v1.7 | 2026-12-04 | Aligned product stories and acceptance criteria with the Iteration 5 build at `3062f6e`. |
 | v1.8 | 2026-12-13 | Updated customers, mapped 11 stories to the UAT scenarios and clarified session-based ANR measurement. Added final UI changes, problem reporting, beta follow-ups and regression checks for [ff6fea0](https://github.com/snuhcs-course/swpp-2026-project-team-12/commit/ff6fea02f78b5b52b42ed8c6eb252e3082d8bb51). |
+| v1.9 | 2026-12-13 | Illustrated eight user flows with Android screenshots from the final build in [§7.1](#71-wireframes-and-transition-sequences). |
 
 ## 2. Project Abstract
 
@@ -788,7 +789,19 @@ Automatic telemetry collects controlled diagnostic metadata, including feature, 
 
 [Screen reference](#72-screen-specification) · [Navigation](#73-user-triggered-transitions) · [Visual design](#74-visual-and-interaction-consistency) · [Family tree](#75-family-tree-and-relationship-behavior)
 
-Expand a flow to see the available actions, expected results and recovery paths. The diagrams use English labels for the Korean interface. They show Android behavior unless a platform is specified.
+The screens below come from [the final Android build](https://github.com/snuhcs-course/swpp-2026-project-team-12/commit/ff6fea02f78b5b52b42ed8c6eb252e3082d8bb51) running on an Android 16 emulator. They use fictional accounts, a sample photo and simulated server responses. Expand each diagram for alternate paths and error handling.
+
+[Join a family room](#a-join-a-family-room) · [Share a photo](#b-share-a-photo) · [Understand a family post](#c-understand-a-family-post) · [Reply by voice](#d-reply-by-voice)
+
+[Read the Daily Digest](#e-read-the-daily-digest) · [Find a family memory](#f-find-a-family-memory) · [Answer today’s question](#g-answer-todays-question) · [Report a problem](#h-report-a-problem)
+
+#### A. Join a family room
+
+*Android · Standard mode · Stories 1 and 6*
+
+![Room selection, invitation form and family tree with two open places for children.](./images/android-flows/a-family-room.png)
+
+After signing in, enter the room’s invitation code and password. Select an available place in the family tree to join.
 
 <details>
 <summary>Flow A · Accounts, rooms and family tree (Stories 1 and 6)</summary>
@@ -819,6 +832,14 @@ flowchart TB
 Members can create or join another room at any time. Switching rooms clears the current view and keeps drafts separate. Changing accounts switches identity. Invalid invitations reveal no family details. The feed opens only after the service verifies membership. Tree changes stay local until the member joins.
 
 </details>
+
+#### B. Share a photo
+
+*Android · Standard mode · Story 2*
+
+![A new post, the attached cat photo and the draft caption before publication.](./images/android-flows/b-photo-post.png)
+
+Attach a photo and optionally add a caption. Tap **가족에게 전하기** to publish the update to the current room.
 
 <details>
 <summary>Flow B · Compose, select and publish (User Story 2)</summary>
@@ -859,6 +880,14 @@ Correct an empty draft, unreadable photo or invalid input before retrying. On An
 
 </details>
 
+#### C. Understand a family post
+
+*Android · Elderly mode · Stories 3 and 7*
+
+![A family post about a cat, its spoken summary and a private explanation of the phrase 집콕.](./images/android-flows/c-post-question.png)
+
+Tap **소식 듣기** to hear the summary, then **소식 물어보기** to ask privately what “집콕” means. The answer stays out of the comments.
+
 <details>
 <summary>Flow C · Feed, comments and listening (Stories 3 and 4)</summary>
 
@@ -892,6 +921,14 @@ In standard mode, the comment icon has no badge for zero comments, shows 1–99 
 Standard mode offers the assistant. Elderly mode offers listening and replies directly on the card. Feed covers crop previews. Detail preserves photo proportions. Summary alone does not start speech. Cancel during preparation prevents late playback, and Stop ends active playback. The elderly Help button replays guidance on real controls. On first visits to Today and Family Memories in elderly mode, short walkthroughs point to controls for listening or changing days and for using an example search and its answer.
 
 </details>
+
+#### D. Reply by voice
+
+*Android · Elderly mode · Story 4*
+
+![Voice recording in progress, an edited reply with a heart and the posted comment.](./images/android-flows/d-voice-reply.png)
+
+Review the transcript, change the wording or add an emoji, then tap **가족에게 보내기**. The saved reply appears under the post.
 
 <details>
 <summary>Flow D · Record, review and send a voice reply (Story 4)</summary>
@@ -928,6 +965,14 @@ Android recording stops at 60 seconds. Browser capture is limited to two minutes
 
 </details>
 
+#### E. Read the Daily Digest
+
+*Android · Elderly mode · Story 5*
+
+![Daily photos, the digest grouped by author and the calendar in the story view.](./images/android-flows/e-daily-digest.png)
+
+Open **오늘 하루** to preview the photos. Read the story or listen to it. Tap the date to switch days without leaving the story.
+
 <details>
 <summary>Flow E · Daily Digest and profile/settings (Stories 1, 5, 6 and 10)</summary>
 
@@ -961,6 +1006,14 @@ A pending Digest shows the cutoff time. Android Settings also provides invitatio
 
 </details>
 
+#### F. Find a family memory
+
+*Android · Standard mode · Story 8*
+
+![A question about Jiwoo’s cat, the answer Momo and the original post naming the cat.](./images/android-flows/f-memories.png)
+
+Ask for the name of Jiwoo’s cat. The search returns Momo and shows the family post that supports the answer.
+
 <details>
 <summary>Flow F · Post assistant and family memories (Stories 7 and 8)</summary>
 
@@ -984,6 +1037,14 @@ flowchart TB
 Questioning the assistant does not publish a family comment. Original memory cards resolve to authorized posts in the selected room. Android restores the search answer, draft, and scroll when returning from a source post within the same account/server/room. **키보드 닫기** hides the keyboard without clearing the question or starting a search.
 
 </details>
+
+#### G. Answer today’s question
+
+*Android · Standard mode · Story 9*
+
+![Weekend activity options, a walk selected with a note and the saved answer above the family’s responses.](./images/android-flows/g-daily-question.png)
+
+Choose a weekend activity and add a short note. Saving closes the editor. Tap **수정** to change the answer.
 
 <details>
 <summary>Flow G · Today's question and discussion (Story 9)</summary>
@@ -1010,6 +1071,14 @@ flowchart TB
 A member can choose an option, select a mood, write a short answer or assign all requested grades. Other requires a custom choice separate from any reason. Each member has one editable answer per question. Daily question activity is separate from news, Digests and memory construction. Opening clears the unread marker without forcing participation. On Android, a successful save shows the saved answer and **답변을 남겼어요**. **수정** reopens the editor. A failed save retains the draft for correction. Drafts remain scoped to the same account, room, and question.
 
 </details>
+
+#### H. Report a problem
+
+*Android · Elderly mode · Story 11*
+
+![Settings, the report form with the screenshot option off and a confirmation after sending.](./images/android-flows/h-problem-report.png)
+
+Open **문제 신고하기** in Settings and enter a description. The screenshot option starts unchecked. Sending the report displays a confirmation.
 
 <details>
 <summary>Flow H · Report a problem (Story 11)</summary>
@@ -1220,7 +1289,7 @@ Run these checks on the intended builds. Record the client, build, screen mode a
 
 ### Final submission
 
-Revision v1.8 uses [final-submission at ff6fea0](https://github.com/snuhcs-course/swpp-2026-project-team-12/commit/ff6fea02f78b5b52b42ed8c6eb252e3082d8bb51). [PR #100](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/100) merged Iteration 5 into main. [Later updates](https://github.com/snuhcs-course/swpp-2026-project-team-12/compare/01c82a14250c06583aaf77eec8305f3321e19006...ff6fea02f78b5b52b42ed8c6eb252e3082d8bb51) include refreshed APKs, documentation and test changes.
+Revisions v1.8 and v1.9 use [final-submission at ff6fea0](https://github.com/snuhcs-course/swpp-2026-project-team-12/commit/ff6fea02f78b5b52b42ed8c6eb252e3082d8bb51). [PR #100](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/100) merged Iteration 5 into main. [Later updates](https://github.com/snuhcs-course/swpp-2026-project-team-12/compare/01c82a14250c06583aaf77eec8305f3321e19006...ff6fea02f78b5b52b42ed8c6eb252e3082d8bb51) include refreshed APKs, documentation and test changes.
 
 | Requirement | Evidence at the final revision |
 | --- | --- |
