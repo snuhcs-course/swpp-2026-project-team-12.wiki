@@ -1,23 +1,53 @@
-# Overview
+<p align="center">
+  <img src="./images/assets/brand/todak_logo.png" width="112" alt="토닥">
+</p>
 
-## TalkDock (토닥)
-
-TalkDock helps families share everyday moments across generations. Its dedicated elderly mode makes it easier for older adults who prefer listening and speaking to follow family updates and join the conversation.
-
-Family members can share text and photos, listen to AI explanations that take family relationships into account, and reply by voice or text. They can answer a daily family question or ask about a family memory and open the original posts that support the answer.
-
-## Project Poster
+<h1 align="center">TalkDock (토닥)</h1>
 
 <p align="center">
-  <a href="./images/team12-final-poster.pdf" title="Open the full-size poster PDF">
-    <img src="./images/team12-final-poster.png" width="680" alt="TalkDock final project poster with app screenshots, family memory search, system architecture, and testing results">
-  </a>
+  Seoul National University · SWPP 2026 · Team 12
 </p>
+
+<p align="center">
+  <a href="https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/final-submission/T12_demo_video.mp4"><strong>Watch the demo</strong></a> &nbsp;·&nbsp;
+  <a href="#documents"><strong>Documents</strong></a> &nbsp;·&nbsp;
+  <a href="https://m.onestore.co.kr/v2/ko-kr/app/0001013271"><strong>ONEStore</strong></a>
+</p>
+
+## Making everyday connection easier
+
+Family daily updates can be difficult to follow when small text, unfamiliar expressions, or typing become barriers. TalkDock helps older adults understand family stories and respond in their own words.
+
+<img src="./images/teaser.png" width="100%" alt="A grandmother finds the slang in a family message confusing. TalkDock explains the post aloud and lets her reply by voice.">
+
+TalkDock uses AI to explain posts in the context of family relationships.
+Families can share photos and text, answer a daily question, or ask about a
+shared memory.
+
+## Answering questions with less context
+
+**Motivation.** Apps that rely on paid AI APIs face an extra hurdle to profitability.
+Every request adds token costs that revenue must cover on top of other operating
+expenses. To keep TalkDock affordable to run as family histories grow, we reduced
+the tokens needed per question without sacrificing accuracy.
+
+**Temporally evolving knowledge graph.** TalkDock searches the family’s knowledge graph for facts and posts relevant to
+each question. Compared with sending every past post to the model, this improved
+accuracy on both tasks and used **78–92% fewer tokens per question**.
+
+Each row in the [AI module tests](Testing-Documentation#4-ai-module-testing) compares **Full History → TalkDock**. Full History includes every past
+post in the prompt. Token counts cover model generation and exclude embeddings.
+
+| Task | Accuracy | Tokens per question | Average response time |
+| --- | ---: | ---: | ---: |
+| Family memories (270 trials) | 97.8% → **99.6%** | 32,111 → **2,480** | 1.67 → 2.22 s (+0.55 s) |
+| Questions about a post (100 trials) | 79% → **85%** | 21,948 → **4,783** | 2.25 → 1.47 s (−0.78 s) |
 
 ## Documents
 
 | Document | Purpose |
 | --- | --- |
+| [Project Poster](./images/team12-final-poster.pdf) | Full-size overview of TalkDock, its architecture and test results. |
 | [Project Proposal](Project-Proposal) | Original problem, customers and proposed scope. |
 | [Requirements and Specifications](Requirements-and-Specifications) | User stories, acceptance criteria, interface flows and non-functional targets. |
 | [Design Documentation](Design-Documentation) | Architecture, data/API contracts, AI/memory paths, clients and runtime constraints. |
@@ -79,5 +109,15 @@ Family members can share text and photos, listen to AI explanations that take fa
 | 6.12 | 2026-12-13 | DaehyeopKim | Masked machine-specific paths in the prompt log and removed an editor trace from the AI collaboration report. |
 | 6.13 | 2026-12-13 | DaehyeopKim | Added [beta results](Testing-Documentation#8-beta-testing) for the three course testers and restored the standalone release assessment. |
 | 6.14 | 2026-12-13 | DaehyeopKim | Split [AI Collaboration Reports](AI-Collaboration-Report) into five shorter reports with a shared format, prompt links and sidebar navigation. |
+| 6.15 | 2026-12-13 | Jeongahhh | Fixed the [Prioritized Remediation Plan](Release-Readiness-Report#8-prioritized-remediation-plan) heading in the Release Readiness Report. |
+| 6.16 | 2026-12-13 | DaehyeopKim | Updated Home with the README introduction, demo link and AI test comparison. Linked the [project poster](#project-poster) from Documents and placed the preview at the end of the page. |
 
 </details>
+
+## Project Poster
+
+<p align="center">
+  <a href="./images/team12-final-poster.pdf" title="Open the full-size poster PDF">
+    <img src="./images/team12-final-poster.png" width="680" alt="TalkDock final project poster with app screenshots, family memory search, system architecture, and testing results">
+  </a>
+</p>
