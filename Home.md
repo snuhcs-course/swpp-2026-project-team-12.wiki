@@ -24,7 +24,7 @@ Family members can share text and photos, listen to AI explanations that take fa
 | [Testing Documentation](Testing-Documentation) | Test plans/results and their execution conditions. |
 | [Release Readiness Report](Release-Readiness-Report) | Beta evidence, release decision and remaining risks. |
 | [Meeting Logs](Meeting-Logs) | Team discussions and decisions. |
-| [AI Collaboration Report](AI-Collaboration-Report) | How the team used AI during development. |
+| [AI Collaboration Reports](AI-Collaboration-Report) | Five iteration reports with links to the original prompts. |
 | [Prompt Log](Prompt-Log) | Recorded development prompts and interactions. |
 
 ***
@@ -78,5 +78,6 @@ Family members can share text and photos, listen to AI explanations that take fa
 | 6.11 | 2026-12-13 | DaehyeopKim | Linked the [AI testing evidence](Testing-Documentation#4-ai-module-testing) and recorded the evaluation criteria. |
 | 6.12 | 2026-12-13 | DaehyeopKim | Masked machine-specific paths in the prompt log and removed an editor trace from the AI collaboration report. |
 | 6.13 | 2026-12-13 | DaehyeopKim | Added [beta results](Testing-Documentation#8-beta-testing) for the three course testers and restored the standalone release assessment. |
+| 6.14 | 2026-12-13 | DaehyeopKim | Split [AI Collaboration Reports](AI-Collaboration-Report) into five shorter reports with a shared format, prompt links and sidebar navigation. |
 
 </details>
