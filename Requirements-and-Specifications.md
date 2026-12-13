@@ -24,22 +24,32 @@
 | --- | --- | --- | --- |
 | 1.1 | 2026-09-30 | — | Defined the initial requirements with five user stories and Given-When-Then acceptance criteria. |
 | 1.2 | 2026-10-09 | junhaham | Updated requirements to reflect the prototype; added CLOVA CareCall, color wireframe flows, and measurable NFR targets. |
-| 1.3 | 2026-10-22 | Jeongahhh | Updated the Iteration 2 baseline for personal accounts and profile changes, text-only and multi-photo posts, ordered photo selection, aspect-ratio-aware viewing, one recording control, separate waiting/success feedback, feed refresh, simplified settings, and current-family consistency. Added account acceptance criteria and revised wireframes, test inputs, and remaining gaps. |
-| 1.4 | 2026-11-06 | DaehyeopKim | Reconciled Iteration 3 at `ed296d4`: multiple rooms and versioned family trees, Android photo-letter/assistant UI, desktop web, post questions and cited family memories, daily questions/answers, TTS voice choice, updated media limits and viewer-labelled author Digests. Preserved story IDs 1-6; added stories 7-9 and revised flows, acceptance inputs and remaining gaps. |
-| 1.5 | 2026-11-20 | DaehyeopKim | Updated for Iteration 4 at `f7d6039`: standard and elderly modes, guided help, additive photo attachments, reviewed voice captions, tree/account/post usability fixes and Android notifications. |
-| 1.6 | 2026-12-04 | junhaham | Updated for Iteration 5 at `3062f6e`. Documented Android and web changes after UAT and alpha testing, added Android problem reporting, and defined the beta ANR target. |
-| 1.7 | 2026-12-04 | junhaham | Aligned product stories and acceptance criteria with the Iteration 5 build at `3062f6e`. |
-| 1.8 | 2026-12-13 | junhaham | Updated customers, mapped 11 stories to the UAT scenarios and clarified session-based ANR measurement. Added final UI changes, problem reporting, beta follow-ups and regression checks for [ff6fea0](https://github.com/snuhcs-course/swpp-2026-project-team-12/commit/ff6fea02f78b5b52b42ed8c6eb252e3082d8bb51). |
-| 1.9 | 2026-12-13 | junhaham | Illustrated eight user flows with Android screenshots from the final build in [§7.1](#71-wireframes-and-transition-sequences). |
-| 2.0 | 2026-12-13 | DaehyeopKim | Made the revision history, non-functional requirements and appendices collapsible. Added author names to the revision history. |
+| 2.0 | 2026-10-22 | Jeongahhh | Updated the Iteration 2 baseline for personal accounts and profile changes, text-only and multi-photo posts, ordered photo selection, aspect-ratio-aware viewing, one recording control, separate waiting/success feedback, feed refresh, simplified settings, and current-family consistency. Added account acceptance criteria and revised wireframes, test inputs, and remaining gaps. |
+| 3.0 | 2026-11-06 | DaehyeopKim | Reconciled Iteration 3 at `ed296d4`: multiple rooms and versioned family trees, Android photo-letter/assistant UI, desktop web, post questions and cited family memories, daily questions/answers, TTS voice choice, updated media limits and viewer-labelled author Digests. Preserved story IDs 1-6; added stories 7-9 and revised flows, acceptance inputs and remaining gaps. |
+| 4.0 | 2026-11-20 | DaehyeopKim | Updated for Iteration 4 at `f7d6039`: standard and elderly modes, guided help, additive photo attachments, reviewed voice captions, tree/account/post usability fixes and Android notifications. |
+| 5.0 | 2026-12-04 | junhaham | Updated for Iteration 5 at `3062f6e`. Documented Android and web changes after UAT and alpha testing, added Android problem reporting, and defined the beta ANR target. |
+| 5.1 | 2026-12-04 | junhaham | Aligned product stories and acceptance criteria with the Iteration 5 build at `3062f6e`. |
+| 6.0 | 2026-12-13 | junhaham | Updated customers, mapped 11 stories to the UAT scenarios and clarified session-based ANR measurement. Added final UI changes, problem reporting, beta follow-ups and regression checks for [ff6fea0](https://github.com/snuhcs-course/swpp-2026-project-team-12/commit/ff6fea02f78b5b52b42ed8c6eb252e3082d8bb51). |
+| 6.1 | 2026-12-13 | junhaham | Illustrated eight user flows with Android screenshots from the final build in [§7.1](#71-wireframes-and-transition-sequences). |
+| 6.2 | 2026-12-13 | DaehyeopKim | Made the revision history, non-functional requirements and appendices collapsible. Added author names to the revision history. |
+| 6.3 | 2026-12-13 | DaehyeopKim | Compared five features across four services in [Section 4](#4-competitive-landscape) and moved the references below the table. |
+| 6.4 | 2026-12-13 | DaehyeopKim | Made Sections 2–5 and 7 collapsible while preserving the contents links and nested details. |
 
 </details>
 
-## 2. Project Abstract
+<a name="2-project-abstract"></a>
+
+<details>
+<summary><b>2. Project Abstract</b></summary>
 
 **Talk Dock (토닥) helps older adults and relatives exchange everyday updates in private family spaces through Android and desktop web.** Each member signs in with a personal account and can join several family rooms by invitation. A family tree lets readers see how each author is related to them. Members can share a short message or up to five photos with an optional caption. **They can listen to explanations, ask the assistant about a post, and search earlier family memories with original posts supporting the answer.** Questions about a post stay private. To reply to the family, members can type or speak, review the draft and edit it before sending. Each room also offers a daily question that everyone can answer and discuss. At a time set by the room creator, the Daily Digest groups updates by author. Members can revisit past dates or listen in their preferred reading voice as each author is introduced. Elderly mode offers larger controls and guided help. Android users can receive family activity alerts and reminders to answer the daily question. Both Android and web users can report problems, even when they cannot sign in. Only Android users can choose to attach a screenshot.
 
-## 3. Customer
+</details>
+
+<a name="3-customer"></a>
+
+<details>
+<summary><b>3. Customer</b></summary>
 
 TalkDock targets families who live apart or find it difficult to communicate regularly due to different schedules.
 
@@ -51,17 +61,32 @@ TalkDock targets families who live apart or find it difficult to communicate reg
 | Adult children (Secondary) | Stay connected with aging parents despite busy schedules. | Share daily updates and help parents with initial setup. |
 | Grandchildren (Secondary) | Share everyday experiences with grandparents. | Upload photos and short captions, and exchange comments. |
 
-## 4. Competitive Landscape
+</details>
+
+<a name="4-competitive-landscape"></a>
+
+<details>
+<summary><b>4. Competitive Landscape</b></summary>
 
 Talk Dock addresses family communication and older adults' access to everyday updates. Relevant alternatives include group-sharing applications and AI conversation services for older adults. The comparison describes their documented focus; it does not claim that other products cannot offer similar features.
 
-| Alternative | Documented capabilities | Talk Dock's intended focus |
-| --- | --- | --- |
-| KakaoTalk | Group conversations, organization of chats, and editing or deleting sent messages. [Official service page](https://www.kakaocorp.com/page/service/service/KakaoTalk?tab=all) | A family-specific path from a shared update to a spoken explanation and a reviewed voice-to-text comment. |
-| BAND | Photo/video attachments, albums, and management of posts and comments. [Official help center](https://help.band.us/faq/post-and-attachment) | Supported family relationship labels, accessible listening and reply controls, and a shared Daily Digest. |
-| CLOVA CareCall | AI telephone conversations with older adults living alone, including follow-up conversations about health, diet, and sleep. [NAVER service announcement](https://www.navercorp.com/en/media/pressReleasesDetail?seq=30922) | AI supports communication between actual family members by explaining their posts and helping older relatives prepare replies. |
+| Feature | KakaoTalk | BAND | CLOVA CareCall | **TalkDock** |
+| --- | :---: | :---: | :---: | :---: |
+| **Photo sharing** | O | O | X | **O** |
+| **Voice communication** | O | O | O | **O** |
+| **Dedicated elder app mode** | X | X | X | **O** |
+| **Family-aware AI explanations** | X | X | X | **O** |
+| **Daily family questions** | X | X | X | **O** |
 
-## 5. Functional Requirements
+<sub>O = supported · X = not identified in the cited materials</sub><br>
+<sub>References · [KakaoTalk](https://www.kakaocorp.com/page/service/service/KakaoTalk?tab=all) · [BAND Help Center](https://help.band.us/faq/post-and-attachment) · [NAVER CLOVA CareCall](https://www.navercorp.com/en/media/pressReleasesDetail?seq=30922) · [TalkDock](https://github.com/snuhcs-course/swpp-2026-project-team-12/tree/final-submission)</sub>
+
+</details>
+
+<a name="5-functional-requirements"></a>
+
+<details>
+<summary><b>5. Functional Requirements</b></summary>
 
 [Story overview](#52-user-story-overview) · [Acceptance criteria](#53-user-stories-and-acceptance-criteria) · [Final enhancements](#54-additional-features-and-enhancements)
 
@@ -693,6 +718,8 @@ The [final submission (8e7cfbc)](https://github.com/snuhcs-course/swpp-2026-proj
 | Web voice replies · [#99](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/99) | In both screen modes, members can compare the transcript with the prepared reply, edit the wording or add emoji, then select **가족에게 보내기** to send the reviewed text. | 4 |
 | Web problem reports · [#99](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/99) | Users can report a problem from sign-in or a supported error screen. The form requires a description of 1–2,000 characters and sends browser and screen details. Only Android offers an optional screenshot. | 11 |
 
+</details>
+
 <a name="6-non-functional-requirements"></a>
 
 <details>
@@ -794,7 +821,10 @@ Automatic telemetry collects controlled diagnostic metadata, including feature, 
 
 </details>
 
-## 7. User Interface Requirements
+<a name="7-user-interface-requirements"></a>
+
+<details>
+<summary><b>7. User Interface Requirements</b></summary>
 
 ### 7.1 Wireframes and transition sequences
 
@@ -1183,6 +1213,8 @@ Standard Android has **소식 / 하루 / 추억** tabs. Elderly Android has larg
 ### 7.5 Family-tree and relationship behavior
 
 Joining uses parent/child and explicit spouse links. Pan, zoom, fit and undo support contextual additions while the join action stays visible below the tree. Occupied people show registered identities and cannot be reclaimed. Additions are append-only, generation-consistent and committed atomically with a person claim. Multiple children and siblings are supported, with child additions capped at ten per parent. Settings shows a read-only tree and highlights the viewer. Labels use confirmed viewer-relative paths with neutral fallbacks; Digest prefixes use the viewer's relationship and the current author name.
+
+</details>
 
 <a name="appendix-a-review-decisions-and-remaining-gaps"></a>
 
