@@ -32,15 +32,15 @@
 
 ## 3. Customer
 
-The general audience is families whose members live apart or cannot regularly communicate at the same time. The initial use case is a three-generation family sharing everyday text, photos, and spoken replies in Korean.
+TalkDock targets families who live apart or find it difficult to communicate regularly due to different schedules.
 
-| Customer type | Need | Typical use |
-| --- | --- | --- |
-| Older adult | Follow family news and respond without relying on text entry. | Listen to a grandchild’s update, view the photo, and leave a spoken comment. |
-| Adult family member | Bring relatives into a shared space and keep up with them around work or other commitments. | Create a room, share its invitation information, and help an older relative complete initial setup. |
-| Child or grandchild | Share a small part of daily life with little effort. | Publish a short text update or several photos, then read comments from family members. |
+**Our primary customers are older adults who face difficulties reading, typing, or understanding family updates on smartphones.**
 
-The room creator may belong to any generation. The creator starts the tree; joining relatives may extend it from existing people, and displayed relationship labels are relative to the viewer. A member may help an older adult with initial setup; the intended everyday experience lets the older adult listen and comment independently. This is a usability goal to evaluate, not a result already demonstrated by user testing.
+| Customer Type | Needs | Typical Use Case |
+|---|---|---|
+| **Older adults (Primary)** | Understand family updates and participate independently. | Listen to a grandchild’s post, ask about unfamiliar expressions, and reply by voice. |
+| Adult children (Secondary) | Stay connected with aging parents despite busy schedules. | Share daily updates and help parents with initial setup. |
+| Grandchildren (Secondary) | Share everyday experiences with grandparents. | Upload photos and short captions, and exchange comments. |
 
 ## 4. Competitive Landscape
 
