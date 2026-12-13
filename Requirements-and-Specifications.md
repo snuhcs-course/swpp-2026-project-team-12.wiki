@@ -25,10 +25,12 @@
 | v1.4 | 2026-11-06 | Reconciled Iteration 3 at `ed296d4`: multiple rooms and versioned family trees, Android photo-letter/assistant UI, desktop web, post questions and cited family memories, daily questions/answers, TTS voice choice, updated media limits and viewer-labelled author Digests. Preserved story IDs 1-6; added stories 7-9 and revised flows, acceptance inputs and remaining gaps. |
 | v1.5 | 2026-11-20 | Updated for Iteration 4 at `f7d6039`: standard and elderly modes, guided help, additive photo attachments, reviewed voice captions, tree/account/post usability fixes and Android notifications. |
 | v1.6 | 2026-12-04 | Updated for Iteration 5 at `3062f6e`. Documented Android and web changes after UAT and alpha testing, added Android problem reporting, and defined the beta ANR target. |
+| v1.7 | 2026-12-04 | Aligned product stories and acceptance criteria with the Iteration 5 build at `3062f6e`. |
+| v1.8 | 2026-12-13 | Updated customers, mapped 11 stories to the UAT scenarios and clarified session-based ANR measurement. Added final UI changes, problem reporting, beta follow-ups and regression checks for [ff6fea0](https://github.com/snuhcs-course/swpp-2026-project-team-12/commit/ff6fea02f78b5b52b42ed8c6eb252e3082d8bb51). |
 
 ## 2. Project Abstract
 
-**Talk Dock (토닥) helps older adults and relatives exchange everyday updates in private family spaces through Android and desktop web.** Members create personal accounts and may join several family rooms, selecting the family they want to visit. An invitation-based family tree connects registered members and unregistered relatives, allowing multiple people in the same family role. Members share text or up to five ordered photos, browse family news and read comments. **They can listen to explanations, ask the assistant about a post, and search earlier family memories with original posts supporting the answer.** Voice input produces editable drafts for post captions and daily answers. On Android, members can also edit a prepared voice comment before sending it. Each room also offers a daily conversation question with choices, short text, mood weather or tier ratings, one editable answer per member and shared discussion. A Daily Digest collects eligible news at the configured cutoff and presents author paragraphs with viewer-relative relationship labels. Members can revisit Digest dates, listen in a selected reading voice and change their name or password. Standard and elderly modes offer different feed layouts. Elderly mode provides labelled tabs for News, Today, and Family Memories and a Help button. Android also lets users report a problem from the app. Android can notify members of family activity and remind them to answer today's question. Talk Dock aims to reduce effort across generations while preserving authorship, meaning, room privacy and the distinction between drafts and confirmed family content.
+**Talk Dock (토닥) helps older adults and relatives exchange everyday updates in private family spaces through Android and desktop web.** Each member signs in with a personal account and can join several family rooms by invitation. A family tree lets readers see how each author is related to them. Members can share a short message or up to five photos with an optional caption. **They can listen to explanations, ask the assistant about a post, and search earlier family memories with original posts supporting the answer.** Questions about a post stay private. To reply to the family, members can type or speak, review the draft and edit it before sending. Each room also offers a daily question that everyone can answer and discuss. At a time set by the room creator, the Daily Digest groups updates by author. Members can revisit past dates or listen in their preferred reading voice as each author is introduced. Elderly mode offers larger controls and guided help. Android users can receive family activity alerts and reminders to answer the daily question. Both Android and web users can report problems, even when they cannot sign in. Only Android users can choose to attach a screenshot.
 
 ## 3. Customer
 
@@ -784,27 +786,28 @@ Automatic telemetry collects controlled diagnostic metadata, including feature, 
 
 ### 7.1 Wireframes and transition sequences
 
-The screen maps describe the Iteration 5 Android flows and note browser differences. Controls are labelled in English here and in Korean in the app.
+[Screen reference](#72-screen-specification) · [Navigation](#73-user-triggered-transitions) · [Visual design](#74-visual-and-interaction-consistency) · [Family tree](#75-family-tree-and-relationship-behavior)
 
-Historical design references: [earlier interactive WallFrame](https://daehyeopkim.github.io/SWPP_team12/docs/index.html#welcome), [earlier full WallFrame](https://daehyeopkim.github.io/SWPP_team12/docs/wall-frame.svg), and [earlier Figma wireframes](https://www.figma.com/design/LDF288sqKuaDGpU4CYGAfe). These are historical references predating the current account, tree, photo-letter, assistant and web flows. Where they differ, the revised flows and screen specifications in this document define the baseline.
+Expand a flow to see the available actions, expected results and recovery paths. The diagrams use English labels for the Korean interface. They show Android behavior unless a platform is specified.
 
-**Flow A - Accounts, rooms and family tree (Stories 1 and 6)**
+<details>
+<summary>Flow A · Accounts, rooms and family tree (Stories 1 and 6)</summary>
 
 ```mermaid
 flowchart TB
   W["Welcome: register / login / Android saved account"] --> A["Account: credentials, name/gender, optional reading voice and elderly screen"]
-  A -->|"Valid session"| R["Load joined rooms: restore valid choice / choose sole room / select room"]
-  R -->|"Create"| C["Room name, invitation password, Digest time"]
-  R -->|"Join another room"| J["Invitation code and password"]
-  J -->|"Valid invitation"| T["Pan/zoom tree; select person to add relatives / undo; select unclaimed person"]
-  T -->|"Confirm versioned draft"| V["Save additions and claim together; verify selected room"]
+  A -->|"Valid session"| R["Open a verified room<br/>or select one"]
+  R -->|"Create"| C["Room name, password<br/>and Digest time"]
+  R -->|"Join another room"| J["Invitation code<br/>and room password"]
+  J -->|"Valid invitation"| T["Add relatives or undo<br/>Choose a free place"]
+  T -->|"Confirm place"| V["Save tree and membership<br/>Verify room"]
   C -->|"Created"| V
   V --> F["Selected family feed"]
   R -->|"Existing room"| F
-  F -->|"Room header / change family"| R
-  T -.->|"Stale tree / occupied person"| E["No partial save; reload tree"]
+  F -->|"Switch rooms"| R
+  T -.->|"Tree changed or place taken"| E["Reload tree<br/>No partial save"]
   E --> T
-  A -.-> X["Validation / login / connection error; correct or retry"]
+  A -.-> X["Sign-in or access error<br/>Correct or retry"]
   R -.-> X
   J -.-> X
   class W,A,R,C,J,T,V,F screen;
@@ -813,85 +816,94 @@ flowchart TB
   classDef failure fill:#FFEFE1,stroke:#BE5239,color:#442C30;
 ```
 
-Create/Join remain available with existing memberships. Room switching resets owned drafts/context, while account selection changes identity. Invalid invitations do not reveal setup data; failed membership checks do not open an unverified feed. Tree changes are local until joining succeeds.
+Members can create or join another room at any time. Switching rooms clears the current view and keeps drafts separate. Changing accounts switches identity. Invalid invitations reveal no family details. The feed opens only after the service verifies membership. Tree changes stay local until the member joins.
 
-**Flow B - Compose, select and publish (User Story 2)**
+</details>
+
+<details>
+<summary>Flow B · Compose, select and publish (User Story 2)</summary>
 
 ```mermaid
 flowchart TB
-    F["Feed<br/>Write an update"]
-    C["Composer<br/>Text up to 2,000 characters<br/>Zero to five photos; add or remove<br/>Publish / Back"]
-    G["Photo picker<br/>Preview, single/multiple selection<br/>Numbered tap order; Next / Cancel"]
-    L["Selection limit<br/>Reject a sixth photo; keep the selected five"]
-    K["Camera<br/>Accept a new capture or cancel"]
-    T["Record and review editable transcript"]
-    V{"Non-blank text<br/>or valid photos?"}
-    Q["Waiting<br/>Publication in progress"]
-    S["Confirmed success<br/>Joyful-grandchild animation<br/>Upload complete; about three seconds"]
-    E["Input error<br/>Correct the open draft"]
-    U["Upload failed<br/>Keep text and photos; allow retry"]
-    D{"Confirm discard?"}
-    F -->|"Write"| C
-    C -->|"Choose library photos"| G
-    G -->|"Next: append selected photos in order"| C
-    G -->|"Cancel: retain earlier draft"| C
-    G -.->|"Attempt sixth selection"| L
-    L -->|"Deselect or choose another"| G
-    C -->|"Take a photo"| K
-    K -->|"Accepted: append photo"| C
-    K -->|"Cancelled: retain draft"| C
-    C -->|"Write by voice"| T
-    T -->|"Insert reviewed text"| C
-    C -->|"Publish"| V
-    V -.->|"Empty, unreadable or over limits"| E
-    E -->|"Correct input"| C
-    V -->|"Valid text-only or photo post"| Q
-    Q -->|"Service confirms storage"| S
-    Q -.->|"Request fails"| U
-    U -->|"Retry from retained draft"| C
-    S -->|"Completion ends"| F
-    C -->|"Back"| D
-    D -->|"Keep composing"| C
-    D -->|"Discard without publishing"| F
-    class F,C,G,K,T screen;
-    class V,Q,D info;
-    class S action;
-    class E,L,U failure;
-    classDef screen fill:#FFFFFF,stroke:#EEDFCC,color:#442C30;
-    classDef action fill:#FAE8DC,stroke:#BE5239,color:#442C30;
-    classDef info fill:#F7EDDB,stroke:#68483B,color:#442C30;
-    classDef failure fill:#FFEFE1,stroke:#BE5239,color:#442C30;
+  F["Feed"] -->|"Write"| C["Compose a post"]
+  C -->|"Photos"| G["Select from gallery<br/>or use camera"]
+  C -->|"Voice"| T["Record and edit<br/>the transcript"]
+  C -->|"Text"| R["Review draft"]
+  G -.->|"Sixth photo"| L["Keep the first five"]
+  L --> G
+  G -->|"Add in order"| R
+  T -->|"Insert"| R
+  C -->|"Back"| D{"Discard?"}
+  D -->|"No"| C
+  D -->|"Yes"| F
+  R -->|"Publish"| V{"Valid post?"}
+  V -.->|"No"| E["Correct the draft"]
+  E --> R
+  V -->|"Yes"| Q["Uploading"]
+  Q -->|"Saved"| S["Confirm and return to feed"]
+  Q -.->|"Failed"| U["Keep text and photos"]
+  U -->|"Retry"| R
+  class F,C,G,T,R screen;
+  class V,Q,D info;
+  class S action;
+  class E,L,U failure;
+  classDef screen fill:#FFFFFF,stroke:#EEDFCC,color:#442C30;
+  classDef action fill:#FAE8DC,stroke:#BE5239,color:#442C30;
+  classDef info fill:#F7EDDB,stroke:#68483B,color:#442C30;
+  classDef failure fill:#FFEFE1,stroke:#BE5239,color:#442C30;
 ```
 
-The composer can publish text alone or attach one to five photos. Gallery and camera additions share the same limit. Upload failure keeps the draft. Successful publication replaces waiting with the joyful animation and completion message before returning to the feed.
+Enter up to 2,000 characters, attach one to five photos, or do both. A text-only post needs nonblank text. In the gallery, preview photos and select them in order. Next appends the numbered selection. Accepting a camera photo adds it to the same five-photo limit. Cancel keeps the previous draft. Remove a photo to make room for another.
 
-**Flow C - News cards, original detail and listening (Story 3)**
+Correct an empty draft, unreadable photo or invalid input before retrying. On Android, Back lets the member keep writing or discard the draft. Once the service confirms the upload, the success animation and message appear for about three seconds before the feed returns.
+
+</details>
+
+<details>
+<summary>Flow C · Feed, comments and listening (Stories 3 and 4)</summary>
 
 ```mermaid
 flowchart TB
-  F["Vertical feed: standard caption preview and icon actions, or elderly full captions and inline comments"] -->|"Open post"| D["Detail: full text, relationship, ordered photos and comments"]
+  F["News feed<br/>Text, photos and comments"] -->|"Open post"| D["Post, author, relationship, photos and comments"]
+  F -->|"Comments"| C["Read replies<br/>with author labels"]
+  D -->|"Comments"| C
+  C -->|"Type or speak"| V["Review and send"]
+  V -->|"Saved"| C
+  V -.->|"Failed"| K["Keep draft and retry"]
+  K --> V
   F -->|"Pull refresh"| R["Single refresh indicator"]
   R -->|"Ready"| F
-  R -.-> E["Keep existing posts; show retry"]
-  D -->|"Photo"| P["Carousel/full viewer: proportions, thumbnails, previous/next"]
+  R -.-> E["Keep posts and retry"]
+  D -->|"Photo"| P["Full photo viewer<br/>Thumbnails, Previous, Next"]
   P -->|"Close"| D
-  F -->|"Listen on the card or use the standard-mode assistant"| S["Inline explanation / listen / cancel or stop"]
+  F -->|"Listen"| S["Inline explanation / listen / cancel or stop"]
   D --> S
-  S -.-> X["Preparing / retry / caption fallback; original remains visible"]
+  S -.-> X["Retry or use caption<br/>Original stays visible"]
   X -->|"Retry/check"| S
-  class F,D,P,S screen;
+  class F,D,P,S,C,V screen;
+  class K info;
   class R,E,X info;
   classDef screen fill:#FFFFFF,stroke:#EEDFCC,color:#442C30;
   classDef info fill:#F7EDDB,stroke:#68483B,color:#442C30;
 ```
 
-Feed covers crop previews. Detail preserves photo proportions. Summary alone does not start speech. Cancel during preparation prevents late playback, and Stop ends active playback. The elderly Help button replays guidance on real controls. On first visits to Today and Family Memories in elderly mode, short walkthroughs point to controls for listening or changing days and for using an example search and its answer.
+In standard mode, the comment icon has no badge for zero comments, shows 1–99 and displays **99+** for larger counts. Opening comments shows the full count. Post and daily question comments show the author above the message, with a relationship label where applicable.
 
-**Flow D - Record, review and send (Story 4)**
+Standard mode offers the assistant. Elderly mode offers listening and replies directly on the card. Feed covers crop previews. Detail preserves photo proportions. Summary alone does not start speech. Cancel during preparation prevents late playback, and Stop ends active playback. The elderly Help button replays guidance on real controls. On first visits to Today and Family Memories in elderly mode, short walkthroughs point to controls for listening or changing days and for using an example search and its answer.
+
+</details>
+
+<details>
+<summary>Flow D · Record, review and send a voice reply (Story 4)</summary>
 
 ```mermaid
 flowchart TB
-  P["Source post: voice reply"] --> R["Android voice screen: idle"]
+  P["Post: reply by voice"] -->|"Android"| R["Ready to record"]
+  P -->|"Web"| W["Record in the browser"]
+  W -->|"Standard mode"| T["Review transcript"]
+  W -->|"Elderly mode"| V
+  T -->|"Prepare reply"| V
+  W -.->|"Error"| E
   R -->|"Start with permission"| A["Recording"]
   A -->|"Finish"| Q["Transcribe then prepare comment"]
   A -->|"60-second limit"| L["Stopped recording; explicit process action"]
@@ -899,50 +911,62 @@ flowchart TB
   Q --> V["Unpublished review: edit prepared text or add emoji; preview where offered; send / speak again"]
   V -->|"Send"| S["Publication waiting"]
   S -->|"Confirmed"| Y["Show saved feedback in the active comment flow"]
-  V -->|"Speak again"| R
-  V -->|"Leave without sending"| P
+  V -->|"Record again"| P
+  V -->|"Cancel"| Z["Exit without sending"]
   Q -.-> E["Speech/processing error; retry without publication"]
   S -.-> X["Keep reviewed draft; explicit retry"]
   X --> V
-  class P,R,A,V,Y screen;
+  class P,R,A,V,Y,Z,W,T screen;
   class Q,L,S,E,X info;
   classDef screen fill:#FFFFFF,stroke:#EEDFCC,color:#442C30;
   classDef info fill:#F7EDDB,stroke:#68483B,color:#442C30;
 ```
 
-Android members can correct the prepared reply and add emoji before sending. Where the review offers playback, it reads the edited text. A failed send retains the text for retry. The inline **댓글을 남겼어요** notice fades after about three seconds once the server confirms the send. Web capture uses a two-minute/5 MiB boundary and allows transcription edits before rewriting. Daily answer and comment transcription returns to its editable question form.
+On Android and desktop web, compare the transcript with the prepared reply, edit the wording or add emoji, then select **가족에게 보내기**. Where Android offers playback, it reads the edited text. A failed send keeps the draft. After a confirmed inline send on Android, **댓글을 남겼어요** fades after about three seconds.
 
-**Flow E - Daily Digest and profile/settings (Stories 1, 5, 6 and 10)**
+Android recording stops at 60 seconds. Browser capture is limited to two minutes and 5 MiB. In standard web mode, members can also correct the transcript before requesting a rewrite. Daily question voice input returns to the editable answer or comment field.
+
+</details>
+
+<details>
+<summary>Flow E · Daily Digest and profile/settings (Stories 1, 5, 6 and 10)</summary>
 
 ```mermaid
 flowchart TB
-  F["Bottom tabs: News / Day / Memories"] -->|"Day tab"| D["Day preview; elderly mode shows photos before story and audio actions"]
+  F["News, Day, Memories"] -->|"Day tab"| D["Day preview<br/>Photos, Read and Listen"]
   D --> C{"State?"}
-  C --> N["Pending: show cutoff / Processing: check again"]
-  C --> R["Ready: read/listen; open original post"]
-  R -->|"Choose a date in the story calendar"| R
-  C --> E["Empty: no updates"]
-  C -.-> X["Failed: retry original interval"]
+  C --> N["Pending or processing<br/>Check again"]
+  C --> R["Ready<br/>Read or open post"]
+  R -->|"Pick a date"| R
+  R -->|"Listen"| L["Introduce author<br/>and read news"]
+  L -->|"Stop or finish"| R
+  C --> E["No updates"]
+  C -.-> X["Failed<br/>Retry same interval"]
   X --> D
   N -->|"Revisit/check"| D
-  F -->|"Settings button"| S["Settings: screen mode, invitation, family tree, room/account switching, owner Digest time, Android notifications"]
-  S --> A["Edit name/reading voice; paired passwords; username read-only"]
-  A -->|"Valid save / replacement token if needed"| S
-  A -.-> B["Rejected change: stored account unchanged"]
-  S -->|"Back within the same account and room"| F
-  class F,D,R,S,A screen;
+  F -->|"Settings button"| S["Settings<br/>Profile, rooms, alerts"]
+  S --> A["Edit name, voice<br/>or password"]
+  A -->|"Save"| S
+  A -.-> B["Rejected<br/>Keep account details"]
+  S -->|"Back"| F
+  class F,D,R,S,A,L screen;
   class N,E,X,B info;
   classDef screen fill:#FFFFFF,stroke:#EEDFCC,color:#442C30;
   classDef info fill:#F7EDDB,stroke:#68483B,color:#442C30;
 ```
 
-In Android elderly mode, both Day and the written story offer Previous and Next. The written-story date opens a calendar, and picking a date keeps the written-story view open. A prepared story uses the configured cutoff interval. Back from Settings restores the originating tab within the same account and room, including the selected date or memory state when available. Standard web uses sidebar navigation. Elderly web offers labelled bottom tabs.
+Each spoken paragraph introduces its author. The listener hears **내 소식이에요.** for their own news, the relationship and name for a known relative, or the name alone if the relationship is unclear. The written Digest keeps its author labels.
 
-**Flow F - Post assistant and family memories (Stories 7 and 8)**
+A pending Digest shows the cutoff time. Android Settings also provides invitations, the family tree and the room creator’s Digest time. In Android elderly mode, both Day and the written story offer Previous and Next. The written-story date opens a calendar, and picking a date keeps the written-story view open. A prepared story uses the configured cutoff interval. Back from Settings restores the originating tab within the same account and room, including the selected date or memory state when available. Standard web uses sidebar navigation. Elderly web offers labelled bottom tabs.
+
+</details>
+
+<details>
+<summary>Flow F · Post assistant and family memories (Stories 7 and 8)</summary>
 
 ```mermaid
 flowchart TB
-  P["Current post"] -->|"Post question control or standard-mode assistant"| Q["Captured post; question draft; short dialogue"]
+  P["Current post"] -->|"Ask privately"| Q["Captured post; question draft; short dialogue"]
   Q -->|"Submit"| A["Pending -> answer; optional family context"]
   A --> Q
   Q -.-> E["Error retains draft; close discards stale callbacks"]
@@ -959,29 +983,71 @@ flowchart TB
 
 Questioning the assistant does not publish a family comment. Original memory cards resolve to authorized posts in the selected room. Android restores the search answer, draft, and scroll when returning from a source post within the same account/server/room. **키보드 닫기** hides the keyboard without clearing the question or starting a search.
 
-**Flow G - Today's question and discussion (Story 9)**
+</details>
+
+<details>
+<summary>Flow G · Today's question and discussion (Story 9)</summary>
 
 ```mermaid
 flowchart TB
-  F["Feed: fixed question preview / local unread dot"] -->|"Open"| Q["Today's title, family answers, shared comments; no participation gate"]
-  Q --> A["Choice/weather + optional reason; text; all S/A/B/C grades"]
-  A -->|"Other"| O["Required custom text, separate from reason"]
-  O --> A
-  A -->|"Voice input"| V["Transcribe into editable draft; nothing sent"]
-  V --> A
-  A -->|"Explicit save/edit"| S["One saved answer per member; Android closes the editor and confirms the save"]
+  F["Daily question preview"] -->|"Open"| Q["Read the question,<br/>answers and comments"]
+  Q --> A["Choose, rate or write"]
+  A -->|"Other"| O["Enter a custom choice"]
+  O -->|"Save"| S
+  A -->|"Speak"| V["Review transcript"]
+  V -->|"Save"| S
+  A -->|"Save"| S["Confirm saved answer"]
   S -->|"Edit"| A
-  S --> Q
-  Q -->|"Shared discussion"| C["Text/voice draft -> explicit comment send"]
-  Q -->|"Past questions"| H["Date history; read/edit past answer"]
-  A -.-> E["Failure retains draft; reopen only in matching question context"]
+  Q -->|"Shared discussion"| C["Review comment<br/>and send"]
+  Q -->|"Past questions"| H["Read or edit<br/>an earlier answer"]
+  A -.->|"Error"| E["Keep draft<br/>for this question"]
   class F,Q,A,O,V,S,C,H screen;
   class E failure;
   classDef screen fill:#FFFFFF,stroke:#EEDFCC,color:#442C30;
   classDef failure fill:#FFEFE1,stroke:#BE5239,color:#442C30;
 ```
 
-Daily question activity is separate from news, Digests and memory construction. Opening clears the unread marker without forcing participation. On Android, a successful save shows the saved answer and **답변을 남겼어요**. **수정** reopens the editor. A failed save retains the draft for correction. Drafts remain scoped to the same account, room, and question.
+A member can choose an option, select a mood, write a short answer or assign all requested grades. Other requires a custom choice separate from any reason. Each member has one editable answer per question. Daily question activity is separate from news, Digests and memory construction. Opening clears the unread marker without forcing participation. On Android, a successful save shows the saved answer and **답변을 남겼어요**. **수정** reopens the editor. A failed save retains the draft for correction. Drafts remain scoped to the same account, room, and question.
+
+</details>
+
+<details>
+<summary>Flow H · Report a problem (Story 11)</summary>
+
+```mermaid
+flowchart TB
+  A["Sign-in or error screen"] -->|"Report a problem"| F["Describe the problem"]
+  B["Android Settings"] -->|"Report a problem"| F
+  F -->|"Cancel"| C["Exit without sending"]
+  F -->|"Android"| P["Optional screenshot<br/>Select to preview"]
+  P -->|"Send"| V
+  F -->|"Web: Send"| V{"Valid description?"}
+  V -.->|"No"| E["Correct input"]
+  E --> F
+  V -->|"Yes"| S["Send report"]
+  S -->|"Accepted"| Y["Close and confirm"]
+  S -.->|"Failed"| R["Keep description<br/>Show error"]
+  R -->|"Retry"| F
+  class A,B,F,P,C,Y screen;
+  class V,S info;
+  class E,R failure;
+  classDef screen fill:#FFFFFF,stroke:#EEDFCC,color:#442C30;
+  classDef info fill:#F7EDDB,stroke:#68483B,color:#442C30;
+  classDef failure fill:#FFEFE1,stroke:#BE5239,color:#442C30;
+```
+
+Users can report a problem from the sign-in screen without an active session. On Android, **지금 화면을 함께 보내기** is off by default. If a screenshot is available, select the option to preview and attach it. On the web, reports include browser and screen details without a screenshot. Web users can also report room synchronization and page loading errors.
+
+Select **보내기** to submit. The description must contain 1–2,000 characters after trimming. On success, the app confirms **신고를 보냈어요. 고맙습니다!** A failed submission leaves the description available for retry.
+
+</details>
+
+<details>
+<summary>Earlier design references</summary>
+
+[earlier interactive WallFrame](https://daehyeopkim.github.io/SWPP_team12/docs/index.html#welcome), [earlier full WallFrame](https://daehyeopkim.github.io/SWPP_team12/docs/wall-frame.svg), and [earlier Figma wireframes](https://www.figma.com/design/LDF288sqKuaDGpU4CYGAfe). These are historical references predating the current account, tree, photo-letter, assistant and web flows. Where they differ, the revised flows and screen specifications in this document define the baseline.
+
+</details>
 
 ### 7.2 Screen specification
 
@@ -991,44 +1057,46 @@ Daily question activity is separate from news, Digests and memory construction. 
 | Room selection | Joined room cards; select, create or join even with existing rooms; verify destination. | No membership; invalid saved room; retry without using unverified content. | 1 |
 | Create/invitation | Room name/password/time; code/password lookup; copy code after creation. | Missing/invalid input; later visits cannot retrieve stored password. | 1, 5 |
 | Invitation tree | Select a person to add relatives, pan/zoom, fit, undo and confirm. Continue stays below the scrollable tree. | Occupied or incompatible person, child cap, stale version reload. | 1 |
-| Feed | Vertical cards, refresh and fixed daily question preview. Standard shows More and icon actions. Elderly shows full text, labelled actions and inline comments. | Text-only or empty states. Recoverable refresh failure keeps existing posts. | 2-4, 9 |
+| Feed | Refresh the feed or open a post. Standard mode shows comment counts on the icon. Elderly mode shows full captions and labelled Listen and Comment buttons. Both modes provide the daily question preview. | An empty room has an empty state. A failed refresh keeps existing posts available. | 2–4, 9 |
 | Header/profile | The Android main header opens Settings. In elderly mode, **도움말** is available on main screens and post detail. The selected date opens its calendar from the written story. | Calendar-load error preserves the current view. Future dates are disabled. | 1, 3, 5, 6 |
 | Composer/picker | Typed text or reviewed voice transcript, append camera/library photos in order, remove, publish or discard. | Sixth/unreadable/over-pixel photo, permissions, transcription or upload failure. Keep correctable draft. | 2 |
-| Post/photos/comments | Full text and relationship; carousel/full photo; published comments; compact multiline comment send/voice. | Text-only view, missing photo, empty comments, keyboard/inline send error. | 3, 4 |
+| Post/photos/comments | Open the full text or photo viewer. Each comment shows the author and any applicable relationship above the message. Type or dictate a reply. | Handle missing photos, empty comments and send errors. Keep the send control visible above the keyboard. | 3, 4 |
 | Inline summary/listen | Summary-only or listen, with Cancel during preparation and Stop during playback. | Failed/retry, caption speech fallback, audio failure. | 3 |
 | Assistant and guided help | Standard-mode assistant provides contextual actions. Elderly mode uses labelled tabs, guidance from **도움말**, and a post-level question control. | Questions require a selected post. Guidance can be dismissed or muted. | 3, 5, 7, 8 |
 | Post question sheet | Captured post/author, short dialogue, multiline question, pending/close. | Empty/too-long input, error retains draft, stale callbacks discarded. | 7 |
 | Memory search | Room-scoped question, answer, original sources and detail/back. On Android, **키보드 닫기** keeps the current input without starting a search. | No records/sources, partial source failure, retry/re-login, and same-context Android restoration. | 8 |
-| Voice/review | Start, finish, review and edit the prepared Android reply, preview the edited text where playback is offered, and explicitly send or speak again. | Permission, limit, processing, or send error. Failed sends keep the reviewed text. | 4 |
+| Voice/review | Review and edit a prepared reply on Android or web. Add emoji, preview where available, then send or record again. | Handle permission denial, recording limits and processing errors. A failed send keeps the reviewed text. | 4 |
 | Daily question | Read family answers, draft a response, explicitly save or edit, and open shared comments and history. Android closes the editor after a successful save and shows **답변을 남겼어요** with an Edit action. | Invalid input or failed save leaves a correctable draft. | 9 |
-| Digest | Elderly Day shows photos above the read/listen actions. Elderly Day and story show Previous/Next. The story calendar opens the selected date in the story. A ready summary includes author paragraphs and original source cards. | Pending, processing, empty or failed states. Prepared sources use the cutoff interval. | 5 |
-| Settings/tree | Screen mode, invitation, tree, room/account switching, owner-only Digest time, and Android notification controls. Back restores the originating tab in the same account and room. | Only the creator changes the Digest time. See Appendix A for navigation exceptions. | 1, 5, 6, 10 |
+| Digest | Elderly Day places photos above Read and Listen. Use Previous or Next on Day or the story. Picking a date in the story keeps it open. Playback identifies each author. | Show pending, processing, empty or retry states. The completed story uses posts from its cutoff interval. | 5 |
+| Settings/tree | Manage screen mode, invitations, the family tree, rooms, accounts and Digest time. Android includes notifications and problem reporting. The elderly mode description highlights larger controls and per-post actions. | Only the creator can change the Digest time. See Appendix A for navigation exceptions. | 1, 5, 6, 10, 11 |
 | Edit account/voice | Read-only username; name, voice/available sample, paired passwords. | Invalid fields/current password; no partial save; voice sample may be unavailable. | 6 |
 | Publication/maintenance | Successful writes show confirmation after server acknowledgement. Android inline post and question comments show **댓글을 남겼어요** and fade it after about three seconds. Maintenance provides manual reconnect. | Failed writes retain correctable input. Reconnect does not resubmit a write. | 2, 4, 6, 9 |
 | Desktop web | The same browser keeps post text drafts, unsent comments, recent post questions, and memory search results for the matching account and family room. Logout clears that account’s local entries. Post attachments are outside draft storage. | Microphone requires HTTPS/localhost. Login is tab-scoped. Draft restoration depends on browser storage being available. | 1–9 |
-| Problem report | Android Settings, sign-in, and supported error views open a form with a required description and an optional screenshot, off by default. | Success confirms receipt. Failure keeps the form open with the description and a retry action. | 11 |
+| Problem report | Open from sign-in or supported error screens on either client, or Android Settings. Enter 1–2,000 characters. Only Android offers an optional screenshot. | Reject blank input. Confirm receipt on success. Keep the description on failure and allow retry. | 11 |
 
 ### 7.3 User-triggered transitions
 
 | Flow | User-triggered transitions |
 | --- | --- |
-| Entry/rooms | Register/login -> load memberships -> validate saved/sole room or choose; room header -> choose/create/join -> verify destination -> feed. |
-| Join | Invitation -> versioned tree draft -> select person -> confirm additions/claim -> feed; stale/occupied -> reload without partial save. |
-| Share | Write -> type or insert reviewed speech -> append photos -> publish -> waiting -> confirmed success -> feed. Failed upload keeps the draft. |
-| Browse/listen | Scroll cards -> open detail/photos/comments. Listen -> prepare -> play, with Cancel/Stop available. |
-| Comment | Typed send or voice recording → review → edit → optional playback → explicit send → confirmed feedback. The reviewed text remains available when sending fails. |
-| Assistant/memories | Current-post question -> submit/follow up; Memories -> search -> answer/sources -> detail -> restored Android result. |
+| Entry/rooms | Register/login → load memberships → validate saved/sole room or choose; room header → choose/create/join → verify destination → feed. |
+| Join | Invitation → versioned tree draft → select person → confirm additions/claim → feed; stale/occupied → reload without partial save. |
+| Share | Write → type or insert reviewed speech → append photos → publish → waiting → confirmed success → feed. Failed upload keeps the draft. |
+| Browse/listen | Scroll cards → open detail/photos/comments. Listen → prepare → play, with Cancel/Stop available. |
+| Comment | Type a reply or record → review and edit → preview where offered → send → confirm. A failed send keeps the draft. |
+| Assistant/memories | Current-post question → submit/follow up; Memories → search → answer/sources → detail → restored Android result. |
 | Daily conversation | Open preview → read answers → draft → explicit save → Android shows the saved answer with Edit. Comments and history stay with the selected question. |
-| Digest | Open Day → browse previews → read or listen. In elderly mode, Previous/Next work on Day and story. Picking a date in the story calendar keeps the story open. |
+| Digest | Open Day → select a date → read the story or listen to each author’s introduction and news. Selecting a date in the story calendar keeps the story open. |
 | Profile/outage | Settings → edit preferences or return to the originating tab for the same room. Connection or maintenance failure offers manual reconnect without replaying writes. |
-| Android notifications | Tap activity or reminder -> verify account and destination room -> open post, comments or exact question. |
-| Problem report | Open report form → enter description → optionally include the screen → send → receive confirmation or retry with the retained description. |
+| Android notifications | Tap activity or reminder → verify account and destination room → open post, comments or exact question. |
+| Problem report | Open form → describe problem → optionally attach a screen on Android → send → see confirmation or correct and retry. Cancel before sending to exit without submitting. |
 
 Feeds refresh on revisit or request. Android push opens the relevant content through the service. Scheduled Digests and daily questions have separate generation rules.
 
 ### 7.4 Visual and interaction consistency
 
 Android uses white paper, warm coral/peach actions, beige support panels and dark warm text. Pretendard body text and Dunggeunmiso headings accompany the news cards and child mascot. Captions/author/date remain readable and stationary when the assistant moves. Feed/evidence covers may crop; original detail photos preserve proportions. Labels/icons and explicit navigation supplement color/gestures, and multiline comments reserve visible send space above the keyboard.
+
+Across the feed, post detail and daily questions, comment bubbles place the author label above the text. Android uses larger author labels in elderly mode. Standard feed badges update when the saved comment list refreshes.
 
 Standard Android has **소식 / 하루 / 추억** tabs. Elderly Android has larger **소식 / 오늘 하루 / 가족 추억** tabs, a visible **도움말** entry, and a labelled write action on News. Both clients save screen mode per account on the current client. Waiting and confirmed publication success are sequential. Web supports keyboard interaction, responsive panels and reduced motion.
 
@@ -1038,16 +1106,33 @@ Joining uses parent/child and explicit spouse links. Pan, zoom, fit and undo sup
 
 ## Appendix A Review Decisions and Remaining Gaps
 
-This revision records implemented behavior without treating code integration as UAT approval or measured quality. Earlier IDs are retained for continuity.
+### Beta follow-up
+
+The status below refers to the [final submission](https://github.com/snuhcs-course/swpp-2026-project-team-12/commit/ff6fea02f78b5b52b42ed8c6eb252e3082d8bb51). The [Release Readiness Report](Release-Readiness-Report#7-beta-feedback-and-follow-up) records the original feedback and outstanding checks on the distributed builds.
+
+| Area | Status | What changed or remains to check |
+| --- | --- | --- |
+| Elderly mode in Android Settings | **Implemented** | The description now explains larger controls and the Listen and Comment buttons on each post. |
+| Spoken Digest | **Implemented, verification pending** | Listen on the distributed build and check that each paragraph identifies the right author from the listener’s perspective. |
+| Comment counts and layout | **Implemented, verification pending** | Check the standard feed badge and the author labels across News, Day, post detail and daily questions on both clients. |
+| Web voice replies and reporting | **Implemented** | Members can edit prepared replies. Users can report problems before signing in or from supported error screens. |
+| Android report discovery | **Open** | Verify that users can find the Settings action on the distributed ONE Store build. |
+| Account and room setup | **Open** | Distinguish personal credentials from the room invitation code and password. Retest without verbal guidance. |
+| Feed date grouping | **Open** | Reproduce the December 7 post displayed under December 8. Check timestamps and Korean dates separately from the Digest cutoff. |
+| Family-tree controls | **Open** | Check spacing and touch targets around View All and Cancel Add on smaller phones. |
+
+Other requests include returning to the top of the feed, browsing one member’s posts and stepping through past questions. The team has yet to prioritize these changes.
+
+### Earlier decisions and remaining checks
 
 | Earlier ID / area | Current baseline | Remaining decision/validation |
 | --- | --- | --- |
 | OD-01 / Digest | Default 21:00 KST, cutoff-based stories, calendar selection, and elderly day-step controls. | Alpha testers reported mismatches between the selected day, photos, and available story. Investigate date, cutoff, and cache behavior. Backfill, automatic rollover, attribution, and latency checks remain open. |
 | OD-02 / tree | Stable tree positions, contextual additions, up to ten children per parent on new additions, expanded kinship and versioned atomic joins. | Correcting existing links/claims, unsupported kinship and retained slot-database conversion. |
 | OD-03 / accounts | Personal re-login, saved Android identities, expiry/logout, name/password/reading-voice changes. | Password/room-password reset, account recovery and cross-device drafts/preferences. |
-| OD-04 / accessibility | Standard and elderly modes, guided help, visible keyboard-safe comment actions, desktop browser. | Physical-phone tests with older adults, tutorial discoverability, and contrast/touch/type measurements. The Android Settings description still points elderly users to the assistant for Day and Memories and needs to match the tabs. |
+| OD-04 / accessibility | Standard and elderly modes, updated Settings guidance, labelled tabs and comment controls above the keyboard. | Test help discovery, contrast, type size and touch targets with older adults on physical phones. |
 | OD-05 / media | Text or up to five ordered photos, additive camera/gallery selection and 100-million-pixel guard. | Reproduce intermittent upload failures reported in UAT, measure large-input latency/memory and address uncertain-result duplicates. |
-| OD-06 / recording | Android replies wait for explicit Start, stop at 60 seconds and require final review. Both composers allow reviewed voice captions. | Physical-device microphone and playback, platform-specific latency, and broader interruption/draft recovery. |
+| OD-06 / recording | Android requires an explicit start and stops at 60 seconds. Both clients allow members to edit the prepared reply before sending. | Verify microphone access, playback, latency and draft recovery after interruptions on each platform. |
 | OD-07 / periods | Daily Digest with calendar/check/retry. Android question reminders at 20:00 KST. | Digest scheduling and owner-control retests, other Digest periods and sustained worker operation. |
 | OD-08 / feed | Latest 100 news posts in a vertical feed, cached Android restoration, pull refresh, oldest-first comments and idempotent voice draft sending. | News pagination, continuous sync and other uncertain-write idempotency. |
 | OD-09 / privacy | Reviewed text replies; raw recording/unconfirmed draft is not a public reply; evidence is room-filtered. | External-processing notice/consent and complete retention/deletion across local/server/providers/derived graph. |
@@ -1059,12 +1144,14 @@ This revision records implemented behavior without treating code integration as 
 | Daily questions (Story 9) | Curated daily rotation, four kinds/Other, read-before-answer, one editable answer, shared discussion/history and scoped local drafts. | Editorial ownership, target-user usability and day-change/concurrency validation; not AI proactive conversation. |
 | Web / maintenance | Shared-origin desktop client, safe image fetch, tab session and recoverable static maintenance notice. | Browser matrix, HTTPS hosting/process supervision and desktop NFR/UAT budgets. |
 | Android tab restoration | Back from Settings returns to the originating tab in the same account and room. | Selecting the current room again or recreating the room picker can return to News. |
-| Diagnostic reports | Android supports explicit reports with an optional screenshot. | Set operator access and retention and deletion rules for descriptions and attachments. |
+| Diagnostic reports | Both clients accept text reports. Android allows users to opt in to a screenshot. | Verify Android discoverability and define operator access, retention and deletion rules for reports and attachments. |
 | Iteration 4 UAT | Initial execution and fixes recorded in [Testing Documentation](Testing-Documentation#6-acceptance-testing). | Retest rejected and untested steps on the updated build. |
 
 See [Testing Documentation](Testing-Documentation) for measured results and target-user acceptance evidence.
 
 ## Appendix B Acceptance Test Data
+
+[Iteration 5 checks](#iteration-5-regression-checks) · [Final submission checks](#final-submission-regression-checks)
 
 Use one consistent family scenario across interface review, generated-output evaluation, and integration testing. The scenarios below cover the current product. For the acceptance criteria and results of earlier UAT runs, use the records linked in Section 5.
 
@@ -1102,7 +1189,7 @@ Annotate the facts and intent that must survive generation before running each c
 
 ### Iteration 5 regression checks
 
-These checks cover the current implementation and are separate from the frozen UAT cases.
+These checks supplement the original UAT cases. The expected outcomes below are criteria for retesting.
 
 | Scenario | Expected behavior |
 | --- | --- |
@@ -1111,9 +1198,39 @@ These checks cover the current implementation and are separate from the frozen U
 | Follow elderly Help and use the Day or Family Memories tab for the first time | Guidance points to the real controls. From Day or the story, step between dates. In the story, pick a past date in the calendar and stay in the story. |
 | Leave Android Settings after opening Day or Family Memories | Back restores the originating tab and its date or search state in the same account and room. Dismissing the Memories keyboard keeps the question. |
 | Reload the desktop web app, switch rooms, and log out | Only matching local drafts and recent history are restored. Logout clears the account's entries. Draft storage does not restore attached photos. |
-| Report a problem before sign-in or from Settings | Blank input is rejected, the default send omits a screenshot, and selecting the option includes the offered screenshot. Success is acknowledged. A failed send lets the user retry with the same description. |
+| Report a problem on Android before sign-in or from Settings | Reject blank input. Omit screenshots by default and attach a screenshot only when selected. Confirm success or retain the description for retry. |
+
+### Final submission regression checks
+
+Run these checks on the intended builds. Record the client, build, screen mode and observed result for each run.
+
+| Test input and action | Expected behavior |
+| --- | --- |
+| Open posts with 0, 1, 99 and 100 comments in standard mode on Android and web. Add a comment to the post with 99. | The badges show nothing, 1, 99 and 99+. After the save, the updated post shows 99+ and the open list shows 100. |
+| Compare the same relative’s comments in the feed, post detail and a daily question. Switch to elderly mode on Android. | The name and applicable relationship appear above each comment. Android enlarges the author label in elderly mode. |
+| Play a Digest with the listener’s own post, a relative with a known relationship and one without a specific label. Repeat from a second account. | Each paragraph identifies the author from the listener’s perspective. The events stay with the same author. The written labels remain visible. |
+| Correct a prepared voice reply and add an emoji in each web mode. Check the post before and after Send. | The draft stays private until confirmation. The published reply matches the reviewed text and emoji. |
+| Open a report before web sign-in and from a page error. Try spaces only, 1 character, 2,000 characters and an input above the limit. | Require nonblank input, allow both boundaries and prevent a description over 2,000 characters. A web report contains no screenshot. |
+| Simulate a network failure while sending a report, then retry. On web, reopen the form before an earlier response arrives. | Failure retains the description. A successful retry confirms receipt. A late response cannot close a newer web report. |
+| Open Android Settings in elderly mode, find the report action, then return to News. | Settings describes the larger controls. The user can locate the report action and find Listen and Comment on individual posts. |
+| Use separate account and room passwords. Join from a small phone, add a relative and cancel the addition. | The tester can distinguish the credentials and use View All and Cancel Add separately without an accidental selection. |
+| Publish around 21:00 and midnight KST. Compare the feed date, Day preview and completed Digest. | The feed date follows the Korean publication date. Check completed Digest membership against the room’s cutoff interval separately. |
 
 ## Appendix C Revision Sources and Traceability
+
+### Final submission
+
+Revision v1.8 uses [final-submission at ff6fea0](https://github.com/snuhcs-course/swpp-2026-project-team-12/commit/ff6fea02f78b5b52b42ed8c6eb252e3082d8bb51). [PR #100](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/100) merged Iteration 5 into main. [Later updates](https://github.com/snuhcs-course/swpp-2026-project-team-12/compare/01c82a14250c06583aaf77eec8305f3321e19006...ff6fea02f78b5b52b42ed8c6eb252e3082d8bb51) include refreshed APKs, documentation and test changes.
+
+| Requirement | Evidence at the final revision |
+| --- | --- |
+| Comment counts and author labels ([#98](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/98), [#99](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/99)) | [Android feed](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/ff6fea02f78b5b52b42ed8c6eb252e3082d8bb51/client/app/src/main/java/kr/talkdock/app/ui/FeedPostCard.kt) · [Android comment layout](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/ff6fea02f78b5b52b42ed8c6eb252e3082d8bb51/client/app/src/main/java/kr/talkdock/app/ui/Ui.kt) · [Web comments](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/ff6fea02f78b5b52b42ed8c6eb252e3082d8bb51/web/assets/comments.js) |
+| Spoken Digest and Android settings ([#98](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/98)) | [Author introductions](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/ff6fea02f78b5b52b42ed8c6eb252e3082d8bb51/backend/apps/digests/services.py#L26-L46) · [Android screen controls](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/ff6fea02f78b5b52b42ed8c6eb252e3082d8bb51/client/app/src/main/java/kr/talkdock/app/MainActivity.kt) |
+| Web voice review and reporting ([#99](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/99)) | [Draft review](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/ff6fea02f78b5b52b42ed8c6eb252e3082d8bb51/web/assets/app.js#L690-L702) · [Web report fields](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/ff6fea02f78b5b52b42ed8c6eb252e3082d8bb51/web/assets/bug-report.js) |
+| Problem reporting | [Android form](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/ff6fea02f78b5b52b42ed8c6eb252e3082d8bb51/client/app/src/main/java/kr/talkdock/app/ui/BugReportDialog.kt) · [Server validation](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/ff6fea02f78b5b52b42ed8c6eb252e3082d8bb51/backend/apps/reports/views.py) |
+| Stability and follow-up | [ANR session query](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/ff6fea02f78b5b52b42ed8c6eb252e3082d8bb51/deploy/telemetry/sql/anr.sql) · [Release evidence](Release-Readiness-Report#54-crashes-and-anrs) · [Outstanding checks](Release-Readiness-Report#7-beta-feedback-and-follow-up) |
+
+### Historical references
 
 Revision v1.5 was prepared on **2026-11-20** by comparing the local `iteration-3-demo` tip `7a8df58` with merged `iteration-4-demo` at `f7d6039d80d7fbf91e67f7ae3d1a737d3dc24c46`. Iteration 4 acceptance testing and retest items are recorded in [Testing Documentation](Testing-Documentation#6-acceptance-testing).
 
