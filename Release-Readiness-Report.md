@@ -251,7 +251,7 @@ A reported issue is not automatically a reproduced or resolved defect.
 |---|---|---|---|
 | Account/room setup | Confusion between account credentials and room invitation credentials | Guidance was provided; review labels and onboarding | Permanent UI resolution  |
 | Story attribution | Spoken stories did not consistently identify each contributor | Added plain-language author introductions to the spoken digest while preserving the displayed text. | **Implemented and merged in PR #98.** PR CI passed.  |
-| Story dates | A late post appeared in the following day’s story | Verify cutoff, timezone, labels, and content membership | Intended behavior versus defect |
+| Story dates | A late post appeared in the following day’s story | Verify cutoff, timezone, labels, and content membership | Intended behavior |
 | Comments | Day and Feed interactions differed | Introduced shared Android comment bubbles across post details, the feed comment sheet, the elder feed, and Today's Question. | **Implemented and merged in PR #98 and #99.** |
 | Problem reporting | Reporting function was difficult to find | Review entry-point visibility and help | **Web implementation merged in PR #99.** |
 | Feed navigation | Easier return-to-top/refresh requested | Review controls and prioritize any change | All configured CI jobs passed on the combined branch. |
@@ -268,12 +268,12 @@ Priorities below are proposed for team triage.
 
 | Priority | Item | Closure evidence |
 |---|---|---|
-| High | Story dates and content consistency | Cutoff/midnight tests; matching dates, photos, and stories |
+| High | Story dates and content consistency | Verify cutoff/midnight tests; matching dates, photos, and stories |
 | High | Speaker attribution | The implementation was merged in PR #98 and passed PR CI. |
 | High | Notification-registration errors | Root cause, deployed fix, registration/delivery retest |
 | High | Stability evidence | Verified calculations and source records |
-| Medium | Non-AI p95 latency above target | Endpoint breakdown, investigation, and repeat measurement |
-| Medium | Voice-reply completion | Record → transcribe → review/edit → send → saved comment |
+| Medium | Non-AI p95 latency above target | Produce an endpoint breakdown, investigation, and repeat measurement |
+| Medium | Voice-reply completion | Merged on PR #92. Deployed flow: Record → transcribe → review/edit → send → saved comment |
 | Medium | Tutorial interruptions | Explained interruption paths and representative-user retest |
 | Medium | Comment/setup/help consistency | Android comment presentation was standardized in PR #98 and #99.  |
 | Lower / enhancement | Counts, filtering, history navigation | Android comment counts were implemented in PR #98 and #99. |
@@ -288,7 +288,8 @@ For each resolved item, record the issue/PR, tested version, verification date, 
 |---|---|
 | Backend tests and migrations | **Passed in CI.** |
 | Android unit/UI tests, lint, and build | **Passed in CI.** The Android lint, unit-test, instrumentation-build, and APK-build job succeeded. The emulator job completed **174 tests** successfully.  |
-| Account creation and room joining | The Android emulator/integration CI job passed. **Manual verification of the deployed application: pending team confirmation.** |
+| Web module tests | The post-merge web module CI job passed **63 tests with zero failures**, including the shared comment-display and bug-report module checks. |
+| Account creation and room joining | The Android emulator/integration CI job passed. |
 | Posting and text comments | Direct beta telemetry recorded **25 successful post-save operations and 19 successful text-comment saves.** |
 | Voice editing and submission | **Implemented and merged on Android through PR #92 and on web through PR #99.** |
 | Story dates and spoken attribution | **Spoken author introductions were implemented and merged in PR #98.** |
@@ -302,9 +303,8 @@ For each resolved item, record the issue/PR, tested version, verification date, 
 
 The team has decided to proceed with the planned TalkDock release based on successful automated checks, observed operation of core workflows during the beta, and the available evaluation results.
 
-The reviewed `iteration-5-demo` snapshot passed all four configured CI jobs. Beta telemetry demonstrated successful posting, text commenting, family-memory search, and Post QA response delivery. The observed Post QA sample also exceeded the planned proportion of responses delivered within three seconds.
+The reviewed iteration-5-demo snapshot, including merged PRs #98 and #99, passed all four configured CI jobs at commit 7272be2814fb4daab9171b7dee695aea870fab24. The post-merge run included 63 passing web module tests and 174 passing Android instrumented tests. Beta telemetry demonstrated successful posting, text commenting, family-memory search, and Post QA response delivery. The observed Post QA sample also exceeded the planned proportion of responses delivered within three seconds. These automated and beta results do not independently confirm production deployment of the merged changes.
 
-This decision acknowledges the following limitations and remaining risks.
 
 ### Limitations and Accepted Risks
 
@@ -318,7 +318,7 @@ This decision acknowledges the following limitations and remaining risks.
 
 ### Follow-up Priorities
 
-Following release, the team will prioritize verification of stability measurements, investigation of notification errors and slower API requests, production verification of the Android and web changes merged through PRs #98 and #99, and completion of AI-evaluation evidence. Member-based filtering and previous-question navigation remain separate enhancement decisions.
+Following release, the team will prioritize verification of stability measurements, investigation of notification-registration errors and slower API requests, confirmation of production deployment, and smoke testing of the Android and web changes merged through PRs #98 and #99. Production checks should cover edited voice-reply submission, comment presentation and count updates, spoken contributor attribution, and web problem-report submission. Story date/cutoff behavior and the remaining AI-evaluation evidence also require verification. Member-based filtering and previous-question navigation remain separate enhancement decisions.
 
 ## 11. Outstanding Evidence
 
