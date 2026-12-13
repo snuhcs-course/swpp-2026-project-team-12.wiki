@@ -2,6 +2,10 @@
 
 ## 1. Executive Summary
 
+<details>
+<summary>View details</summary>
+
+
 TalkDock's beta test ran from December 7 through December 11, 2026, KST, using TalkDock Android v0.1.3, versionCode 4, package swpp.talkdock, as identified from telemetry. Three course-assigned students participated, each using a separate family room with team members contributing posts or replies. The telemetry scope included six app instances, which must not be interpreted as six external testers.
 
 Directly inspected telemetry recorded 25 successful post-save operations, 19 successful text-comment saves, 16 displayed family-memory search results, and four displayed Post QA responses. Fourteen of 16 memory searches and three of four Post QA operations reached their response stage within three seconds.
@@ -10,7 +14,7 @@ The preceding alpha test, conducted on November 30 with three external testers u
 
 The documented offline AI evaluation met 16 of 17 predefined thresholds across Post QA, Post Summary, voice-comment correction, and Daily Digest. Post QA scored 84% on avoiding stale or unsupported claims, below the 85% target. These controlled evaluations are separate from beta response-delivery measurements.
 
-The final poster additionally reports a 0% session-based ANR rate, 100% crash-free users, 70% elder-mode listen-and-reply completion, and a 65% reply-within-24-hours rate. Their underlying calculations remain pending verification. The reported non-AI API p95 latency of 1,105 ms exceeds the poster-stated 500 ms target.
+The final poster additionally reports a 0% session-based ANR rate, 100% crash-free users, 70% elder-mode listen-and-reply completion, and a 65% reply-within-24-hours rate. Their underlying calculations remain pending verification. The reported non-AI API p95 latency of 1,105 ms exceeds the poster-stated 500 ms target. Tutorial completion was 1/3 starting app instances (33.3%), below the 60% target.
 
 Beta feedback identified concerns involving onboarding, spoken contributor attribution, Feed date grouping, reporting discoverability, comment consistency, and navigation. PRs #98 and #99 implement several follow-ups, but deployment and distributed-client verification remain separate from merge status.
 
@@ -19,7 +23,14 @@ Release decision: Go. The team accepts the documented limitations and will prior
 Sources: [Alpha testing](https://github.com/snuhcs-course/swpp-2026-project-team-12/wiki/Testing-Documentation#7-alpha-testing), [Beta testing](https://github.com/snuhcs-course/swpp-2026-project-team-12/wiki/Testing-Documentation#8-beta-testing), and [AI module testing](https://github.com/snuhcs-course/swpp-2026-project-team-12/wiki/Testing-Documentation#4-ai-module-testing).
 
 
+
+</details>
+
 ## 2. Evaluated Build and Beta Execution
+
+<details>
+<summary>View details</summary>
+
 
 | Item | Confirmed information |
 |---|---|
@@ -35,7 +46,7 @@ Sources: [Alpha testing](https://github.com/snuhcs-course/swpp-2026-project-team
 
 The analyzed version was identified from telemetry.
 
-The earlier beta plan listed v0.1.2, versionCode 3, and included real-family recruitment. The confirmed execution described here involved three assigned students, while the main analyzed telemetry came from v0.1.3, versionCode 4. [[Original beta plan](https://github.com/snuhcs-course/swpp-2026-project-team-12/wiki/Testing-Documentation#8-beta-testing-plan)]
+The earlier beta plan listed v0.1.2, versionCode 3, and included real-family recruitment. The confirmed execution described here involved three assigned students, while the main analyzed telemetry came from v0.1.3, versionCode 4. [Beta testing record](https://github.com/snuhcs-course/swpp-2026-project-team-12/wiki/Testing-Documentation#8-beta-testing)
 
 ### Scope limitations
 
@@ -46,7 +57,14 @@ The directly inspected telemetry contained **six pseudonymous app instances**. A
 Unless otherwise stated, directly inspected aggregates describe this application scope rather than an isolated three-tester cohort.
 
 
+
+</details>
+
 ## 3. Evidence Sources and Analysis Method
+
+<details>
+<summary>View details</summary>
+
 
 ### Evidence labels
 
@@ -74,7 +92,14 @@ Opening a feature does not necessarily indicate an intention to submit content o
 
 The telemetry review used aggregate metadata. Post text, comments, questions, transcripts, photos, and audio were not retrieved.
 
+
+</details>
+
 ## 4. Feature Usage and Interaction
+
+<details>
+<summary>View details</summary>
+
 
 ### 4.1 Directly inspected feature outcomes
 
@@ -99,7 +124,7 @@ These are operation counts, not unique users or database-verified unique posts. 
 | Feature usage by mode | **72 elder / 273 standard** | Team-reported; counting unit and scope pending verification.  |
 | Elder-mode listen and reply | **70%**, against a ≥60% target | Nominally above target; denominator, task definition, and observation window |
 | Posts replied to within 24 hours | **65%**, against a ≥60% target | Nominally above target; post counts, room selection, and calculation |
-| Voice drafts sent unedited | **No saved voice drafts** | No acceptance percentage can be calculated |
+| Voice drafts sent unedited | **One draft generated; no successful send recorded** | No acceptance percentage can be calculated |
 
 The mode-usage counts require reconciliation with the direct telemetry extraction before the two sources are combined.
 
@@ -109,7 +134,7 @@ The 65% reply result may include replies contributed by team members. It should 
 
 ### 4.3 Tutorial observations
 
-Three app instances started the tutorial, and one recorded a successful completion.
+Three app instances started the tutorial, and one recorded a successful completion: **1/3, or 33.3%, below the predefined 60% target**. The tutorial-completion target was therefore **not met**. These are app instances, not a verified count of unique external testers.
 
 Across 13 tutorial operations:
 
@@ -121,7 +146,16 @@ Across 13 tutorial operations:
 | Start without an observed closing result | 1 |
 
 
+The two completed operations came from one app instance; operation-level completions and app-instance completion are different counting units. The available events do not establish why each interruption occurred.
+
+
+</details>
+
 ## 5. Responsiveness and Reliability
+
+<details>
+<summary>View details</summary>
+
 
 ### 5.1 Feature response latency
 
@@ -198,7 +232,14 @@ These observations do not independently establish zero crashes or zero ANRs.
 
 The poster’s **session-based ANR rate** must also be distinguished from the previously planned **user-perceived ANR rate**. A session-based result cannot be substituted without documenting the definition.
 
+
+</details>
+
 ## 6. AI Quality Assessment
+
+<details>
+<summary>View details</summary>
+
 
 ### 6.1 Beta evidence
 
@@ -214,7 +255,7 @@ Technical response delivery was observed for family-memory search and Post QA, b
 
 ### 6.2 Poster-reported offline evaluation
 
-The poster provides additional controlled evaluation results. These are supporting offline results, not beta accuracy measurements.
+The poster provides additional controlled evaluation results. These are supporting offline results, not beta accuracy measurements. **Poster values are rounded**: the Post Summary, voice-reply cleanup, and Daily Digest results correspond to 81.25%, 91.8%, and 85.7% in Section 6.3.
 
 | Capability | Poster-listed score | Sample size | Comparison |
 |---|---:|---:|---|
@@ -271,7 +312,14 @@ The Testing Documentation records the evaluation inputs, run dates, source revis
 Sources: [AI evaluation results and settings](https://github.com/snuhcs-course/swpp-2026-project-team-12/wiki/Testing-Documentation#4-ai-module-testing), [Predefined thresholds](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/cd9ee31/testbed/datasets/family-week-100-five-members/thresholds.json), and [Judge implementation](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/b077df3/testbed/feature_eval/judge.py).
 
 
+
+</details>
+
 ## 7. Alpha and Beta Feedback and Follow-up
+
+<details>
+<summary>View details</summary>
+
 
 ### 7.1 Alpha Results and Follow-up
 
@@ -282,12 +330,12 @@ The recorded outcomes were 12 successful attempts out of 15 (80%). All three tes
 Alpha finding | Follow-up | Status and evidence
 -- | -- | --
 Family-memory search failed for all three testers | Updated server environment credentials after the Neo4j password changed | The Testing Documentation records restoration before beta through a configuration change, without a code PR. Beta telemetry later recorded 16 result displays; this does not retroactively change the alpha failures or establish answer correctness.
-Recognized voice replies could not be corrected conveniently | Added editable final drafts, emoji support, edited-text submission, and preservation of edits on retry | Implemented in PR #92. Short-utterance failures that prevent draft creation remain a separate, partially mitigated issue.
-Saved comments and daily answers lacked clear confirmation | Added server-confirmed comment feedback and closed the daily-answer editor after successful saving | Implemented in PR #92 and PR #93. Failed saves retain the draft.
-Elderly Day navigation, photo placement, and read/listen controls were inconsistent | Added shared day-step navigation, photos above actions, and aligned action sizing and spacing | Implemented through PR #94 and PR #97. The later beta Feed date-grouping report remains a separate open verification item.
-Returning from Settings lost the originating tab; Memories lacked an explicit keyboard-dismiss action | Restored the originating tab and associated state; added keyboard dismissal without clearing input | Implemented in PR #95.
-Further testing needed an in-app reporting path | Added explicit reports with optional screenshots and limited diagnostic context | Implemented in PR #96. Backend migration and distributed-build accessibility require separate verification.
-Summaries were too long and speech playback felt too fast | Retained for prompt and playback usability work | Open in the reviewed alpha follow-up record. TTS consistency changes in PR #98 do not establish a slower playback rate.
+Recognized voice replies could not be corrected conveniently | Added editable final drafts, emoji support, edited-text submission, and preservation of edits on retry | Implemented in [PR #92](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/92). Short-utterance failures that prevent draft creation remain a separate, partially mitigated issue.
+Saved comments and daily answers lacked clear confirmation | Added server-confirmed comment feedback and closed the daily-answer editor after successful saving | Implemented in [PR #92](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/92) and [PR #93](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/93). Failed saves retain the draft.
+Elderly Day navigation, photo placement, and read/listen controls were inconsistent | Added shared day-step navigation, photos above actions, and aligned action sizing and spacing | Implemented through [PR #94](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/94) and [PR #97](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/97). The later beta Feed date-grouping report remains a separate open verification item.
+Returning from Settings lost the originating tab; Memories lacked an explicit keyboard-dismiss action | Restored the originating tab and associated state; added keyboard dismissal without clearing input | Implemented in [PR #95](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/95).
+Further testing needed an in-app reporting path | Added explicit reports with optional screenshots and limited diagnostic context | Implemented in [PR #96](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/96). Backend migration and distributed-build accessibility require separate verification.
+Summaries were too long and speech playback felt too fast | Retained for prompt and playback usability work | Open in the reviewed alpha follow-up record. TTS consistency changes in [PR #98](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/98) do not establish a slower playback rate.
 Direct keyword search and a chronological photo album were requested | Retained as enhancements | Deferred for prioritization; distinct from restoring the existing memory-search task.
 
 The documented code follow-ups were merged between December 1 and 3, before beta testing began on December 7. The Testing Documentation links them to automated regression checks and passing CI. These implementation records do not constitute a new full alpha test with the original participants.
@@ -301,11 +349,11 @@ The following beta table follows the findings and priorities recorded in [Beta f
 
 Priority | Area | Reported experience | Follow-up and current status
 -- | -- | -- | --
-P1 | Spoken author attribution | Testers could not consistently identify whose update was being read. | PR #98 adds author introductions to spoken Daily Digests while preserving the displayed text. It also adds TTS consistency settings. Implementation merged; deployment and listening verification remain pending.
+P1 | Spoken author attribution | Testers could not consistently identify whose update was being read. | [PR #98](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/98) adds author introductions to spoken Daily Digests while preserving the displayed text. It also adds TTS consistency settings. Implementation merged; deployment and listening verification remain pending.
 P1 | Account and family-room setup | Testers confused account credentials with the invitation code and room password, or needed clarification on field order. | The team provided guidance in Slack, and a follow-up confirmed that a tester joined successfully. Clearer onboarding and separate labels remain follow-up items; a permanent UI resolution has not been established.
-P1 | Problem-reporting discoverability | A tester could not find “Report a Problem” in Settings. | Verify visibility and accessibility in the distributed ONE Store Android build. PR #99 adds web problem reporting, but this does not establish resolution of the reported Android discoverability issue.
+P1 | Problem-reporting discoverability | A tester could not find “Report a Problem” in Settings. | Verify visibility and accessibility in the distributed ONE Store Android build. [PR #99](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/99) adds web problem reporting, but this does not establish resolution of the reported Android discoverability issue.
 P2 | Feed date grouping | A December 7 post appeared under December 8 in the feed. The tester asked whether posts after 9 p.m. belong to the following day. | Pending verification. Reproduce the example and check timestamps, timezone conversion, displayed dates, and the intended grouping rule. The feedback does not establish that this is intended behavior or a Daily Digest defect.
-P2 | Comment counts and interface consistency | Comment counts were missing from the feed, and comment interfaces differed between the Day and Feed tabs. | PR #98 standardizes Android comment presentation and adds standard-feed comment counts. PR #99 aligns web comment presentation and counts. Implementation merged; cross-tab checks in the distributed clients remain pending.
+P2 | Comment counts and interface consistency | Comment counts were missing from the feed, and comment interfaces differed between the Day and Feed tabs. | [PR #98](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/98) standardizes Android comment presentation and adds standard-feed comment counts. [PR #99](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/99) aligns web comment presentation and counts. Implementation merged; cross-tab checks in the distributed clients remain pending.
 P2 | Family-tree controls | Controls below the tree were crowded. | Add spacing around “View All” and “Cancel Add,” then verify layout and touch targets. Resolution has not been established.
 P3 | Feed return-to-top | Tapping the active Feed tab could provide an easier way to return to the top. | Consider scrolling to the top when the active tab is tapped, with refresh as a separate behavior decision. Enhancement pending prioritization.
 P3 | Browsing by family member | A tester requested easier access to an individual member’s updates. | Consider opening a member’s profile or posts from Settings → Our Family. Separate enhancement; implemented comment counts do not resolve this request.
@@ -314,15 +362,22 @@ P3 | Previous daily questions | Past questions were difficult to browse. | Consi
 The beta feedback page explicitly leaves the Android problem-reporting menu and feed date behavior awaiting app-level verification. These remain open until checked in an identified distributed build.
 
 
+
+</details>
+
 ## 8. Prioritized Remediation Plan
 
-Beta-feedback priorities follow `docs/beta_result.txt`. Additional operational and measurement follow-ups come from the telemetry and evaluation evidence discussed earlier in this report.
+<details>
+<summary>View details</summary>
+
+
+Beta-feedback priorities follow [Beta feedback record](https://github.com/snuhcs-course/swpp-2026-project-team-12/wiki/Testing-Documentation#feedback-and-fixes). Additional operational and measurement follow-ups come from the telemetry and evaluation evidence discussed earlier in this report.
 
 Priority / source | Item | Remaining work and closure evidence
 -- | -- | --
-P1 — Beta feedback | Spoken author attribution | Verify deployment of PR #98 and listen to a multi-author Digest. Confirm that each contributor is identifiable and that the selected reading voice behaves consistently. |
+P1 — Beta feedback | Spoken author attribution | Verify deployment of [PR #98](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/98) and listen to a multi-author Digest. Confirm that each contributor is identifiable and that the selected reading voice behaves consistently. |
 P1 — Beta feedback | Account and room setup | Clearly distinguish account creation, sign-in, invitation code, and room password. Recheck onboarding without supplementary team instructions. |
-P1 — Beta feedback | Problem-reporting discoverability | Confirm that “Report a Problem” is visible and usable in the distributed ONE Store Android build. Verify the web reporting flow from PR #99 separately. |
+P1 — Beta feedback | Problem-reporting discoverability | Confirm that “Report a Problem” is visible and usable in the distributed ONE Store Android build. Verify the web reporting flow from [PR #99](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/99) separately. |
 P2 — Beta feedback | Feed date grouping | Reproduce the December 7/8 example and document whether the behavior is a defect or an intended grouping rule. Verify timestamps, timezone conversion, and displayed labels. |
 P2 — Beta feedback | Comment counts and presentation | Verify the merged Android and web changes across the Feed, Day, and post-detail entry points, including count updates after a comment is saved. |
 P2 — Beta feedback | Family-tree spacing | Adjust spacing where necessary and verify that the tree and its controls remain readable and easy to tap.
@@ -339,7 +394,14 @@ Lower / enhancement - Alpha follow-up | Keyword search and chronological photo b
 
 For each closed item, record the relevant issue or PR, tested build, verification date, procedure, and outcome. Passing CI supports regression confidence but does not replace verification of a reported usability issue in the distributed application.
 
+
+</details>
+
 ## 9. Final Verification and Deployment
+
+<details>
+<summary>View details</summary>
+
 
 
 | Area | Status |
@@ -349,26 +411,26 @@ For each closed item, record the relevant issue or PR, tested build, verificatio
 | Web module tests | The post-merge web module CI job passed **63 tests with zero failures**, including the shared comment-display and bug-report module checks. |
 | Account creation and room joining | The Android emulator/integration CI job passed. |
 | Posting and text comments | Direct beta telemetry recorded **25 successful post-save operations and 19 successful text-comment saves.** |
-| Voice editing and submission | Implemented and merged on Android through PR #92 and on web through PR #99. |
-| Spoken Digest attribution | Author introductions were implemented and merged in PR #98. Verification in the distributed application remains pending. |
-| Feed date grouping | `docs/beta_result.txt` records a December 7 post appearing under December 8. Reproduction and confirmation of the intended grouping rule remain pending. |
-| Memory search/Post QA quality | Direct beta telemetry confirmed displayed responses. |
-| Notification registration/delivery | **Automated checks passed.** |
-| Deployment of beta fixes | **PR #98 and #99 are merged with pre-merge CI passing.** |
-| Problem-reporting accessibility | Web reporting was implemented and merged in PR #99. Visibility and accessibility of the Android reporting menu in the distributed ONE Store build remain pending verification. |
+| Voice editing and submission | Implemented and merged on Android through [PR #92](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/92) and on web through [PR #99](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/99). |
+| Spoken Digest attribution | Author introductions were implemented and merged in [PR #98](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/98). Verification in the distributed application remains pending. |
+| Feed date grouping | [Beta feedback record](https://github.com/snuhcs-course/swpp-2026-project-team-12/wiki/Testing-Documentation#feedback-and-fixes) records a December 7 post appearing under December 8. Reproduction and confirmation of the intended grouping rule remain pending. |
+| Memory search/Post QA delivery and quality | Beta telemetry confirmed 16 memory-search result displays and four Post QA response displays. Live answer correctness was not assessed by this telemetry review. Offline quality evidence is reported separately in Section 6. |
+| Notification registration/delivery | Automated checks passed. The cause of the two beta notification-registration HTTP 500 responses and live registration/delivery verification remain open. |
+| Deployment of beta fixes | **Source integration confirmed:** [PR #98](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/98) and [PR #99](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/99) are merged, and the combined post-merge CI run passed. **Production deployment and distributed-client smoke testing remain pending verification.** |
+| Problem-reporting accessibility | Web reporting was implemented and merged in [PR #99](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/99). Visibility and accessibility of the Android reporting menu in the distributed ONE Store build remain pending verification. |
 
 ### 9.1 Linked Implementation and Verification Evidence
 
 Change | Pull request | Verification evidence and boundary
 -- | -- | --
-Editable Android voice replies and comment confirmation | PR #92 | Documented tests include test_voice_replies.py, ElderInlineReplyTest, UatPostInteractionsTest, and DailyQuestionTest.
-Saved daily-answer confirmation | PR #93 | Documented verification includes DailyQuestionTest.
-Day layout and navigation | PR #94 | Documented verification includes DigestPostListTest and ScreenModesTest.
-Tab restoration and keyboard dismissal | PR #95 | Documented verification includes TabNavigationTest and MemoryKeyboardTest.
-Android diagnostic reporting | PR #96 | Documented verification includes test_bug_reports.py and BugReportTest. Production migration and reporting-menu visibility remain separate checks.
-Supporting UI and error-message improvements | PR #97 | The alpha follow-up record includes ApiFailureMessagesTest and developer-reported physical-device checks.
-Spoken Digest attribution, Android comments, and counts | PR #98 | Included in the combined post-merge CI baseline. Distributed-client listening and cross-tab checks remain open.
-Web comments, editable final voice replies, and reporting | PR #99 | The combined post-merge run passed all four configured jobs, including 63 web module tests and 174 Android instrumented tests.
+Editable Android voice replies and comment confirmation | [PR #92](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/92) | Documented tests include test_voice_replies.py, ElderInlineReplyTest, UatPostInteractionsTest, and DailyQuestionTest.
+Saved daily-answer confirmation | [PR #93](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/93) | Documented verification includes DailyQuestionTest.
+Day layout and navigation | [PR #94](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/94) | Documented verification includes DigestPostListTest and ScreenModesTest.
+Tab restoration and keyboard dismissal | [PR #95](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/95) | Documented verification includes TabNavigationTest and MemoryKeyboardTest.
+Android diagnostic reporting | [PR #96](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/96) | Documented verification includes test_bug_reports.py and BugReportTest. Production migration and reporting-menu visibility remain separate checks.
+Supporting UI and error-message improvements | [PR #97](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/97) | The alpha follow-up record includes ApiFailureMessagesTest and developer-reported physical-device checks.
+Spoken Digest attribution, Android comments, and counts | [PR #98](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/98) | Included in the combined post-merge CI baseline. Distributed-client listening and cross-tab checks remain open.
+Web comments, editable final voice replies, and reporting | [PR #99](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/99) | The combined post-merge run passed all four configured jobs, including 63 web module tests and 174 Android instrumented tests.
 
 Test reports: [Automated testing](https://github.com/snuhcs-course/swpp-2026-project-team-12/wiki/Testing-Documentation#2-unit-testing--integration-testing), [Alpha follow-up](https://github.com/snuhcs-course/swpp-2026-project-team-12/wiki/Testing-Documentation#changes-made-after-alpha-testing-and-before-the-beta-release), and [Beta results](https://github.com/snuhcs-course/swpp-2026-project-team-12/wiki/Testing-Documentation#8-beta-testing).
 
@@ -376,7 +438,14 @@ Combined verification: [Post-merge CI run](https://github.com/snuhcs-course/swpp
 
 These links provide implementation and regression evidence. They do not establish deployment of the same revision or closure of every reported usability issue. Dedicated issue records are not asserted where only a feedback record or PR has been verified.
 
+
+</details>
+
 ## 10. Release Readiness Recommendation
+
+<details>
+<summary>View details</summary>
+
 
 **Release decision: Go**
 
@@ -393,7 +462,9 @@ The reviewed iteration-5-demo snapshot, including merged PRs #98 and #99, passed
 - **AI quality**: The documented offline evaluation met 16 of 17 predefined thresholds. Post QA's avoidance of stale or unsupported claims scored 84% against an 85% target and remains an accepted quality gap. The evaluation uses synthetic records and automated judging; the extent of human output verification remains pending. Successful beta response delivery does not establish factual accuracy in live use.
 - **Performance:** The reported non-AI API p95 of 1,105 ms exceeds the poster-stated 500 ms target.
 - **Operational verification:** Resolution of the observed notification-registration errors, production migration status, and recovery execution require confirmation.
-- **Fix deployment:** PR #98 and #99 have been merged with pre-merge CI checks passing. 
+- **Fix deployment:** [PR #98](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/98) and [PR #99](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/99) are merged and the combined post-merge CI run passed. Production deployment of the reviewed revision and distributed-client smoke testing remain pending verification. 
+
+- **Tutorial completion:** Only 1/3 tutorial-starting app instances completed the tutorial (33.3%), below the 60% target. Interruption causes and usability with intended users remain unverified.
 
 ### Follow-up Priorities
 
@@ -417,7 +488,14 @@ Security assurance | Functional and regression evidence is available through the
 
 **Release implication**: The team's Go decision accepts these documented residual risks and evidence limitations. It must not be interpreted as confirmation that privacy obligations, production access controls, or security validation are complete. Verified exposure of private family content or unauthorized cross-room access would require immediate investigation and reconsideration of the release decision.
 
+
+</details>
+
 ## 11. Outstanding Evidence
+
+<details>
+<summary>View details</summary>
+
 
 | Item | Required clarification |
 |---|---|
@@ -428,7 +506,10 @@ Security assurance | Functional and regression evidence is available through the
 | Elder-mode completion 70% | Numerator/denominator, task definition, time window |
 | Reply-within-24-hours 65% | Post counts, rooms, timestamps, team-reply inclusion |
 | Offline AI scores | Dataset references, source revisions, model settings, judging procedures, and threshold comparisons are documented in Testing Documentation. Preserve the underlying run records and confirm the extent of human output review. Re-evaluate the Post QA metric that scored 84% against the 85% target after any corrective change. |
-| Beta AI quality and ratings | Output assessment and survey results, if collected |
-| Fixes and final release checks | **PR #98 and #99 merges are confirmed.** |
+| Beta AI quality and ratings | No beta AI ratings were collected. Live answer correctness is not established by response-delivery telemetry. The extent of human review of offline AI outputs remains a separate verification item. |
+| Fixes and final release checks | [PR #98](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/98) and [PR #99](https://github.com/snuhcs-course/swpp-2026-project-team-12/pull/99) merges and the combined post-merge CI result are confirmed. Deployment of that revision and distributed-client smoke testing remain pending verification. |
 | Beta feedback closure | Verify the Android reporting-menu visibility and Feed date-grouping behavior left open in the beta feedback record. Record distributed-client checks for merged fixes and distinguish unresolved enhancements from completed changes. |
+
+
+</details>
 
