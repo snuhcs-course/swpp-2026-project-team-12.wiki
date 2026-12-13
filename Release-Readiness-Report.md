@@ -261,7 +261,7 @@ P3 | Previous daily questions | Past questions were difficult to browse. | Consi
 The beta feedback page explicitly leaves the Android problem-reporting menu and feed date behavior awaiting app-level verification. These remain open until checked in an identified distributed build.
 
 
-##8. Prioritized Remediation Plan
+## 8. Prioritized Remediation Plan
 
 Beta-feedback priorities follow `docs/beta_result.txt`. Additional operational and measurement follow-ups come from the telemetry and evaluation evidence discussed earlier in this report.
 
