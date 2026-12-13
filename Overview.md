@@ -1,8 +1,18 @@
 # Overview
 
-## Talk Dock (토닥)
+## TalkDock (토닥)
 
-Talk Dock is a Korean family communication service for relatives living apart. Members share text/photos, listen to explanations, review voice input before posting or commenting, ask about family memories and catch up through Daily Digests. Android and desktop web share accounts and offer standard and elderly screen modes with guided help. Android also supports family activity notifications and reminders for unanswered daily questions.
+TalkDock helps families share everyday moments across generations. Its dedicated elderly mode makes it easier for older adults who prefer listening and speaking to follow family updates and join the conversation.
+
+Family members can share text and photos, listen to AI explanations that take family relationships into account, and reply by voice or text. They can answer a daily family question or ask about a family memory and open the original posts that support the answer.
+
+## Project Poster
+
+<p align="center">
+  <a href="./images/talkdock-poster.png" title="Open the full-size poster">
+    <img src="./images/talkdock-poster.png" width="680" alt="TalkDock project poster with app screenshots, family memory search, system architecture, and testing results">
+  </a>
+</p>
 
 ## Documents
 
@@ -21,15 +31,32 @@ Talk Dock is a Korean family communication service for relatives living apart. M
 
 | Version | Date | Username | Key Changes |
 | --- | --- | --- | --- |
-| 1.0 | 2026-09-30 | DaehyeopKim | Initial Draft |
-| 1.1 | 2026-10-09 | JeongahHong | Finalized the final proposal |
-| 1.2 | 2026-11-06 | DaehyeopKim | Updated Design Documentation for Iteration 3 at `ed296d4`: multi-room trees, Android/web, questions/memories, AI workers, media, Digests, speech and deployment. |
-| 1.3 | 2026-11-06 | DaehyeopKim | Expanded Overview with Iteration 3 features, document roles, user flow, source/setup references and current boundaries. |
-| 1.4 | 2026-11-06 | DaehyeopKim | Updated Requirements and Specifications to v1.4: reconciled Stories 1-6, added post QA/memory/daily-question Stories 7-9, revised wireframes, acceptance inputs, NFR gaps and current-source traceability. |
-| 1.5 | 2026-11-06 | DaehyeopKim | Added Iteration 3 Prompt Log entries for TTS, UI, feature evaluation, retrieval diagnosis, and team-supplied prompts, preserving original inputs and KST timestamps. |
-| 1.6 | 2026-11-06 | DaehyeopKim | Added the Iteration 3 AI Collaboration Report covering team contributions, successes, errors, prompt revisions, manual decisions, and Iteration 4 takeaways. |
-| 1.7 | 2026-11-06 | DaehyeopKim | Expanded Testing Documentation with Iteration 3 AI evaluation plans, thresholds, results, failure analysis, and the Post QA evidence-selection comparison. |
-| 1.8 | 2026-11-06 | DaehyeopKim | Updated Unit and Integration Testing against `ed296d4`: backend/web suites, Android tests, CI commands, and current versus historical verification evidence. |
-| 1.9 | 2026-11-06 | DaehyeopKim | Updated backend/web verification at `ed296d4`: 228 passed, 4 expected live-test skips, 94.52% line coverage, and 88.83% branch coverage. |
-| 1.10 | 2026-11-06 | DaehyeopKim | Added Family History Search evaluation to Testing Documentation: Full History versus Graphiti at 100/200/300 records, 540 scored cases, token/latency comparisons, and failure analysis. |
-| 1.11 | 2026-11-20 | DaehyeopKim | Updated the Overview, Design Documentation and Requirements and Specifications for Iteration 4 at `f7d6039`, including screen modes, guided help, Android notifications, voice post composition and UAT follow-up changes. |
+| 1.0 | 2026-09-30 | DaehyeopKim | Created the wiki and Overview, added the initial design and meeting notes, and created pages for the proposal, requirements, testing and AI collaboration. |
+| 1.1 | 2026-10-06 to 2026-10-09 | DaehyeopKim, Jeongahhh | Recorded the wireframe and Android prototype reviews. Published the project proposal and updated the Overview. |
+| 1.2 | 2026-10-09 | junhaham | Published the Iteration 1 requirements and design for family onboarding, photo posts, spoken explanations, voice replies and Daily Digests. Added color wireframes and measurable non-functional targets. |
+| 1.3 | 2026-10-09 to 2026-10-10 | junhaham | Published the Iteration 1 AI Collaboration Report and consolidated the prompt logs into a single page organized by contributor. |
+| 2.0 | 2026-10-22 | Jeongahhh | Updated the requirements, acceptance criteria and wireframes for personal accounts, profile changes, text-only and multi-photo posts, ordered photo selection and clearer posting feedback. |
+| 2.1 | 2026-10-22 | Jeongahhh | Updated the design for family membership consistency, media loading and feed refresh. Documented post summaries and follow-up questions, family-scoped Graphiti retrieval, and the revised API and data models. |
+| 2.2 | 2026-10-22 to 2026-10-23 | Jeongahhh, Jangha-Lee | Added the Iteration 2 AI collaboration account and recorded prompts used for the design, implementation and evaluation work. |
+| 2.3 | 2026-10-23 | Jeongahhh, Jangha-Lee | Published Testing Documentation and revised the test plans and results, including the MemoryQA evaluation. |
+| 2.4 | 2026-10-22 to 2026-10-28 | DaehyeopKim | Updated the Iteration 2 meeting logs with planning, retrieval evaluation, the iteration review and decisions on the assistant UI and daily questions. |
+| 3.0 | 2026-11-06 | DaehyeopKim | Updated the design for multiple family rooms, versioned family trees, Android and desktop web, Post QA, daily questions, AI workers, speech and deployment. |
+| 3.1 | 2026-11-06 | DaehyeopKim | Refreshed the Overview and revised the requirements and wireframes. Updated user stories 1–6 and added stories 7–9 for post questions, cited family memories and daily questions. |
+| 3.2 | 2026-11-06 | Jeongahhh | Added the heuristic evaluation method, findings and follow-up actions to Testing Documentation. |
+| 3.3 | 2026-11-06 | DaehyeopKim | Added Iteration 3 meeting notes, development prompts and the AI Collaboration Report, including prompt revisions and team decisions. |
+| 3.4 | 2026-11-06 | DaehyeopKim | Documented AI module evaluation thresholds, results and failure analysis, including the Post QA evidence-selection comparison. |
+| 3.5 | 2026-11-06 | DaehyeopKim | Updated Android, backend and web test coverage and CI instructions. Recorded 228 passing backend/web tests, four expected skips, 94.52% line coverage and 88.83% branch coverage. |
+| 3.6 | 2026-11-06 | DaehyeopKim | Added the 540-case Full History versus Graphiti evaluation at 100, 200 and 300 records, with token, latency and failure comparisons. |
+| 4.0 | 2026-11-20 | DaehyeopKim | Updated the Overview, design and requirements for standard and elderly screen modes, guided help, reviewed voice captions, additional photo attachments and Android notifications. |
+| 4.1 | 2026-11-20 | junhaham | Added the first acceptance testing results, deviations from the criteria and follow-up actions for the issues reported during UAT. |
+| 4.2 | 2026-11-20 | DaehyeopKim | Updated automated regression coverage, CI and verification for Iteration 4. Recorded meeting decisions on elderly mode, notification behavior, UAT and alpha preparation. |
+| 4.3 | 2026-11-20 | DaehyeopKim | Added the Iteration 4 AI Collaboration Report and prompt entries for the implementation, testing and follow-up work. |
+| 4.4 | 2026-11-24 | Jangha-Lee | Refined the UAT scenarios and recorded results from the second cycle. Traced findings to changes in posting, draft recovery, navigation and guided help. |
+| 5.0 | 2026-11-25 | Jangha-Lee | Re-ran the AI module evaluation after changes to Post QA evidence selection and Digest naming. Documented majority-vote judging, earlier-thread context and remaining failures. |
+| 5.1 | 2026-11-29 | Jangha-Lee | Added the beta testing plan with participant recruitment, telemetry, AI quality checks, feedback collection and fix verification. |
+| 5.2 | 2026-12-03 | Jeongahhh | Published alpha testing results, including scenario completion, usability scores, participant feedback and links to implementation follow-ups. |
+| 5.3 | 2026-12-04 | Jeongahhh | Updated the design for bounded Post QA evidence selection, automatic worker supervision, telemetry, diagnostic reporting and standby snapshot replication. |
+| 5.4 | 2026-12-04 | junhaham | Updated user stories and acceptance criteria after UAT and alpha testing. Covered accessible navigation, editable Android voice replies, save feedback, in-app problem reporting and the beta ANR target. |
+| 5.5 | 2026-12-04 | Jangha-Lee | Added the Iteration 5 AI Collaboration Report and prompt entries, including prompt revisions, manual fixes and remaining limitations. |
+| 5.6 | 2026-12-04 | DaehyeopKim | Added Iteration 5 meeting logs covering the test plan, AI evaluation, alpha feedback, beta preparation and iteration closeout. |
+| 6.0 | 2026-12-13 | DaehyeopKim | Refreshed the Overview and added the project poster, reusable visual assets, and wiki editing guidance. Added beta feedback and course documentation guidelines. |
