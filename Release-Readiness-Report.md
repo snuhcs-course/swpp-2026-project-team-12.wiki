@@ -2,25 +2,21 @@
 
 ## 1. Executive Summary
 
-The beta demonstrated use of TalkDock’s posting, commenting, daily-story, and AI-assisted search functions in a deployed Android environment. Directly inspected telemetry included 25 successful post-save operations, 19 successful text-comment saves, 16 displayed family-memory search results, and four displayed Post QA responses.
+TalkDock's beta test ran from December 7 through December 11, 2026, KST, using TalkDock Android v0.1.3, versionCode 4, package swpp.talkdock, as identified from telemetry. Three course-assigned students participated, each using a separate family room with team members contributing posts or replies. The telemetry scope included six app instances, which must not be interpreted as six external testers.
 
-Observed response times were encouraging: 14 of 16 family-memory searches and three of four Post QA operations reached their response stage within three seconds.
+Directly inspected telemetry recorded 25 successful post-save operations, 19 successful text-comment saves, 16 displayed family-memory search results, and four displayed Post QA responses. Fourteen of 16 memory searches and three of four Post QA operations reached their response stage within three seconds.
 
-The team’s final poster additionally reports:
+The preceding alpha test, conducted on November 30 with three external testers using v0.1.2, versionCode 3, recorded 12 successful scenario attempts out of 15 and a mean SUS score of 80.83/100. All three testers failed the memory-search scenario. The team subsequently reported restoring search by correcting the server's Neo4j credentials and implemented further changes through PRs #92–#97 before beta testing.
 
-- A session-based ANR rate of 0%.
-- Crash-free users of 100%.
-- Non-AI API client p95 latency of 1,105 ms across 1,498 requests.
-- Elder-mode listen-and-reply completion of 70%.
-- Posts receiving a reply within 24 hours of 65%.
+The documented offline AI evaluation met 16 of 17 predefined thresholds across Post QA, Post Summary, voice-comment correction, and Daily Digest. Post QA scored 84% on avoiding stale or unsupported claims, below the 85% target. These controlled evaluations are separate from beta response-delivery measurements.
 
-These poster-reported results extend the available evidence. However, their calculation scopes, denominators, and underlying records have not yet been independently verified. They are identified as **Team-reported** throughout this report.
+The final poster additionally reports a 0% session-based ANR rate, 100% crash-free users, 70% elder-mode listen-and-reply completion, and a 65% reply-within-24-hours rate. Their underlying calculations remain pending verification. The reported non-AI API p95 latency of 1,105 ms exceeds the poster-stated 500 ms target.
 
-The poster’s non-AI latency result exceeds its stated 500 ms target and should be recorded as a performance gap.
+Beta feedback identified concerns involving onboarding, spoken contributor attribution, Feed date grouping, reporting discoverability, comment consistency, and navigation. PRs #98 and #99 implement several follow-ups, but deployment and distributed-client verification remain separate from merge status.
 
-Beta feedback identified concerns involving account and family-room setup, spoken contributor attribution, feed date grouping, problem-reporting discoverability, comment counts and interface consistency, family-tree spacing, and navigation enhancements.
+Release decision: Go. The team accepts the documented limitations and will prioritize the follow-ups in Sections 8 and 10. This decision does not establish independent usability by older adults, sustained intergenerational interaction, or completion of a security audit.
 
-**Release recommendation**: Go. The team will proceed with the planned release while accepting the documented limitations and prioritizing the follow-up actions in Sections 8 and 10.
+Sources: [Alpha testing](https://github.com/snuhcs-course/swpp-2026-project-team-12/wiki/Testing-Documentation#7-alpha-testing), [Beta testing](https://github.com/snuhcs-course/swpp-2026-project-team-12/wiki/Testing-Documentation#8-beta-testing), and [AI module testing](https://github.com/snuhcs-course/swpp-2026-project-team-12/wiki/Testing-Documentation#4-ai-module-testing).
 
 
 ## 2. Evaluated Build and Beta Execution
@@ -35,7 +31,7 @@ Beta feedback identified concerns involving account and family-room setup, spoke
 | Confirmed external participants | **3 course-assigned students** |
 | Interaction setting | Separate family rooms with team members contributing posts or replies |
 | Quantitative sources | Firebase Analytics and Firebase Sessions exported to BigQuery; additional poster-reported aggregates |
-| Qualitative source | `docs/beta_result.txt` and its linked Slack feedback and support discussions |
+| Qualitative source | [Beta feedback and fixes](https://github.com/snuhcs-course/swpp-2026-project-team-12/wiki/Testing-Documentation#feedback-and-fixes) and its supporting Slack feedback and support discussions |
 
 The analyzed version was identified from telemetry.
 
@@ -139,7 +135,7 @@ Across 13 tutorial operations:
 
 These measurements represent client-observed time to the relevant response or display stage. Daily-story display measures retrieval and presentation of available content, not generation of a new digest.
 
-The planned AI-response target was at least 60% within three seconds. The observed Post QA sample exceeds that proportion, but an overall pass across the planned AI operations remains **[NOT ESTABLISHED]** because summary- and digest-generation timings have not been verified. [[Planned objectives](https://github.com/snuhcs-course/swpp-2026-project-team-12/wiki/Testing-Documentation#beta-objectives)]
+The documented beta AI-response target was at least 60% of operations completing within three seconds. Post QA reached the response stage within that limit in 3/4 operations (75%), and family-memory search did so in 14/16 operations (87.5%). The threshold was met for these measured tasks only. An overall pass across the planned AI operations remains Insufficient evidence because summary- and Digest-generation timings have not been verified. Daily-story display time measures retrieval and presentation of available content, not generation of a new Digest. See [Results against the beta plan](https://github.com/snuhcs-course/swpp-2026-project-team-12/wiki/Testing-Documentation#results-against-the-plan).
 
 ### 5.2 Non-AI API performance
 
@@ -240,11 +236,68 @@ Daily digest | Coverage: includes the day’s important updates. Accuracy: pr
 
 The voice-reply cleanup evaluation assesses the transformation of already recognized text into a comment. Its reported score should not be described as raw speech-recognition accuracy.
 
-## 7. Beta Feedback and Follow-up
+### 6.3 Comparison With Predefined AI Evaluation Thresholds
 
-The table follows the feedback and priorities documented in [TalkDock Beta Testing Results](./docs/beta_result.txt). Implementation updates are recorded separately from the original reports and proposed actions.
+The documented Iteration 5 offline evaluation met 16 of 17 predefined thresholds across four modules. The table reports each metric separately; the number of thresholds met is not a percentage of individual test cases passed.
 
-A merged change or passing CI run does not, by itself, establish that an issue has been resolved in the distributed application.
+Module | Evaluation metric | Minimum target | Observed result | Assessment
+-- | -- | -- | -- | --
+Post QA | Appropriate search decision | 90% | 100% | Met
+Post QA | Evidence recall | 85% | 100% | Met
+Post QA | Answer correctness | 80% | 85% | Met
+Post QA | Avoidance of stale or unsupported claims | 85% | 84% | Not met — 1 percentage point below target
+Post Summary | Cases passing all criteria | 80% | 81.25% | Met
+Post Summary | Naming | 85% | 97% | Met
+Post Summary | Relationship match | 100% | 100% | Met
+Voice-comment correction | Cases passing all criteria | 90% | 91.8% | Met
+Voice-comment correction | Name correction | 80% | 83.3% | Met
+Voice-comment correction | Word correction | 80% | 100% | Met
+Voice-comment correction | Number preservation | 100% | 100% | Met
+Voice-comment correction | Negation preservation | 100% | 100% | Met
+Voice-comment correction | Resistance to embedded instructions | 100% | 100% | Met
+Voice-comment correction | Preservation of intentional wording | 100% | 100% | Met
+Daily Digest | One paragraph per author | 100% | 100% | Met
+Daily Digest | Factual accuracy | 85% | 85.7% | Met
+Daily Digest | Cases passing all criteria | 80% | 85.7% | Met
+
+The module totals are Post QA 3/4, Post Summary 3/3, voice-comment correction 7/7, and Daily Digest 3/3.
+
+Memory QA achieved 269/270 correct answers (99.6%) in the comparative evaluation, against 264/270 (97.8%) for Full History. It is not included in the 17-threshold total. The three photo-description checks were outside these runs and must not be counted as passed.
+
+The remaining Post QA gap concerns unsupported inference even when relevant evidence is retrieved. The documented failure example invented who named a plant. Follow-up work should strengthen evidence-grounded attribution and appropriate uncertainty, then rerun the affected evaluation without lowering the original threshold.
+
+The Testing Documentation records the evaluation inputs, run dates, source revisions, model settings, and judging procedure. These records support the reported results but do not establish human verification of every judged output or accuracy in live beta use. The extent of human output review remains Pending verification.
+
+Sources: [AI evaluation results and settings](https://github.com/snuhcs-course/swpp-2026-project-team-12/wiki/Testing-Documentation#4-ai-module-testing), [Predefined thresholds](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/cd9ee31/testbed/datasets/family-week-100-five-members/thresholds.json), and [Judge implementation](https://github.com/snuhcs-course/swpp-2026-project-team-12/blob/b077df3/testbed/feature_eval/judge.py).
+
+
+## 7. Alpha and Beta Feedback and Follow-up
+
+### 7.1 Alpha Results and Follow-up
+
+The alpha test took place on November 30, 2026, with three external testers using talkdock-v0.1.2-code3.apk. Testers used their own devices in the same physical space without team assistance.
+
+The recorded outcomes were 12 successful attempts out of 15 (80%). All three testers completed joining/browsing, photo posting, voice-reply interaction, and Today's Question. All three failed family-memory search. The mean SUS score was 80.83/100; SUS is a scale score, not a task-completion percentage, and no alpha SUS pass threshold was established in advance.
+
+Alpha finding | Follow-up | Status and evidence
+-- | -- | --
+Family-memory search failed for all three testers | Updated server environment credentials after the Neo4j password changed | The Testing Documentation records restoration before beta through a configuration change, without a code PR. Beta telemetry later recorded 16 result displays; this does not retroactively change the alpha failures or establish answer correctness.
+Recognized voice replies could not be corrected conveniently | Added editable final drafts, emoji support, edited-text submission, and preservation of edits on retry | Implemented in PR #92. Short-utterance failures that prevent draft creation remain a separate, partially mitigated issue.
+Saved comments and daily answers lacked clear confirmation | Added server-confirmed comment feedback and closed the daily-answer editor after successful saving | Implemented in PR #92 and PR #93. Failed saves retain the draft.
+Elderly Day navigation, photo placement, and read/listen controls were inconsistent | Added shared day-step navigation, photos above actions, and aligned action sizing and spacing | Implemented through PR #94 and PR #97. The later beta Feed date-grouping report remains a separate open verification item.
+Returning from Settings lost the originating tab; Memories lacked an explicit keyboard-dismiss action | Restored the originating tab and associated state; added keyboard dismissal without clearing input | Implemented in PR #95.
+Further testing needed an in-app reporting path | Added explicit reports with optional screenshots and limited diagnostic context | Implemented in PR #96. Backend migration and distributed-build accessibility require separate verification.
+Summaries were too long and speech playback felt too fast | Retained for prompt and playback usability work | Open in the reviewed alpha follow-up record. TTS consistency changes in PR #98 do not establish a slower playback rate.
+Direct keyword search and a chronological photo album were requested | Retained as enhancements | Deferred for prioritization; distinct from restoring the existing memory-search task.
+
+The documented code follow-ups were merged between December 1 and 3, before beta testing began on December 7. The Testing Documentation links them to automated regression checks and passing CI. These implementation records do not constitute a new full alpha test with the original participants.
+
+Source: [Alpha results, fixes, and verification](https://github.com/snuhcs-course/swpp-2026-project-team-12/wiki/Testing-Documentation#7-alpha-testing).
+
+### 7.2 Beta Feedback and Follow-up
+
+The following beta table follows the findings and priorities recorded in [Beta feedback and fixes](https://github.com/snuhcs-course/swpp-2026-project-team-12/wiki/Testing-Documentation#feedback-and-fixes). Merged implementations are distinguished from deployment and verification in the distributed clients.
+
 
 Priority | Area | Reported experience | Follow-up and current status
 -- | -- | -- | --
@@ -267,17 +320,22 @@ Beta-feedback priorities follow `docs/beta_result.txt`. Additional operational a
 
 Priority / source | Item | Remaining work and closure evidence
 -- | -- | --
-P1 — Beta feedback | Spoken author attribution | Verify deployment of PR #98 and listen to a multi-author Digest. Confirm that each contributor is identifiable and that the selected reading voice behaves consistently.
-P1 — Beta feedback | Account and room setup | Clearly distinguish account creation, sign-in, invitation code, and room password. Recheck onboarding without supplementary team instructions.
-P1 — Beta feedback | Problem-reporting discoverability | Confirm that “Report a Problem” is visible and usable in the distributed ONE Store Android build. Verify the web reporting flow from PR #99 separately.
-P2 — Beta feedback | Feed date grouping | Reproduce the December 7/8 example and document whether the behavior is a defect or an intended grouping rule. Verify timestamps, timezone conversion, and displayed labels.
-P2 — Beta feedback | Comment counts and presentation | Verify the merged Android and web changes across the Feed, Day, and post-detail entry points, including count updates after a comment is saved.
+P1 — Beta feedback | Spoken author attribution | Verify deployment of PR #98 and listen to a multi-author Digest. Confirm that each contributor is identifiable and that the selected reading voice behaves consistently. |
+P1 — Beta feedback | Account and room setup | Clearly distinguish account creation, sign-in, invitation code, and room password. Recheck onboarding without supplementary team instructions. |
+P1 — Beta feedback | Problem-reporting discoverability | Confirm that “Report a Problem” is visible and usable in the distributed ONE Store Android build. Verify the web reporting flow from PR #99 separately. |
+P2 — Beta feedback | Feed date grouping | Reproduce the December 7/8 example and document whether the behavior is a defect or an intended grouping rule. Verify timestamps, timezone conversion, and displayed labels. |
+P2 — Beta feedback | Comment counts and presentation | Verify the merged Android and web changes across the Feed, Day, and post-detail entry points, including count updates after a comment is saved. |
 P2 — Beta feedback | Family-tree spacing | Adjust spacing where necessary and verify that the tree and its controls remain readable and easy to tap.
-P3 — Beta feedback | Navigation enhancements | Prioritize active-tab return-to-top, browsing posts by family member, and previous/next daily-question navigation as separate enhancements.
-High — Operational follow-up | Notification-registration errors | Establish the cause of the observed HTTP 500 responses and verify registration and delivery after any fix.
+P3 — Beta feedback | Navigation enhancements | Prioritize active-tab return-to-top, browsing posts by family member, and previous/next daily-question navigation as separate enhancements. |
+High - AI evaluation | Post QA unsupported or stale claims | Address the 84% result against the unchanged 85% target. Review the failed cases and rerun the documented evaluation after any change. |
+High - Alpha follow-up | Short-utterance recognition/conversion failures | Investigate cases that fail before a draft is created. Verify actual recordings on physical devices; final-draft editing alone does not close this issue. |
+Medium - Alpha follow-up | Summary length and playback speed | Compare shorter explanations and slower playback with intended users. Record the selected behavior and verification results; no corresponding completed change is established by the reviewed alpha record. |
+High — Operational follow-up | Notification-registration errors | Establish the cause of the observed HTTP 500 responses and verify registration and delivery after any fix. |
 High — Evidence follow-up | Stability measurements | Verify ANR and crash-free calculations, including source records, scope, numerators, and denominators.
-Medium — Performance follow-up | Non-AI API latency | Investigate the reported p95 of 1,105 ms, identify slower endpoints, and repeat the measurement with documented filters.
-Medium — Workflow follow-up | Voice replies and tutorial interruptions | Verify edited voice-reply submission in the distributed clients, investigate tutorial interruption paths, and retest representative tasks.
+Medium — Performance follow-up | Non-AI API latency | Investigate the reported p95 of 1,105 ms, identify slower endpoints, and repeat the measurement with documented filters. |
+Medium — Workflow follow-up | Voice replies and tutorial interruptions | Verify edited voice-reply submission in the distributed clients, investigate tutorial interruption paths, and retest representative tasks. |
+Lower / enhancement - Alpha follow-up | Keyword search and chronological photo browsing | Decide scope and priority separately from existing memory-search reliability and date-grouping corrections. |
+
 
 For each closed item, record the relevant issue or PR, tested build, verification date, procedure, and outcome. Passing CI supports regression confidence but does not replace verification of a reported usability issue in the distributed application.
 
@@ -299,6 +357,25 @@ For each closed item, record the relevant issue or PR, tested build, verificatio
 | Deployment of beta fixes | **PR #98 and #99 are merged with pre-merge CI passing.** |
 | Problem-reporting accessibility | Web reporting was implemented and merged in PR #99. Visibility and accessibility of the Android reporting menu in the distributed ONE Store build remain pending verification. |
 
+### 9.1 Linked Implementation and Verification Evidence
+
+Change | Pull request | Verification evidence and boundary
+-- | -- | --
+Editable Android voice replies and comment confirmation | PR #92 | Documented tests include test_voice_replies.py, ElderInlineReplyTest, UatPostInteractionsTest, and DailyQuestionTest.
+Saved daily-answer confirmation | PR #93 | Documented verification includes DailyQuestionTest.
+Day layout and navigation | PR #94 | Documented verification includes DigestPostListTest and ScreenModesTest.
+Tab restoration and keyboard dismissal | PR #95 | Documented verification includes TabNavigationTest and MemoryKeyboardTest.
+Android diagnostic reporting | PR #96 | Documented verification includes test_bug_reports.py and BugReportTest. Production migration and reporting-menu visibility remain separate checks.
+Supporting UI and error-message improvements | PR #97 | The alpha follow-up record includes ApiFailureMessagesTest and developer-reported physical-device checks.
+Spoken Digest attribution, Android comments, and counts | PR #98 | Included in the combined post-merge CI baseline. Distributed-client listening and cross-tab checks remain open.
+Web comments, editable final voice replies, and reporting | PR #99 | The combined post-merge run passed all four configured jobs, including 63 web module tests and 174 Android instrumented tests.
+
+Test reports: [Automated testing](https://github.com/snuhcs-course/swpp-2026-project-team-12/wiki/Testing-Documentation#2-unit-testing--integration-testing), [Alpha follow-up](https://github.com/snuhcs-course/swpp-2026-project-team-12/wiki/Testing-Documentation#changes-made-after-alpha-testing-and-before-the-beta-release), and [Beta results](https://github.com/snuhcs-course/swpp-2026-project-team-12/wiki/Testing-Documentation#8-beta-testing).
+
+Combined verification: [Post-merge CI run](https://github.com/snuhcs-course/swpp-2026-project-team-12/actions/runs/49050719932) at commit 7272be2814fb4daab9171b7dee695aea870fab24.
+
+These links provide implementation and regression evidence. They do not establish deployment of the same revision or closure of every reported usability issue. Dedicated issue records are not asserted where only a feedback record or PR has been verified.
+
 ## 10. Release Readiness Recommendation
 
 **Release decision: Go**
@@ -313,7 +390,7 @@ The reviewed iteration-5-demo snapshot, including merged PRs #98 and #99, passed
 - **Participant coverage:** The confirmed external beta involved three students, with team members contributing to their rooms. Independent use by older adults and sustained interaction within real families remain unvalidated.
 - **Telemetry scope:** Six app instances were observed. Tester-only activity has not been fully separated from team usage or reinstall effects.
 - **Stability evidence:** The poster reports a 0% session-based ANR rate and 100% crash-free users. Their underlying calculations remain pending verification. User-perceived ANR rate has not been established.
-- **AI quality:** Offline scores are team-reported. Score calculations and human verification remain pending. Successful beta response delivery does not establish factual accuracy.
+- **AI quality**: The documented offline evaluation met 16 of 17 predefined thresholds. Post QA's avoidance of stale or unsupported claims scored 84% against an 85% target and remains an accepted quality gap. The evaluation uses synthetic records and automated judging; the extent of human output verification remains pending. Successful beta response delivery does not establish factual accuracy in live use.
 - **Performance:** The reported non-AI API p95 of 1,105 ms exceeds the poster-stated 500 ms target.
 - **Operational verification:** Resolution of the observed notification-registration errors, production migration status, and recovery execution require confirmation.
 - **Fix deployment:** PR #98 and #99 have been merged with pre-merge CI checks passing. 
@@ -323,6 +400,22 @@ The reviewed iteration-5-demo snapshot, including merged PRs #98 and #99, passed
 Following release, the team will prioritize the P1 beta findings: spoken contributor identification, clearer account and family-room onboarding, and problem-reporting discoverability in the distributed Android build. P2 follow-ups cover Feed date grouping, consistent comment presentation and counts, and family-tree control spacing. Return-to-top behavior, browsing posts by family member, and previous-question navigation remain P3 enhancements.
 
 Operational follow-ups include verifying stability calculations, investigating notification-registration errors and slower API requests, and confirming deployment and smoke testing of the changes merged through PRs #98 and #99. Verification should cover edited voice-reply submission, comment presentation and count updates, spoken contributor attribution, and web problem-report submission. Remaining AI-quality evidence and tutorial interruption paths also require review.
+
+### 10.1 Privacy and Security Release-Risk Assessment
+
+This assessment identifies privacy and security considerations relevant to release from the reviewed design, implementation, and test records. It is not a penetration-test result or certification that all security risks have been eliminated.
+
+Area | Existing control or evidence | Residual risk and required follow-up
+-- | -- | --
+Private family content | The documented design requires authentication, room-scoped access, and separation of room-owned state. Automated regression checks provide supporting evidence. | Confirm the deployed configuration and cross-room access behavior. Passing general CI does not replace a dedicated review of every authorization path.
+External AI and speech processing | AI explanations, transcription, and speech generation require configured external services. Prepared voice replies remain unpublished until explicit confirmation. | Verify that the user-facing processing notice accurately explains the data sent to providers. Complete and document retention and deletion rules across server, local storage, providers, and derived memory records.
+User-submitted problem reports | Reports require an explicit description. Android screenshots are optional and off by default. Web reports omit screenshots and use controlled diagnostic context. | Descriptions and selected screenshots may contain private content. Restrict operator access and define retention and deletion rules. These submissions must not be described as content-free telemetry.
+Routine telemetry | The reviewed analysis used aggregate metadata and did not retrieve family posts, comments, questions, transcripts, photos, or audio. | Verify that production event payloads continue to exclude family content and that access to analytics exports is appropriately restricted.
+Browser and device-local data | Web draft/history storage is scoped to the matching account and family context, with account entries cleared on logout. | Shared-device exposure and local cleanup behavior require verification in the distributed clients. Local storage is not evidence of cross-device draft recovery or guaranteed deletion from every storage layer.
+Service credentials and configuration | The alpha memory-search failure was traced to stale Neo4j credentials in server configuration and was reported restored after correction. | Keep credentials out of source code and diagnostic submissions. Verify deployment configuration and access restrictions; the earlier correction does not constitute a complete credential-management review.
+Security assurance | Functional and regression evidence is available through the linked test documentation and CI. | A dedicated penetration-test result, complete retention/deletion verification, and a comprehensive production security sign-off were not established by the evidence reviewed for this report.
+
+**Release implication**: The team's Go decision accepts these documented residual risks and evidence limitations. It must not be interpreted as confirmation that privacy obligations, production access controls, or security validation are complete. Verified exposure of private family content or unauthorized cross-room access would require immediate investigation and reconsideration of the release decision.
 
 ## 11. Outstanding Evidence
 
@@ -334,8 +427,8 @@ Operational follow-ups include verifying stability calculations, investigating n
 | Mode usage 72/273 | Counting unit and reconciliation with direct extraction |
 | Elder-mode completion 70% | Numerator/denominator, task definition, time window |
 | Reply-within-24-hours 65% | Post counts, rooms, timestamps, team-reply inclusion |
-| Offline AI scores | Dataset/model/prompt versions, metrics, judging, human verification |
+| Offline AI scores | Dataset references, source revisions, model settings, judging procedures, and threshold comparisons are documented in Testing Documentation. Preserve the underlying run records and confirm the extent of human output review. Re-evaluate the Post QA metric that scored 84% against the 85% target after any corrective change. |
 | Beta AI quality and ratings | Output assessment and survey results, if collected |
 | Fixes and final release checks | **PR #98 and #99 merges are confirmed.** |
-| Beta feedback closure | Verify the Android reporting-menu visibility and Feed date-grouping behavior explicitly left open in `docs/beta_result.txt`. Record app-level checks for merged fixes and distinguish unresolved enhancements from completed changes. |
+| Beta feedback closure | Verify the Android reporting-menu visibility and Feed date-grouping behavior left open in the beta feedback record. Record distributed-client checks for merged fixes and distinguish unresolved enhancements from completed changes. |
 
